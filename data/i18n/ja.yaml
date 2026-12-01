@@ -65,7 +65,7 @@ mission:
       text: "デジタル空間に、 人と人の縁を AI で結びなおす実証実験。"
     business:
       num: "03"
-      title: "運営 — business"
+      title: "運営 — mon"
       text: "紙のレシートと帳簿を、 AI でデジタルに編みなおす。"
     brand:
       num: "04"
@@ -133,7 +133,7 @@ products:
       tagline: "AI 活用 コミュニティ運営の実証実験。 talent の B2B 教育機関向け機能 (= 教室モード / コミュニティ運営) の前段技術検証を兼ねます。"
       badge: "実験"
     business:
-      name: "business"
+      name: "mon"
       tagline: "freee API + Claude Vision による AI 駆動 会計自動化基盤。 事業運営の実務時間を最小化し、 主力プロダクト開発に時間を集中投下するための内部仕組み。"
       badge: "運営基盤"
     brand:
@@ -143,12 +143,12 @@ products:
 
 products_business:
   layout:
-    title: "business — AI 会計自動化"
+    title: "mon — AI 会計自動化"
     description: "freee API + Claude Vision による会計自動化基盤。 紙のレシートと帳簿を AI でデジタルに編みなおす ChatteLapin 内部運用基盤。"
   breadcrumb_label: "プロダクト"
   header:
     eyebrow: "運営基盤"
-    title: "business"
+    title: "mon"
     tagline: "AI 駆動 会計自動化 — 事業運営基盤。"
     meta:
       field_label: "分野"
@@ -161,7 +161,7 @@ products_business:
     num: "§ 01"
     marginalia: "Position"
     title: "位置づけ。"
-    paragraph_1: 'business は、 ChatteLapin の <strong>事業運営基盤</strong> です。 商品として外販はせず、 事業運営の実務時間を最小化するための仕組みです。 ミッション「テクノロジーとアナログの間に、 静かな時間を置く」 を、 会計実務という最も「手間と時間を奪う領域」 で実装しています。'
+    paragraph_1: 'mon は、 ChatteLapin の <strong>事業運営基盤</strong> です。 商品として外販はせず、 事業運営の実務時間を最小化するための仕組みです。 ミッション「テクノロジーとアナログの間に、 静かな時間を置く」 を、 会計実務という最も「手間と時間を奪う領域」 で実装しています。'
     paragraph_2: '個人事業を選んだ動機自体が「会計のかなりの部分を AI で自動化できそうだから」 でした。 自動化基盤を内製することで、 事業者本人の時間をプロダクト開発・創造活動に振り向けられる構造を作ります。'
     paragraph_3: '将来的なオープンソース公開を視野に入れ、 同じ立場の個人事業者・開発者の参考となる実装記録として整備していきます。'
   pipeline:
@@ -200,17 +200,17 @@ products_business:
     title: "関連リンク。"
     items:
       - label: "コード"
-        href: "https://github.com/ChatteLapin/business"
-        text: "github.com/ChatteLapin/business"
+        href: "https://github.com/ChatteLapin/mon"
+        text: "github.com/ChatteLapin/mon"
         note: ""
         external: true
       - label: "運用ドキュメント"
-        href: "https://github.com/ChatteLapin/business/blob/main/CLAUDE.md"
+        href: "https://github.com/ChatteLapin/mon/blob/main/CLAUDE.md"
         text: "CLAUDE.md"
         note: ""
         external: true
       - label: "セキュリティ運用"
-        href: "https://github.com/ChatteLapin/business/blob/main/SECURITY.md"
+        href: "https://github.com/ChatteLapin/mon/blob/main/SECURITY.md"
         text: "SECURITY.md"
         note: ""
         external: true

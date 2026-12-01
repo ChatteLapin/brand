@@ -58,7 +58,7 @@ convert favicon/favicon-16.png favicon/favicon-32.png favicon/favicon.ico
 
 ## 使用許諾
 
-- ChatteLapin org 配下の各 prj は自由に使用可 (= talent / business / volt / internal / brand)
+- ChatteLapin org 配下の各 prj は自由に使用可 (= talent / mon / volt / internal / brand)
 - 外部利用 (= 取材・記事掲載・コラボ・引用等) はシャラパン (ChatteLapin) 事業者に都度ご連絡ください。 窓口は本 repo の [Issues](https://github.com/ChatteLapin/brand/issues/new) または公式サイト <https://chattelapin.orz.cc/#contact> をご利用ください
 
 ## 配色 (= 将来確立、 暫定)
@@ -67,7 +67,7 @@ convert favicon/favicon-16.png favicon/favicon-32.png favicon/favicon.ico
 - 背景 (暫定): `#fdf6ec` (= 暖かい白、 talent の background_color、 apple-touch-icon flatten 用)
 - アクセント: (= 未確定)
 
-talent / business / volt 等の各 prj で配色が確定したら、 整合性を取って本ファイルに集約。
+talent / mon / volt 等の各 prj で配色が確定したら、 整合性を取って本ファイルに集約。
 
 ## タイポグラフィ (= 将来確立)
 
