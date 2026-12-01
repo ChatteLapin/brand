@@ -199,21 +199,6 @@ products_business:
     marginalia: "Links"
     title: "関連リンク。"
     items:
-      - label: "コード"
-        href: "https://github.com/ChatteLapin/mon"
-        text: "github.com/ChatteLapin/mon"
-        note: ""
-        external: true
-      - label: "運用ドキュメント"
-        href: "https://github.com/ChatteLapin/mon/blob/main/CLAUDE.md"
-        text: "CLAUDE.md"
-        note: ""
-        external: true
-      - label: "セキュリティ運用"
-        href: "https://github.com/ChatteLapin/mon/blob/main/SECURITY.md"
-        text: "SECURITY.md"
-        note: ""
-        external: true
       - label: "お問合せ"
         href: "/#contact"
         text: "トップページのお問合せセクション"
