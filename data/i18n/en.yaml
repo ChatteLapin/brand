@@ -199,21 +199,6 @@ products_business:
     marginalia: "Links"
     title: "Related links."
     items:
-      - label: "Code"
-        href: "https://github.com/ChatteLapin/mon"
-        text: "github.com/ChatteLapin/mon"
-        note: ""
-        external: true
-      - label: "Operations doc"
-        href: "https://github.com/ChatteLapin/mon/blob/main/CLAUDE.md"
-        text: "CLAUDE.md"
-        note: ""
-        external: true
-      - label: "Security"
-        href: "https://github.com/ChatteLapin/mon/blob/main/SECURITY.md"
-        text: "SECURITY.md"
-        note: ""
-        external: true
       - label: "Contact"
         href: "/en#contact"
         text: "Contact section on the front page"
