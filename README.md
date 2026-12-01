@@ -127,6 +127,6 @@ PWA manifest の場合:
 |---|---|---|
 | [talent](https://github.com/ChatteLapin/talent) | private (= v1.0 後 OSS 化判断) | 主力プロダクト (= 国際文化 × 経営シム × 教育 PWA) |
 | [volt](https://github.com/ChatteLapin/volt) | private | 実験 Bot |
-| [business](https://github.com/ChatteLapin/business) | public | AI 駆動 会計自動化基盤 |
+| [mon](https://github.com/ChatteLapin/mon) | private | AI 駆動 会計自動化基盤 |
 | [brand](https://github.com/ChatteLapin/brand) | **public** | 本 repo / ブランド・広報資産・公式サイト |
 | [internal](https://github.com/ChatteLapin/internal) | private | 事業内部情報 (= 戦略・収益・競合分析) |

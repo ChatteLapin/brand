@@ -65,7 +65,7 @@ mission:
       text: "A proof-of-concept project to rebind, with AI, the small ties between people in a digital space."
     business:
       num: "03"
-      title: "Operations — business"
+      title: "Operations — mon"
       text: "Reweaving paper receipts and ledgers, into the digital, through AI."
     brand:
       num: "04"
@@ -133,7 +133,7 @@ products:
       tagline: "A proof-of-concept project for AI-assisted community operations. Also a technical precursor to Talent's B2B school features (= classroom mode / community operation)."
       badge: "Experiment"
     business:
-      name: "business"
+      name: "mon"
       tagline: "An AI-driven accounting automation platform built on the freee API and Claude Vision. An internal mechanism designed to minimize the operational hours of running a business, so that time can be concentrated on the flagship."
       badge: "Operating base"
     brand:
@@ -143,12 +143,12 @@ products:
 
 products_business:
   layout:
-    title: "business — AI accounting automation"
+    title: "mon — AI accounting automation"
     description: "An accounting automation platform built on the freee API and Claude Vision. ChatteLapin's internal operating foundation that reweaves paper receipts and ledgers into the digital, through AI."
   breadcrumb_label: "Products"
   header:
     eyebrow: "Operating base"
-    title: "business"
+    title: "mon"
     tagline: "AI-driven accounting automation — an operating foundation."
     meta:
       field_label: "Field"
@@ -161,7 +161,7 @@ products_business:
     num: "§ 01"
     marginalia: "Position"
     title: "Positioning."
-    paragraph_1: 'business is ChatteLapin''s <strong>operating foundation</strong>. It is not sold as a product; it is a mechanism to minimize the operational hours of running the business. It implements the mission "Place a quiet hour between technology and the analog" in the realm of accounting — perhaps the one that most aggressively steals time and attention.'
+    paragraph_1: 'mon is ChatteLapin''s <strong>operating foundation</strong>. It is not sold as a product; it is a mechanism to minimize the operational hours of running the business. It implements the mission "Place a quiet hour between technology and the analog" in the realm of accounting — perhaps the one that most aggressively steals time and attention.'
     paragraph_2: 'The motivation for choosing sole proprietorship was itself "much of accounting looks automatable with AI." By building the automation foundation in-house, the proprietor''s own time is redirected toward product development and creative work.'
     paragraph_3: 'With future open-sourcing in mind, the project is maintained as an implementation record that can serve as a reference for sole proprietors and developers in a similar position.'
   pipeline:
@@ -200,17 +200,17 @@ products_business:
     title: "Related links."
     items:
       - label: "Code"
-        href: "https://github.com/ChatteLapin/business"
-        text: "github.com/ChatteLapin/business"
+        href: "https://github.com/ChatteLapin/mon"
+        text: "github.com/ChatteLapin/mon"
         note: ""
         external: true
       - label: "Operations doc"
-        href: "https://github.com/ChatteLapin/business/blob/main/CLAUDE.md"
+        href: "https://github.com/ChatteLapin/mon/blob/main/CLAUDE.md"
         text: "CLAUDE.md"
         note: ""
         external: true
       - label: "Security"
-        href: "https://github.com/ChatteLapin/business/blob/main/SECURITY.md"
+        href: "https://github.com/ChatteLapin/mon/blob/main/SECURITY.md"
         text: "SECURITY.md"
         note: ""
         external: true

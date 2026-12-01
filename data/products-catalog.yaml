@@ -1,6 +1,6 @@
 # ChatteLapin プロダクトカタログ (= master)
 #
-# 4 プロダクト (= talent / volt / business / brand) の基礎情報 SoT。
+# 4 プロダクト (= talent / volt / mon / brand) の基礎情報 SoT。
 # brand site / 銀行 PDF / 教育機関営業 PDF / 投資家説明 PDF 等の派生文書が
 # 本 file を参照する。
 #
@@ -12,7 +12,7 @@
 #   - external: 外部プロダクト (= 一般消費者向け or 公開予定)
 #       → talent / volt
 #   - internal: 事業基盤 (= 商品としての外販なし、 内部運用)
-#       → business / brand
+#       → mon (キー名は business のまま) / brand
 #
 # === 影響範囲 (= 本 file 更新時に追随すべき派生) ===
 #   - brand/site/src/pages/index.astro      (= TOP #products セクション)
@@ -22,7 +22,7 @@
 #
 # === 充填状況 (= skeleton 段階) ===
 #   - talent: フル充填済 (= デモ実装、 後続の参考)
-#   - volt / business / brand: キー定義のみ、 値 TODO (= 次セッション以降で充填)
+#   - volt / mon (business) / brand: キー定義のみ、 値 TODO (= 次セッション以降で充填)
 
 # ----------------------------------------------------------------------
 # talent (= 主力プロダクト、 充填済)
@@ -103,7 +103,7 @@ products:
   # --------------------------------------------------------------------
   business:
     kind: internal
-    code_name: business
+    code_name: mon
     role:
       ja: 事業運営基盤
       en: Business Operations Platform
@@ -116,8 +116,8 @@ products:
     # TODO: pipeline_layers (= 3 層パイプライン: 1 銀行・カード自動取込 / 2 レシート OCR / 3 月次レポート)
     # TODO: status (= Phase 0 完了 (= 2026-05-21) / Phase 1 以降は GMOあおぞら屋号口座開設完了後)
     repo:
-      url: https://github.com/ChatteLapin/business
-      visibility: public
+      url: https://github.com/ChatteLapin/mon
+      visibility: private
       license: MIT
       license_note:
         ja: 自己用実装の公開、 fork は参考実装として
