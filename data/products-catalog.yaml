@@ -114,7 +114,7 @@ products:
       ja: 内部運用システム (= 商品としての外販なし)
       en: Internal operations system (= not commercially distributed)
     # TODO: pipeline_layers (= 3 層パイプライン: 1 銀行・カード自動取込 / 2 レシート OCR / 3 月次レポート)
-    # TODO: status (= Phase 0 完了 (= 2026-05-21) / Phase 1 以降は GMOあおぞら屋号口座開設完了後)
+    # TODO: status (= Phase 0 完了 (= 2026-05-21))
     repo:
       url: https://github.com/ChatteLapin/mon
       visibility: private
