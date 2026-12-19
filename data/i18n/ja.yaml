@@ -686,11 +686,6 @@ products_talent:
     marginalia: "Links"
     title: "関連リンク。"
     items:
-      - label: "設計の根拠を全公開"
-        href: "https://github.com/ChatteLapin/talent"
-        text: "github.com/ChatteLapin/talent"
-        note: "(= ADR・教育設計・コンセプトを含め公開。 開発状況・進捗もここで追えます)"
-        external: true
       - label: "限定公開デモ"
         href: "https://talent.orz.cc"
         text: "talent.orz.cc"
