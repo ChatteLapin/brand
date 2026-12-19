@@ -32,7 +32,7 @@ ChatteLapin (= シャラパン) のブランド資産使用方針。
 `source/chattelapin-master.png` を編集したら、 以下を実行して全派生 file を再生成:
 
 ```bash
-cd /srv/chattelapin/brand
+cd ~/src/brand
 M=source/chattelapin-master.png
 
 # icons (= 不透明、 #fdf6ec 背景合成。 PWA standalone 用)
