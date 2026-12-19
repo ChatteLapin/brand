@@ -686,11 +686,6 @@ products_talent:
     marginalia: "Links"
     title: "Related links."
     items:
-      - label: "All design rationale, openly published"
-        href: "https://github.com/ChatteLapin/talent"
-        text: "github.com/ChatteLapin/talent"
-        note: "(= ADRs, educational design, and concept all open. Development progress is followed here too.)"
-        external: true
       - label: "Restricted demo"
         href: "https://talent.orz.cc"
         text: "talent.orz.cc"
