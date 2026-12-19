@@ -650,7 +650,7 @@ td {
 
 /* ============================================================
  * Product article (= shared by /products/* と /en/products/*)
- *   brand / volt / kan / talent の各 page で重複していた style を集約。
+ *   brand / ducat / kan / talent の各 page で重複していた style を集約。
  *   page 専用 list (= asset-list / bridge-relay / layer-list) は各 page 内 <style> 維持。
  *   2026-05-24 統合 (shime/i18n 進行と並行で)。
  * ============================================================ */

@@ -8,9 +8,9 @@ import businessInfo from '../../../data/business-info.yaml';
 import i18n from '../../../data/i18n/ja.yaml';
 import '../styles/pages/top.css';
 
-// mission.bridge は yaml 辞書では dict 構造 (= talent / volt / kan / brand)、
+// mission.bridge は yaml 辞書では dict 構造 (= talent / ducat / kan / brand)、
 // レンダリング順序を明示するため 4 件を配列化する。 ja/en 共通仕様。
-const bridgeItems = [i18n.mission.bridge.talent, i18n.mission.bridge.volt, i18n.mission.bridge.kan, i18n.mission.bridge.brand];
+const bridgeItems = [i18n.mission.bridge.talent, i18n.mission.bridge.ducat, i18n.mission.bridge.kan, i18n.mission.bridge.brand];
 ---
 
 <Layout
@@ -147,10 +147,10 @@ const bridgeItems = [i18n.mission.bridge.talent, i18n.mission.bridge.volt, i18n.
 
           <div class="products-satellite">
             <ProductCard
-              name={i18n.products.cards.volt.name}
-              tagline={i18n.products.cards.volt.tagline}
-              href="/products/volt"
-              badge={i18n.products.cards.volt.badge}
+              name={i18n.products.cards.ducat.name}
+              tagline={i18n.products.cards.ducat.tagline}
+              href="/products/ducat"
+              badge={i18n.products.cards.ducat.badge}
               size="medium"
               number="02"
             />
