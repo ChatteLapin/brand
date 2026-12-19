@@ -59,10 +59,10 @@ mission:
       num: "01"
       title: "Flagship — Talent"
       text: "Restoring, within a digital game, the time to read as one reads a paper book."
-    volt:
+    ducat:
       num: "02"
-      title: "Experiment — volt"
-      text: "A proof-of-concept project to rebind, with AI, the small ties between people in a digital space."
+      title: "In development — ducat"
+      text: "A bot that quietly takes on a game community's chores, returning time to the ties between people."
     kan:
       num: "03"
       title: "In development — kan (working title)"
@@ -85,7 +85,7 @@ about:
   overview:
     subtitle: "Business overview."
     paragraph_1: "ChatteLapin's industry is <strong>Software Development</strong>. With a single tool — software — we place quiet time within the realms of <strong>culture, education, and community operations</strong>. This is the core of the business."
-    paragraph_2: "The flagship is the new game project <strong>Talent</strong> (a PWA game weaving global cultures × business simulation × education). Around this core, we run in parallel — in-house — the surrounding activities: a proof-of-concept project for AI-assisted community operations, a product in development that turns the documents of a life into to-dos with deadlines (kan, a working title), and a public foundation consolidating brand and communications assets."
+    paragraph_2: "The flagship is the new game project <strong>Talent</strong> (a PWA game weaving global cultures × business simulation × education). Around this core, we run in parallel — in-house — the surrounding activities: a bot foundation for game communities (ducat, a code name), a product in development that turns the documents of a life into to-dos with deadlines (kan, a working title), and a public foundation consolidating brand and communications assets."
     paragraph_3: 'None of these are independent "product lines"; they are a set of means derived from a single mission.'
   legacy:
     subtitle: "Prelude — inherited from the ChatteLapin musical theatre."
@@ -122,16 +122,16 @@ products:
   lede: "The product offered to the outside world, carrying the long-term revenue and social value of the business."
   divider_label: "and supporting it"
   subtitle: "Surrounding work that supports the flagship."
-  satellite_lede: "Proof-of-concept projects, a product in development, and a public brand foundation — together they make the development and long-term operation of the flagship possible."
+  satellite_lede: "Products in development and a public brand foundation — together they make the development and long-term operation of the flagship possible."
   cards:
     talent:
       name: "Talent"
       tagline: "A PWA game weaving three axes — global cultures × business simulation × education. As a young merchant traveling the world, run shops in many countries, and along the way, take in cultures, languages, economies, and quiet bonds with people."
       badge: "Flagship"
-    volt:
-      name: "volt"
-      tagline: "A proof-of-concept project for AI-assisted community operations. Also a technical precursor to Talent's B2B school features (= classroom mode / community operation)."
-      badge: "Experiment"
+    ducat:
+      name: "ducat"
+      tagline: "A Discord bot foundation for game communities, in development so that each game's rules and calculations can be added later."
+      badge: "In development"
     kan:
       name: "kan (working title)"
       tagline: "Holds the documents of a life — money, health, contracts, manuals — and turns them into to-dos with deadlines. It gives no advice or diagnoses: records, outlook, and general guidance only."
@@ -183,73 +183,44 @@ products_kan:
         text: "Contact section on the front page"
         note: ""
         external: false
-products_volt:
+products_ducat:
   layout:
-    title: "volt"
-    description: "ChatteLapin's experimental product. A proof-of-concept project for online community operations, combining AI Proxy, a Discord Bot, and structured data management."
+    title: "ducat — a bot foundation for game communities"
+    description: "A Discord bot foundation for game communities, built so that each game's rules and calculations can be added later. A product in development at ChatteLapin (ducat is a code name)."
   breadcrumb_label: "Products"
   header:
-    eyebrow: "Experimental product"
-    title: "volt"
-    tagline: "A proof-of-concept for AI-assisted community operations."
+    eyebrow: "In development"
+    title: "ducat"
+    tagline: "A Discord bot foundation for game communities."
     meta:
       field_label: "Field"
-      field_value: "AI Proxy × Bot operations"
+      field_value: "Game communities × Discord bots"
       status_label: "Status"
-      status_value: "Live / accumulating insight"
-      bridge_label: "Connects to"
-      bridge_value: "Precursor to Talent's B2B features"
-  purpose:
+      status_value: "In development"
+      name_label: "Name"
+      name_value: "Code name"
+  position:
     num: "§ 01"
-    marginalia: "Purpose"
-    title: "Project goals."
-    paragraph_1: 'volt combines <strong>an AI Proxy, a Discord Bot, and structured data management</strong> into a proof-of-concept project for online community operations. It implements the ChatteLapin mission "Place a quiet hour between technology and the analog" from the perspective of small ties between people in a digital space.'
-    paragraph_2: "Today's online communities tend to wear thin under chains of short messages, instant replies, and notifications. volt explores an operating model in which AI organizes, summarizes, and presents information — so members engage deeply only when needed, and otherwise stay quietly connected."
-  bridge:
+    marginalia: "Position"
+    title: "Positioning."
+    paragraph_1: 'ducat (a code name) is a <strong>Discord bot foundation</strong> for game communities. It is being built so that <strong>each game''s rules and calculations can be added later</strong>.'
+    paragraph_2: 'Running a community comes with work that takes up people''s time outside of play: arranging schedules, tallying records. The idea is to have a bot quietly take on that work, so that members can turn to their play and to one another; ducat is an attempt to give form to the mission "Place a quiet hour between technology and the analog" in the setting of game communities.'
+  origin:
     num: "§ 02"
-    marginalia: "Bridge to Talent"
-    title: "Connection to the flagship — Talent."
-    paragraph: 'volt is not a standalone experiment; it doubles as technical precursor work for the <strong>B2B school features</strong> (= multiplayer classroom mode / community operations) on the long-term roadmap of <a href="/en/products/talent">Talent</a>.'
-    relays:
-      - from: "Bot operations expertise"
-        to: "Reused as the foundation for Talent's teacher dashboard and class operations"
-      - from: "AI Proxy"
-        to: "A safer design that never exposes LLM API keys to the client"
-      - from: "Structured data management"
-        to: "Design insight for learning history and progress tracking"
-      - from: "PM2 process management"
-        to: "A unified operating policy across all ChatteLapin products"
-  stack:
+    marginalia: "Origin"
+    title: "From volt."
+    paragraph_1: 'ducat is being developed from the operation of <strong>a bot that has been running in an online game community (= volt)</strong>. volt has helped run that community.'
+    paragraph_2: 'The insights gained there — "at which moments do people want a bot''s help," "the effect of a bot that is quietly present" — inform the design of the foundation.'
+  progress:
     num: "§ 03"
-    marginalia: "Stack"
-    title: "Technical stack."
-    items:
-      - "TypeScript + tsx (= TypeScript executed directly, no build step)"
-      - "discord.js v14 (= the latest spec, including Components V2)"
-      - "External AI API (= Proxy configuration via a Google Cloud Function)"
-      - "Structured data store (= Google Sheets API)"
-      - "PM2 (= managed under namespace=chattelapin)"
-  operation:
-    num: "§ 04"
-    marginalia: "Operation"
-    title: "Operating record and validation."
-    paragraph_1: 'The project is currently operated for a specific online game community, providing AI-assisted information delivery, scheduling, and data aggregation. From operating data we accumulate insight into questions such as "when do people ask AI for help?" and "what is the effect of a Bot that simply, quietly exists?"'
-    paragraph_2: '※ The operating community is under individual agreement. We refrain from detailing here whether the engagement is public or private.'
+    marginalia: "Progress"
+    title: "Development status."
+    paragraph_1: '<strong>In development.</strong> No features are publicly available at this time. ducat is a code name used during development.'
   links:
     num: "§ —"
     marginalia: "Links"
     title: "Related links."
     items:
-      - label: "repo"
-        href: "https://github.com/ChatteLapin/volt"
-        text: "github.com/ChatteLapin/volt"
-        note: "(= private)"
-        external: true
-      - label: "Related product"
-        href: "/en/products/talent"
-        text: "Talent"
-        note: "(= the precursor target for B2B school features)"
-        external: false
       - label: "Contact"
         href: "/en#contact"
         text: "Contact section on the front page"

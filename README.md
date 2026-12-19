@@ -61,7 +61,7 @@ brand/
 ### 公式サイトの構成
 - `/` — 事業者紹介 + 主力プロダクト + 周辺活動 + 事業概要 + 事業者プロフィール + お問合せ (= single-page スクロール構造)
 - `/products/talent` — 主力プロダクト Talent 紹介ページ (= talent docs 公開可能部分のサブセット、 talent の成長に合わせて同期更新)
-- `/products/volt` — 実験プロダクト紹介ページ
+- `/products/ducat` — 開発中のプロダクト ducat (コードネーム) の紹介ページ (旧 `/products/volt` は `site/public/_redirects` で転送)
 - `/products/kan` — 開発中のプロダクト kan (仮称) の紹介ページ (旧 `/products/business-automation` は `site/public/_redirects` で転送)
 - `/products/brand` — ブランド・広報資産基盤紹介ページ (= 本 repo 自身)
 
@@ -125,8 +125,8 @@ PWA manifest の場合:
 
 | repo | 公開 | 役割 |
 |---|---|---|
-| [talent](https://github.com/ChatteLapin/talent) | private (= v1.0 後 OSS 化判断) | 主力プロダクト (= 国際文化 × 経営シム × 教育 PWA) |
-| [volt](https://github.com/ChatteLapin/volt) | private | 実験 Bot |
-| [mon](https://github.com/ChatteLapin/mon) | private | AI 駆動 会計自動化基盤 |
+| talent | private (= v1.0 後 OSS 化判断) | 主力プロダクト (= 国際文化 × 経営シム × 教育 PWA) |
+| volt | private | ゲームのコミュニティで動かしてきた bot (= ducat の運用の元) |
+| mon | private | AI 駆動 会計自動化基盤 |
 | [brand](https://github.com/ChatteLapin/brand) | **public** | 本 repo / ブランド・広報資産・公式サイト |
-| [internal](https://github.com/ChatteLapin/internal) | private | 事業内部情報 (= 戦略・収益・競合分析) |
+| internal | private | 事業内部情報 (= 戦略・収益・競合分析) |

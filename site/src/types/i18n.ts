@@ -105,7 +105,7 @@ export interface MissionDict {
   lede: string;
   bridge: {
     talent: BridgeItem;
-    volt: BridgeItem;
+    ducat: BridgeItem;
     kan: BridgeItem;
     brand: BridgeItem;
   };
@@ -179,7 +179,7 @@ export interface ProductsDict {
   satellite_lede: string;
   cards: {
     talent: ProductCardSummary;
-    volt: ProductCardSummary;
+    ducat: ProductCardSummary;
     kan: ProductCardSummary;
     brand: ProductCardSummary;
   };
@@ -232,55 +232,15 @@ export interface ProductsKanDict {
   links: LinksSection;
 }
 
-// --- products_volt ---
+// --- products_ducat ---
 
-export interface ProductVoltHeader extends ProductHeaderBase {
-  meta: {
-    field_label: string;
-    field_value: string;
-    status_label: string;
-    status_value: string;
-    bridge_label: string;
-    bridge_value: string;
-  };
-}
-
-export interface ProductVoltRelay {
-  from: string;
-  to: string;
-}
-
-export interface ProductsVoltDict {
+export interface ProductsDucatDict {
   layout: ProductLayout;
   breadcrumb_label: string;
-  header: ProductVoltHeader;
-  purpose: {
-    num: string;
-    marginalia: string;
-    title: string;
-    paragraph_1: string;
-    paragraph_2: string;
-  };
-  bridge: {
-    num: string;
-    marginalia: string;
-    title: string;
-    paragraph: string;
-    relays: ProductVoltRelay[];
-  };
-  stack: {
-    num: string;
-    marginalia: string;
-    title: string;
-    items: string[];
-  };
-  operation: {
-    num: string;
-    marginalia: string;
-    title: string;
-    paragraph_1: string;
-    paragraph_2: string;
-  };
+  header: ProductKanHeader;
+  position: ProductTextSection & { paragraph_1: string; paragraph_2: string };
+  origin: ProductTextSection & { paragraph_1: string; paragraph_2: string };
+  progress: ProductTextSection & { paragraph_1: string };
   links: LinksSection;
 }
 
@@ -537,7 +497,7 @@ export interface I18nDict {
   about: AboutDict;
   products: ProductsDict;
   products_kan: ProductsKanDict;
-  products_volt: ProductsVoltDict;
+  products_ducat: ProductsDucatDict;
   products_brand: ProductsBrandDict;
   products_talent: ProductsTalentDict;
   contact: ContactDict;

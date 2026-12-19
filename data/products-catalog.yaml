@@ -1,6 +1,6 @@
 # ChatteLapin プロダクトカタログ (= master)
 #
-# 4 プロダクト (= talent / volt / mon / brand) の基礎情報 SoT。
+# 4 プロダクト (= talent / ducat / mon / brand) の基礎情報 SoT。
 # brand site / 銀行 PDF / 教育機関営業 PDF / 投資家説明 PDF 等の派生文書が
 # 本 file を参照する。
 #
@@ -22,7 +22,8 @@
 #
 # === 充填状況 (= skeleton 段階) ===
 #   - talent: フル充填済 (= デモ実装、 後続の参考)
-#   - volt / mon (business) / brand: キー定義のみ、 値 TODO (= 次セッション以降で充填)
+#   - mon (business) / brand: キー定義のみ、 値 TODO (= 次セッション以降で充填)
+#   - ducat: 公開してよい範囲だけ充填済 (2026-12-19)
 
 # ----------------------------------------------------------------------
 # talent (= 主力プロダクト、 充填済)
@@ -58,7 +59,6 @@ products:
       ja: 限定公開中
       en: Limited release
     repo:
-      url: https://github.com/ChatteLapin/talent
       visibility: private
       visibility_note:
         ja: v1.0 後 OSS 化判断
@@ -76,27 +76,24 @@ products:
         en: Character continuity system carrying characters and relationships across the series
 
   # --------------------------------------------------------------------
-  # volt (= 実験プロダクト、 TODO 充填)
+  # ducat (= 開発中のプロダクト、 2026-12-19 に volt の紹介をまとめた)
+  # 公開してよいのは名前 (コードネーム)・ひとこと・状態まで。
+  # ゲームやコミュニティの名前は書かない。
   # --------------------------------------------------------------------
-  volt:
+  ducat:
     kind: external
-    code_name: volt
-    role:
-      ja: 実験プロダクト
-      en: Experimental Product
+    code_name: ducat
+    name_note:
+      ja: コードネーム
+      en: Code name
     short_description:
-      ja: AI 活用オンラインコミュニティ運営の実証実験 Discord Bot
-      en: Discord bot for AI-assisted online community operations (= empirical study)
-    type:
-      ja: Discord Bot + AI Proxy + 構造化データ管理
-      en: Discord Bot + AI Proxy + Structured Data Management
-    # TODO: position_purpose (= 銀行 PDF 3.2「位置づけ」 + 「目的」)
-    # TODO: target (= 「特定のオンラインゲームコミュニティ (= 個別契約 / 詳細非公開)」)
-    # TODO: status (= 「既稼働中 (= PM2 namespace=chattelapin で常駐運用)」)
+      ja: ゲームのコミュニティ向けの Discord bot の土台。 ゲームごとの決まりや計算を、 あとから足していける形
+      en: A Discord bot foundation for game communities, built so that each game's rules and calculations can be added later
+    status:
+      ja: 開発中 (= あるオンラインゲームのコミュニティで動かしてきた bot の運用をもとに開発中)
+      en: In development (= developed from the operation of a bot that has been running in an online game community)
     repo:
-      url: https://github.com/ChatteLapin/volt
       visibility: private
-    # TODO: features (= 蓄積知見 4 項目: Bot 運用ノウハウ / AI Proxy / 構造化データ管理 / PM2 プロセス管理)
 
   # --------------------------------------------------------------------
   # business (= 事業運営基盤、 TODO 充填)
@@ -116,7 +113,6 @@ products:
     # TODO: pipeline_layers (= 3 層パイプライン: 1 銀行・カード自動取込 / 2 レシート OCR / 3 月次レポート)
     # TODO: status (= Phase 0 完了 (= 2026-05-21) / Phase 1 以降は GMOあおぞら屋号口座開設完了後)
     repo:
-      url: https://github.com/ChatteLapin/mon
       visibility: private
       license: MIT
       license_note:

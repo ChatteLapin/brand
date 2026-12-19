@@ -1,12 +1,13 @@
 ---
+// ducat (コードネーム) の紹介ページ。 ゲームやコミュニティの名前は書かない。 書くのは「何をするものか」 と「今どの段階か」 まで。
+// 文言は data/i18n/{ja,en}.yaml の products_ducat。
 import Layout from '../../../components/Layout.astro';
 import i18n from '../../../../../data/i18n/en.yaml';
-import '../../../styles/products/volt.css';
 
-const p = i18n.products_volt;
+const p = i18n.products_ducat;
 ---
 
-<Layout title={p.layout.title} description={p.layout.description} locale="en">
+<Layout title={p.layout.title} description={p.layout.description}>
   <article class="product-article">
     <header class="product-header reveal">
       <div class="col-wrap">
@@ -21,7 +22,7 @@ const p = i18n.products_volt;
         <div class="product-header__meta">
           <div><span>{p.header.meta.field_label}</span><strong>{p.header.meta.field_value}</strong></div>
           <div><span>{p.header.meta.status_label}</span><strong>{p.header.meta.status_value}</strong></div>
-          <div><span>{p.header.meta.bridge_label}</span><strong>{p.header.meta.bridge_value}</strong></div>
+          <div><span>{p.header.meta.name_label}</span><strong>{p.header.meta.name_value}</strong></div>
         </div>
       </div>
     </header>
@@ -30,13 +31,13 @@ const p = i18n.products_volt;
       <div class="col-wrap">
         <div class="editorial-grid">
           <aside class="section__aside">
-            <p class="section-num">{p.purpose.num}</p>
-            <p class="marginalia">{p.purpose.marginalia}</p>
+            <p class="section-num">{p.position.num}</p>
+            <p class="marginalia">{p.position.marginalia}</p>
           </aside>
           <div class="section__body">
-            <h2 class="section__title">{p.purpose.title}</h2>
-            <p class="section__paragraph" set:html={p.purpose.paragraph_1}></p>
-            <p class="section__paragraph" set:html={p.purpose.paragraph_2}></p>
+            <h2 class="section__title">{p.position.title}</h2>
+            <p class="section__paragraph" set:html={p.position.paragraph_1}></p>
+            <p class="section__paragraph" set:html={p.position.paragraph_2}></p>
           </div>
         </div>
       </div>
@@ -46,21 +47,13 @@ const p = i18n.products_volt;
       <div class="col-wrap">
         <div class="editorial-grid">
           <aside class="section__aside">
-            <p class="section-num">{p.bridge.num}</p>
-            <p class="marginalia">{p.bridge.marginalia}</p>
+            <p class="section-num">{p.origin.num}</p>
+            <p class="marginalia">{p.origin.marginalia}</p>
           </aside>
           <div class="section__body">
-            <h2 class="section__title">{p.bridge.title}</h2>
-            <p class="section__paragraph" set:html={p.bridge.paragraph}></p>
-            <ul class="bridge-relay">
-              {p.bridge.relays.map((r: { from: string; to: string }) => (
-                <li>
-                  <span class="bridge-relay__from">{r.from}</span>
-                  <span class="bridge-relay__arrow" aria-hidden="true">→</span>
-                  <span class="bridge-relay__to">{r.to}</span>
-                </li>
-              ))}
-            </ul>
+            <h2 class="section__title">{p.origin.title}</h2>
+            <p class="section__paragraph" set:html={p.origin.paragraph_1}></p>
+            <p class="section__paragraph" set:html={p.origin.paragraph_2}></p>
           </div>
         </div>
       </div>
@@ -70,30 +63,12 @@ const p = i18n.products_volt;
       <div class="col-wrap">
         <div class="editorial-grid">
           <aside class="section__aside">
-            <p class="section-num">{p.stack.num}</p>
-            <p class="marginalia">{p.stack.marginalia}</p>
+            <p class="section-num">{p.progress.num}</p>
+            <p class="marginalia">{p.progress.marginalia}</p>
           </aside>
           <div class="section__body">
-            <h2 class="section__title">{p.stack.title}</h2>
-            <ul class="check-list">
-              {p.stack.items.map((item: string) => <li>{item}</li>)}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="product-section reveal">
-      <div class="col-wrap">
-        <div class="editorial-grid">
-          <aside class="section__aside">
-            <p class="section-num">{p.operation.num}</p>
-            <p class="marginalia">{p.operation.marginalia}</p>
-          </aside>
-          <div class="section__body">
-            <h2 class="section__title">{p.operation.title}</h2>
-            <p class="section__paragraph" set:html={p.operation.paragraph_1}></p>
-            <p class="section__paragraph section__paragraph--quiet" set:html={p.operation.paragraph_2}></p>
+            <h2 class="section__title">{p.progress.title}</h2>
+            <p class="section__paragraph" set:html={p.progress.paragraph_1}></p>
           </div>
         </div>
       </div>
