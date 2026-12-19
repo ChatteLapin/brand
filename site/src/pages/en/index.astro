@@ -9,7 +9,7 @@ import i18n from '../../../../data/i18n/en.yaml';
 import '../../styles/pages/top.css';
 
 // mission.bridge は yaml 辞書では dict 構造、 レンダリング順序を明示するため 4 件を配列化。 ja と同仕様。
-const bridgeItems = [i18n.mission.bridge.talent, i18n.mission.bridge.volt, i18n.mission.bridge.business, i18n.mission.bridge.brand];
+const bridgeItems = [i18n.mission.bridge.talent, i18n.mission.bridge.volt, i18n.mission.bridge.kan, i18n.mission.bridge.brand];
 ---
 
 <Layout
@@ -155,10 +155,10 @@ const bridgeItems = [i18n.mission.bridge.talent, i18n.mission.bridge.volt, i18n.
               number="02"
             />
             <ProductCard
-              name={i18n.products.cards.business.name}
-              tagline={i18n.products.cards.business.tagline}
-              href="/en/products/business-automation"
-              badge={i18n.products.cards.business.badge}
+              name={i18n.products.cards.kan.name}
+              tagline={i18n.products.cards.kan.tagline}
+              href="/en/products/kan"
+              badge={i18n.products.cards.kan.badge}
               size="medium"
               number="03"
             />

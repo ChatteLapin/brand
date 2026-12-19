@@ -62,7 +62,7 @@ brand/
 - `/` — 事業者紹介 + 主力プロダクト + 周辺活動 + 事業概要 + 事業者プロフィール + お問合せ (= single-page スクロール構造)
 - `/products/talent` — 主力プロダクト Talent 紹介ページ (= talent docs 公開可能部分のサブセット、 talent の成長に合わせて同期更新)
 - `/products/volt` — 実験プロダクト紹介ページ
-- `/products/business-automation` — AI 会計自動化基盤紹介ページ
+- `/products/kan` — 開発中のプロダクト kan (仮称) の紹介ページ (旧 `/products/business-automation` は `site/public/_redirects` で転送)
 - `/products/brand` — ブランド・広報資産基盤紹介ページ (= 本 repo 自身)
 
 ## 各 prj への展開 (= デザイン資産の cp 取り込み)
