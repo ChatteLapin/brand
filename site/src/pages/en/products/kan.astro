@@ -1,9 +1,10 @@
 ---
-import Layout from '../../components/Layout.astro';
-import i18n from '../../../../data/i18n/ja.yaml';
-import '../../styles/products/business.css';
+// kan (仮称) の紹介ページ。 書くのは「何をするものか」 と「今どの段階か」 まで。
+// 文言は data/i18n/{ja,en}.yaml の products_kan。
+import Layout from '../../../components/Layout.astro';
+import i18n from '../../../../../data/i18n/en.yaml';
 
-const p = i18n.products_business;
+const p = i18n.products_kan;
 ---
 
 <Layout title={p.layout.title} description={p.layout.description}>
@@ -11,7 +12,7 @@ const p = i18n.products_business;
     <header class="product-header reveal">
       <div class="col-wrap">
         <p class="product-header__breadcrumb">
-          <a href="/#products">{p.breadcrumb_label}</a>
+          <a href="/en#products">{p.breadcrumb_label}</a>
           <span aria-hidden="true">/</span>
           <span>{p.header.title}</span>
         </p>
@@ -21,7 +22,7 @@ const p = i18n.products_business;
         <div class="product-header__meta">
           <div><span>{p.header.meta.field_label}</span><strong>{p.header.meta.field_value}</strong></div>
           <div><span>{p.header.meta.status_label}</span><strong>{p.header.meta.status_value}</strong></div>
-          <div><span>{p.header.meta.policy_label}</span><strong>{p.header.meta.policy_value}</strong></div>
+          <div><span>{p.header.meta.name_label}</span><strong>{p.header.meta.name_value}</strong></div>
         </div>
       </div>
     </header>
@@ -37,7 +38,6 @@ const p = i18n.products_business;
             <h2 class="section__title">{p.position.title}</h2>
             <p class="section__paragraph" set:html={p.position.paragraph_1}></p>
             <p class="section__paragraph" set:html={p.position.paragraph_2}></p>
-            <p class="section__paragraph section__paragraph--quiet" set:html={p.position.paragraph_3}></p>
           </div>
         </div>
       </div>
@@ -47,22 +47,12 @@ const p = i18n.products_business;
       <div class="col-wrap">
         <div class="editorial-grid">
           <aside class="section__aside">
-            <p class="section-num">{p.pipeline.num}</p>
-            <p class="marginalia">{p.pipeline.marginalia}</p>
+            <p class="section-num">{p.stance.num}</p>
+            <p class="marginalia">{p.stance.marginalia}</p>
           </aside>
           <div class="section__body">
-            <h2 class="section__title">{p.pipeline.title}</h2>
-            <ol class="layer-list">
-              {p.pipeline.layers.map((layer: { num: string; title: string; text: string }) => (
-                <li class="layer-list__item">
-                  <span class="layer-list__num">{layer.num}</span>
-                  <div class="layer-list__body">
-                    <h3 class="layer-list__title">{layer.title}</h3>
-                    <p class="layer-list__text">{layer.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <h2 class="section__title">{p.stance.title}</h2>
+            <p class="section__paragraph" set:html={p.stance.paragraph_1}></p>
           </div>
         </div>
       </div>
@@ -78,24 +68,6 @@ const p = i18n.products_business;
           <div class="section__body">
             <h2 class="section__title">{p.progress.title}</h2>
             <p class="section__paragraph" set:html={p.progress.paragraph_1}></p>
-            <p class="section__paragraph" set:html={p.progress.paragraph_2}></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="product-section reveal">
-      <div class="col-wrap">
-        <div class="editorial-grid">
-          <aside class="section__aside">
-            <p class="section-num">{p.stack.num}</p>
-            <p class="marginalia">{p.stack.marginalia}</p>
-          </aside>
-          <div class="section__body">
-            <h2 class="section__title">{p.stack.title}</h2>
-            <ul class="check-list">
-              {p.stack.items.map((item: string) => <li>{item}</li>)}
-            </ul>
           </div>
         </div>
       </div>

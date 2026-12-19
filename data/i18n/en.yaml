@@ -63,10 +63,10 @@ mission:
       num: "02"
       title: "Experiment — volt"
       text: "A proof-of-concept project to rebind, with AI, the small ties between people in a digital space."
-    business:
+    kan:
       num: "03"
-      title: "Operations — mon"
-      text: "Reweaving paper receipts and ledgers, into the digital, through AI."
+      title: "In development — kan (working title)"
+      text: "Placing the documents of a life, asleep in a drawer, back into to-dos with deadlines."
     brand:
       num: "04"
       title: "Brand — brand"
@@ -85,7 +85,7 @@ about:
   overview:
     subtitle: "Business overview."
     paragraph_1: "ChatteLapin's industry is <strong>Software Development</strong>. With a single tool — software — we place quiet time within the realms of <strong>culture, education, and community operations</strong>. This is the core of the business."
-    paragraph_2: "The flagship is the new game project <strong>Talent</strong> (a PWA game weaving global cultures × business simulation × education). Around this core, we run in parallel — in-house — the surrounding activities: a proof-of-concept project for AI-assisted community operations, an AI-driven accounting automation platform that supports our operations, and a public foundation consolidating brand and communications assets."
+    paragraph_2: "The flagship is the new game project <strong>Talent</strong> (a PWA game weaving global cultures × business simulation × education). Around this core, we run in parallel — in-house — the surrounding activities: a proof-of-concept project for AI-assisted community operations, a product in development that turns the documents of a life into to-dos with deadlines (kan, a working title), and a public foundation consolidating brand and communications assets."
     paragraph_3: 'None of these are independent "product lines"; they are a set of means derived from a single mission.'
   legacy:
     subtitle: "Prelude — inherited from the ChatteLapin musical theatre."
@@ -122,7 +122,7 @@ products:
   lede: "The product offered to the outside world, carrying the long-term revenue and social value of the business."
   divider_label: "and supporting it"
   subtitle: "Surrounding work that supports the flagship."
-  satellite_lede: "Proof-of-concept projects, internal operating infrastructure, and a public brand foundation — together they make the development and long-term operation of the flagship possible."
+  satellite_lede: "Proof-of-concept projects, a product in development, and a public brand foundation — together they make the development and long-term operation of the flagship possible."
   cards:
     talent:
       name: "Talent"
@@ -132,68 +132,47 @@ products:
       name: "volt"
       tagline: "A proof-of-concept project for AI-assisted community operations. Also a technical precursor to Talent's B2B school features (= classroom mode / community operation)."
       badge: "Experiment"
-    business:
-      name: "mon"
-      tagline: "An AI-driven accounting automation platform built on the freee API and Claude Vision. An internal mechanism designed to minimize the operational hours of running a business, so that time can be concentrated on the flagship."
-      badge: "Operating base"
+    kan:
+      name: "kan (working title)"
+      tagline: "Holds the documents of a life — money, health, contracts, manuals — and turns them into to-dos with deadlines. It gives no advice or diagnoses: records, outlook, and general guidance only."
+      badge: "In development"
     brand:
       name: "brand"
       tagline: "A public brand and communications foundation that consolidates the logo, guidelines, official site source, and future printed materials. The source of truth for a brand experience that does not waver between print and screen."
       badge: "Public brand"
 
-products_business:
+products_kan:
   layout:
-    title: "mon — AI accounting automation"
-    description: "An accounting automation platform built on the freee API and Claude Vision. ChatteLapin's internal operating foundation that reweaves paper receipts and ledgers into the digital, through AI."
+    title: "kan (working title) — life documents and deadlines"
+    description: "Holds the documents of a life — money, health, contracts, manuals — and turns them into to-dos with deadlines. A product in development at ChatteLapin (kan is a working title)."
   breadcrumb_label: "Products"
   header:
-    eyebrow: "Operating base"
-    title: "mon"
-    tagline: "AI-driven accounting automation — an operating foundation."
+    eyebrow: "In development"
+    title: "kan"
+    tagline: "The documents of a life, turned into to-dos with deadlines."
     meta:
       field_label: "Field"
-      field_value: "freee × Claude Vision"
+      field_value: "Life documents and deadlines"
       status_label: "Status"
-      status_value: "Phase 0 completed (2026-05-21)"
-      policy_label: "Policy"
-      policy_value: "Developed with OSS publication in mind"
+      status_value: "In development"
+      name_label: "Name"
+      name_value: "Working title (code name)"
   position:
     num: "§ 01"
     marginalia: "Position"
     title: "Positioning."
-    paragraph_1: 'mon is ChatteLapin''s <strong>operating foundation</strong>. It is not sold as a product; it is a mechanism to minimize the operational hours of running the business. It implements the mission "Place a quiet hour between technology and the analog" in the realm of accounting — perhaps the one that most aggressively steals time and attention.'
-    paragraph_2: 'The motivation for choosing sole proprietorship was itself "much of accounting looks automatable with AI." By building the automation foundation in-house, the proprietor''s own time is redirected toward product development and creative work.'
-    paragraph_3: 'With future open-sourcing in mind, the project is maintained as an implementation record that can serve as a reference for sole proprietors and developers in a similar position.'
-  pipeline:
+    paragraph_1: 'kan (working title) is software that holds the <strong>documents of a life</strong> that quietly pile up at home — money, health, contracts, manuals — and turns them into <strong>to-dos with deadlines</strong>.'
+    paragraph_2: 'Most documents matter not on the day they arrive, but on the day something is due: a renewal, a payment, a review. Placing the paper asleep in a drawer back into the shape of "what to do, and by when" — kan is an attempt to give form to the mission "Place a quiet hour between technology and the analog" in the familiar realm of household documents.'
+  stance:
     num: "§ 02"
-    marginalia: "Pipeline"
-    title: "Three-layer pipeline."
-    layers:
-      - num: "01"
-        title: "Automatic ingestion from banks / cards"
-        text: 'Transactions from the trade-name bank account and various cards are pulled in via freee''s auto-sync; a rules engine maps each description to an account item. A confidence threshold splits "auto-confirm" from "awaits review".'
-      - num: "02"
-        title: "Reweaving paper receipts with AI"
-        text: "Paper receipts photographed on a smartphone arrive via Discord → Claude Vision (= a multimodal LLM) performs OCR and account-item inference in a single shot → the freee API registers the journal entry and attaches the image (= compliant with Japan's e-Document Preservation Act). The certainty of analog paper is bridged into the digital ledger."
-      - num: "03"
-        title: "Monthly automatic checks / reports"
-        text: "Balance reconciliation, anomaly detection, automatic generation and delivery of a monthly P&L PDF. A tax-saving scheme simulation is also integrated, minimizing the aggregation cost at tax-filing time."
+    marginalia: "Stance"
+    title: "What it does not do."
+    paragraph_1: 'kan <strong>does not give advice or make diagnoses</strong>. What it handles is the record of the documents it holds, the outlook on deadlines that can be read from them, and general guidance. Decisions about money, health, and contracts are designed to remain with the person.'
   progress:
     num: "§ 03"
     marginalia: "Progress"
     title: "Development status."
-    paragraph_1: '<strong>Phase 0 scaffolding was completed on 2026-05-21.</strong> App registration on the freee developer portal, implementation of the OAuth 2.0 authorization flow, and a working connection to the transactions API have all been reached.'
-    paragraph_2: 'Phase 1 (= rules engine + home-business allocation + tax-saving simulation) will start once the trade-name bank account is opened. Phase 2 (= Discord Bot + Claude Vision receipt OCR) follows the stabilization of Phase 1.'
-  stack:
-    num: "§ 04"
-    marginalia: "Stack"
-    title: "Technical stack."
-    items:
-      - "TypeScript + tsx (= no build step)"
-      - "freee Accounting API (= OAuth 2.0)"
-      - "Anthropic Claude Vision (= Claude 4.x / multimodal)"
-      - "discord.js (= Bot intake channel)"
-      - "zod (= API response validation)"
+    paragraph_1: '<strong>In development.</strong> No features are publicly available at this time. The name kan is a working title used during development.'
   links:
     num: "§ —"
     marginalia: "Links"
@@ -204,7 +183,6 @@ products_business:
         text: "Contact section on the front page"
         note: ""
         external: false
-
 products_volt:
   layout:
     title: "volt"

@@ -106,7 +106,7 @@ export interface MissionDict {
   bridge: {
     talent: BridgeItem;
     volt: BridgeItem;
-    business: BridgeItem;
+    kan: BridgeItem;
     brand: BridgeItem;
   };
 }
@@ -180,7 +180,7 @@ export interface ProductsDict {
   cards: {
     talent: ProductCardSummary;
     volt: ProductCardSummary;
-    business: ProductCardSummary;
+    kan: ProductCardSummary;
     brand: ProductCardSummary;
   };
 }
@@ -203,56 +203,32 @@ export interface ProductHeaderBase {
 
 // 各 product で meta の追加 key が違うため、 page 別に header type を分ける
 
-// --- products_business ---
+// --- products_kan ---
 
-export interface ProductBusinessHeader extends ProductHeaderBase {
+export interface ProductKanHeader extends ProductHeaderBase {
   meta: {
     field_label: string;
     field_value: string;
     status_label: string;
     status_value: string;
-    policy_label: string;
-    policy_value: string;
+    name_label: string;
+    name_value: string;
   };
 }
 
-export interface ProductPipelineLayer {
+interface ProductTextSection {
   num: string;
+  marginalia: string;
   title: string;
-  text: string;
 }
 
-export interface ProductsBusinessDict {
+export interface ProductsKanDict {
   layout: ProductLayout;
   breadcrumb_label: string;
-  header: ProductBusinessHeader;
-  position: {
-    num: string;
-    marginalia: string;
-    title: string;
-    paragraph_1: string;
-    paragraph_2: string;
-    paragraph_3: string;
-  };
-  pipeline: {
-    num: string;
-    marginalia: string;
-    title: string;
-    layers: ProductPipelineLayer[];
-  };
-  progress: {
-    num: string;
-    marginalia: string;
-    title: string;
-    paragraph_1: string;
-    paragraph_2: string;
-  };
-  stack: {
-    num: string;
-    marginalia: string;
-    title: string;
-    items: string[];
-  };
+  header: ProductKanHeader;
+  position: ProductTextSection & { paragraph_1: string; paragraph_2: string };
+  stance: ProductTextSection & { paragraph_1: string };
+  progress: ProductTextSection & { paragraph_1: string };
   links: LinksSection;
 }
 
@@ -560,7 +536,7 @@ export interface I18nDict {
   mission: MissionDict;
   about: AboutDict;
   products: ProductsDict;
-  products_business: ProductsBusinessDict;
+  products_kan: ProductsKanDict;
   products_volt: ProductsVoltDict;
   products_brand: ProductsBrandDict;
   products_talent: ProductsTalentDict;

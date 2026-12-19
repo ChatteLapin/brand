@@ -63,10 +63,10 @@ mission:
       num: "02"
       title: "実験 — volt"
       text: "デジタル空間に、 人と人の縁を AI で結びなおす実証実験。"
-    business:
+    kan:
       num: "03"
-      title: "運営 — mon"
-      text: "紙のレシートと帳簿を、 AI でデジタルに編みなおす。"
+      title: "開発中 — kan (仮称)"
+      text: "引き出しに眠る人生の書類を、 期限つきの「やること」 に置きなおす。"
     brand:
       num: "04"
       title: "広報 — brand"
@@ -85,7 +85,7 @@ about:
   overview:
     subtitle: "事業の概要。"
     paragraph_1: 'ChatteLapin の業種は <strong>ソフトウェア開発業</strong> です。 ソフトウェアという一つの道具で、 <strong>文化・教育・コミュニティ運営</strong> の領域に静かな時間を置く — それが事業の中核です。'
-    paragraph_2: '主力は新規ゲーム事業『<a href="/products/talent">Talent</a>』 (= 国際文化 × 経営シミュレーション × 教育の PWA ゲーム)。 これを軸として、 周辺の活動 (= AI 活用コミュニティ運営の実証実験、 事業運営を支える AI 駆動 会計自動化基盤、 ブランド・広報資産を一元化する公開基盤) を内製で並行展開しています。'
+    paragraph_2: '主力は新規ゲーム事業『<a href="/products/talent">Talent</a>』 (= 国際文化 × 経営シミュレーション × 教育の PWA ゲーム)。 これを軸として、 周辺の活動 (= AI 活用コミュニティ運営の実証実験、 人生の書類を期限つきの「やること」 に変える開発中のプロダクト (= kan、 仮称)、 ブランド・広報資産を一元化する公開基盤) を内製で並行展開しています。'
     paragraph_3: 'いずれも独立した「製品ライン」 ではなく、 ひとつのミッションから派生した手段の集合として位置づけています。'
   legacy:
     subtitle: "前史 — 音楽劇団シャラパンからの継承。"
@@ -122,7 +122,7 @@ products:
   lede: "外部に提供する、 事業の長期的な収益と社会的価値の軸を担うプロダクト。"
   divider_label: "そして、 これを支える"
   subtitle: "主力を支える周辺の取り組み。"
-  satellite_lede: "主力プロダクトの開発と長期運営を可能にするための、 実証実験プロジェクト・内部運営基盤・公開ブランド広報基盤。"
+  satellite_lede: "主力プロダクトの開発と長期運営を可能にするための、 実証実験プロジェクト・開発中のプロダクト・公開ブランド広報基盤。"
   cards:
     talent:
       name: "Talent"
@@ -132,68 +132,47 @@ products:
       name: "volt"
       tagline: "AI 活用 コミュニティ運営の実証実験。 talent の B2B 教育機関向け機能 (= 教室モード / コミュニティ運営) の前段技術検証を兼ねます。"
       badge: "実験"
-    business:
-      name: "mon"
-      tagline: "freee API + Claude Vision による AI 駆動 会計自動化基盤。 事業運営の実務時間を最小化し、 主力プロダクト開発に時間を集中投下するための内部仕組み。"
-      badge: "運営基盤"
+    kan:
+      name: "kan (仮称)"
+      tagline: "お金・健康・契約・説明書など、 人生の書類を預かり、 期限つきの「やること」 に変える。 助言や診断はせず、 記録と見通しと一般的な案内まで。"
+      badge: "開発中"
     brand:
       name: "brand"
       tagline: "ロゴ・ガイドライン・公式サイトのソース・将来の広報物を集約する公開ブランド・広報資産基盤。 印刷物と画面の双方で揺らがないブランド体験の source of truth。"
       badge: "公開ブランド・広報"
 
-products_business:
+products_kan:
   layout:
-    title: "mon — AI 会計自動化"
-    description: "freee API + Claude Vision による会計自動化基盤。 紙のレシートと帳簿を AI でデジタルに編みなおす ChatteLapin 内部運用基盤。"
+    title: "kan (仮称) — 人生の書類と期限"
+    description: "お金・健康・契約・説明書など、 人生の書類を預かり、 期限つきの「やること」 に変える。 シャラパン (ChatteLapin) が開発中のプロダクト (= kan は仮称)。"
   breadcrumb_label: "プロダクト"
   header:
-    eyebrow: "運営基盤"
-    title: "mon"
-    tagline: "AI 駆動 会計自動化 — 事業運営基盤。"
+    eyebrow: "開発中"
+    title: "kan"
+    tagline: "人生の書類を、 期限つきの「やること」 に。"
     meta:
       field_label: "分野"
-      field_value: "freee × Claude Vision"
+      field_value: "人生の書類と期限"
       status_label: "状態"
-      status_value: "Phase 0 完了 (2026-05-21)"
-      policy_label: "方針"
-      policy_value: "OSS 化前提で開発進行"
+      status_value: "開発中"
+      name_label: "名前"
+      name_value: "仮称 (= コードネーム)"
   position:
     num: "§ 01"
     marginalia: "Position"
     title: "位置づけ。"
-    paragraph_1: 'mon は、 ChatteLapin の <strong>事業運営基盤</strong> です。 商品として外販はせず、 事業運営の実務時間を最小化するための仕組みです。 ミッション「テクノロジーとアナログの間に、 静かな時間を置く」 を、 会計実務という最も「手間と時間を奪う領域」 で実装しています。'
-    paragraph_2: '個人事業を選んだ動機自体が「会計のかなりの部分を AI で自動化できそうだから」 でした。 自動化基盤を内製することで、 事業者本人の時間をプロダクト開発・創造活動に振り向けられる構造を作ります。'
-    paragraph_3: '将来的なオープンソース公開を視野に入れ、 同じ立場の個人事業者・開発者の参考となる実装記録として整備していきます。'
-  pipeline:
+    paragraph_1: 'kan (仮称) は、 お金・健康・契約・説明書など、 暮らしの中で手元にたまっていく <strong>人生の書類</strong> を預かり、 <strong>期限つきの「やること」</strong> に変えるソフトウェアです。'
+    paragraph_2: '書類の多くは、 届いた日ではなく、 更新や支払い、 見直しの期限の日に意味を持ちます。 引き出しに眠る紙を「いつ・何をすればよいか」 の形に置きなおす ーー ミッション「テクノロジーとアナログの間に、 静かな時間を置く」 を、 暮らしの書類という身近な領域で形にする試みです。'
+  stance:
     num: "§ 02"
-    marginalia: "Pipeline"
-    title: "3 層パイプライン。"
-    layers:
-      - num: "01"
-        title: "銀行 / カードの自動取り込み"
-        text: "屋号口座と各種カードからの取引を freee 自動同期で取り込み、 自動仕訳ルールエンジンが摘要 → 勘定科目をマッピング。 信頼度しきい値で「自動確定」 と「レビュー待ち」 を分岐します。"
-      - num: "02"
-        title: "紙のレシートを AI で編みなおす"
-        text: "スマートフォンで撮影した紙のレシートを Discord 経由で受信 → Claude Vision (= マルチモーダル LLM) で OCR + 勘定科目推論を一発実行 → freee API で仕訳登録 + 画像添付 (= 電子帳簿保存法対応)。 アナログな紙の確かさを、 デジタルの帳簿に橋渡しします。"
-      - num: "03"
-        title: "月次自動チェック / レポート"
-        text: "残高合致チェック、 異常検知、 月次収支 PDF レポートの自動生成と通知。 節税スキーム適用シミュレーションも統合し、 確定申告期の集計コストを最小化します。"
+    marginalia: "Stance"
+    title: "しないこと。"
+    paragraph_1: 'kan は <strong>助言や診断をしません</strong>。 扱うのは、 預かった書類の記録と、 そこから読み取れる期限の見通し、 そして一般的な案内までです。 お金・健康・契約についての判断は、 本人が行うものとして設計しています。'
   progress:
     num: "§ 03"
     marginalia: "Progress"
     title: "開発状況。"
-    paragraph_1: '<strong>2026-05-21 に Phase 0 骨格完了</strong>。 freee 開発者ポータルでアプリ登録 / OAuth 2.0 認可フロー実装 / 取引取得 API 接続動作確認まで到達済です。'
-    paragraph_2: 'Phase 1 (= 自動仕訳ルールエンジン + 家事按分 + 節税シミュレーション) は屋号口座開設完了後に着手予定。 Phase 2 (= Discord Bot + Claude Vision レシート OCR) は Phase 1 安定後。'
-  stack:
-    num: "§ 04"
-    marginalia: "Stack"
-    title: "技術スタック。"
-    items:
-      - "TypeScript + tsx (= ビルド不要)"
-      - "freee 会計 API (= OAuth 2.0)"
-      - "Anthropic Claude Vision (= Claude 4.x / マルチモーダル)"
-      - "discord.js (= Bot 受付チャネル)"
-      - "zod (= API レスポンス validation)"
+    paragraph_1: '<strong>開発中</strong> です。 現在、 一般に公開している機能はありません。 名前の kan は開発上の仮称です。'
   links:
     num: "§ —"
     marginalia: "Links"
@@ -204,7 +183,6 @@ products_business:
         text: "トップページのお問合せセクション"
         note: ""
         external: false
-
 products_volt:
   layout:
     title: "volt"
