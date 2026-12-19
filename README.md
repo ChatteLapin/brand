@@ -55,7 +55,7 @@ brand/
 - フレームワーク: Astro v5 (= 静的サイトジェネレータ)
 - スタイル: Tailwind CSS
 - デプロイ: Cloudflare Pages (= 本 repo を接続、 Build root = `site/`)
-- 開発: `cd site && npm install && npm run dev` (= localhost:5176 で HMR)
+- 開発: `cd site && npm install && npm run dev` (= localhost:5178 で HMR)
 - 本番ビルド: `cd site && npm run build` → `site/dist/` 生成
 
 ### 公式サイトの構成
@@ -72,15 +72,15 @@ source of truth = 本 repo。 各 prj は使う時に `cp` で取り込む運用
 ### 例: talent への展開
 
 ```bash
-cd /srv/chattelapin/brand && git pull
+cd ~/src/brand && git pull
 # PWA / iOS icon
-cp icons/icon-192.png         /srv/chattelapin/talent/public/icons/icon-192.png
-cp icons/icon-512.png         /srv/chattelapin/talent/public/icons/icon-512.png
-cp icons/apple-touch-icon.png /srv/chattelapin/talent/public/apple-touch-icon.png
+cp icons/icon-192.png         ~/src/talent/public/icons/icon-192.png
+cp icons/icon-512.png         ~/src/talent/public/icons/icon-512.png
+cp icons/apple-touch-icon.png ~/src/talent/public/apple-touch-icon.png
 # favicon
-cp favicon/favicon-16.png /srv/chattelapin/talent/public/favicon-16.png
-cp favicon/favicon-32.png /srv/chattelapin/talent/public/favicon-32.png
-cp favicon/favicon.ico    /srv/chattelapin/talent/public/favicon.ico
+cp favicon/favicon-16.png ~/src/talent/public/favicon-16.png
+cp favicon/favicon-32.png ~/src/talent/public/favicon-32.png
+cp favicon/favicon.ico    ~/src/talent/public/favicon.ico
 ```
 
 各 prj は `public/` 配下に同名で配置することで、 web 慣習通り `<link rel>` で参照できる。

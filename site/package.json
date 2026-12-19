@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev --host 0.0.0.0 --port 5176",
+    "dev": "astro dev --host 0.0.0.0 --port 5178",
     "build": "astro build",
-    "preview": "astro preview --host 0.0.0.0 --port 5176",
+    "preview": "astro preview --host 0.0.0.0 --port 5178",
     "astro": "astro",
     "type-check": "astro check"
   },
