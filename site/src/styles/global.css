@@ -1,4 +1,10 @@
+/* 層の順。 後ろほど強い。 層に入れない指定 (= このファイルの残り) がいちばん強い */
+@layer theme, base, kumi, components, utilities;
 @import "tailwindcss";
+@import "../../../kumi/kumi.css";
+
+/* 見出しの明朝。 scripts/font-chars.mjs が作る */
+@import "../assets/fonts/shippori-kumi.css";
 
 /* ============================================================
  * 光と色
@@ -23,7 +29,7 @@
 
   --sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
   --latin: 'EB Garamond', Georgia, serif;
-  --serif: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --serif: 'Shippori Kumi', 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --page: 82rem;
   --gutter: clamp(1.25rem, 4.5vw, 4rem);
 }
@@ -61,15 +67,14 @@ body {
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.95;
-  font-feature-settings: "palt" 1;
-  line-break: strict;
+  --kumi-air: 1.08;
   overflow-wrap: anywhere;
   overflow-x: clip;
   transition: background-color 0.9s, color 0.9s;
 }
 :lang(en) body { line-height: 1.7; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.4; text-wrap: balance; word-break: auto-phrase; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 :lang(en) :is(h1, h2, h3) { font-weight: 500; }
 strong { font-weight: 700; }
 
@@ -105,7 +110,7 @@ a:hover { color: var(--mark); }
 }
 .button:hover { background: var(--mark); color: var(--paper); }
 
-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.8; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 th, td { padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { color: var(--soft); font-weight: 500; }
 code { font-size: 0.95em; }
@@ -149,6 +154,7 @@ code { font-size: 0.95em; }
 .product-header__eyebrow { margin: 0 0 0.875rem; }
 .product-header__title {
   font-family: var(--latin);
+  letter-spacing: 0;
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 600;
   margin: 0 0 1rem;
@@ -160,9 +166,6 @@ code { font-size: 0.95em; }
   font-size: clamp(1.125rem, 2.5vw, 1.375rem);
   color: var(--soft);
   margin: 0 0 2.5rem;
-  max-width: 60ch;
-  text-wrap: balance;
-  word-break: auto-phrase;
 }
 .product-header__meta {
   display: grid;
@@ -249,10 +252,8 @@ code { font-size: 0.95em; }
 .product-section .section__paragraph {
   font-family: var(--sans);
   font-size: 0.9375rem;
-  line-height: 1.95;
   color: var(--ink);
   margin: 0 0 1.25rem;
-  max-width: 62ch;
 }
 .product-section .section__paragraph--quiet {
   color: var(--soft);
@@ -274,7 +275,6 @@ code { font-size: 0.95em; }
   gap: 0.75rem;
   font-family: var(--sans);
   font-size: 0.9375rem;
-  line-height: 1.85;
   color: var(--ink);
 }
 .check-list li::before {

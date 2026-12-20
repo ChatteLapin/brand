@@ -35,12 +35,9 @@
 /* 日本語は縦に組む */
 :lang(ja) .hero__words { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
 :lang(ja) .hero__title {
-  writing-mode: vertical-rl;
   font-size: clamp(2.5rem, 4.9vw, 4.5rem);
   line-height: 1.5;
-  letter-spacing: 0.04em;
   white-space: nowrap;
-  font-feature-settings: normal;
 }
 :lang(ja) .hero__title span { display: block; }
 :lang(ja) .hero__lede { max-width: 15rem; font-size: 1rem; }
@@ -50,6 +47,7 @@
 @media (max-width: 820px) {
   .hero__main { flex-direction: column; align-items: stretch; }
   .hero__art { width: min(100%, 25rem); margin: 0 auto; }
+  :lang(ja) .hero__words { gap: 1rem; }
 }
 
 /* ---- Talent ---- */
@@ -64,7 +62,7 @@
 }
 .talent__words { flex: 1 1 22rem; min-width: 0; }
 .talent__name { margin: 0; font-family: var(--latin); font-weight: 500; font-size: clamp(5rem, 11vw, 10rem); line-height: 0.9; letter-spacing: -0.03em; }
-.talent__lead { margin: 2rem 0 0; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.6; word-break: auto-phrase; }
+.talent__lead { margin: 2rem 0 0; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; }
 .talent__text { margin: 1.25rem 0 0; max-width: 34rem; color: var(--soft); }
 .talent__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2rem; font-weight: 700; }
 .talent__coin { filter: drop-shadow(var(--cast) rgb(var(--shade))); flex: 0 1 25rem; min-width: 0; margin: 0 auto; perspective: 900px; }
@@ -82,7 +80,7 @@
   transition: border-color 0.3s;
 }
 .works__row:hover { border-color: var(--mark); }
-.works__name { flex: 1 1 14rem; margin: 0; font-family: var(--latin); font-weight: 400; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1; }
+.works__name { flex: 1 1 14rem; margin: 0; font-family: var(--latin); font-weight: 400; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1; letter-spacing: 0; }
 .works__body { flex: 2 1 22rem; min-width: 0; }
 .works__body p { margin: 0; max-width: 40rem; }
 .works__body .works__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 0.75rem; color: var(--soft); }
@@ -100,7 +98,7 @@
 }
 .pair > * { flex: 1 1 min(24rem, 100%); min-width: 0; margin: 0; }
 .pair--contact { padding-top: 0; padding-bottom: clamp(4rem, 8vw, 7rem); }
-.pair__title { margin: 0; text-wrap: wrap; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.4; }
+.pair__title { margin: 0; text-wrap: wrap; font-size: clamp(2rem, 4vw, 3.5rem); }
 .pair__title span { display: inline-block; white-space: pre; }
 .pair__text { margin: 2rem 0 0; max-width: 34rem; }
 .pair--contact p:last-child { margin: 2rem 0 0; }

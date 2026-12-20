@@ -73,7 +73,7 @@ const jsonLd = {
         data-art
       />
       <div class="hero__words">
-        <h1 class="hero__title">
+        <h1 class="hero__title" data-kumi={locale === 'ja' ? 'tate' : 'display'}>
           <span>{t.hero.title.line1}</span>{' '}
           <span>{t.hero.title.line2}</span>{' '}
           <span>{t.hero.title.line3}</span>
@@ -87,7 +87,7 @@ const jsonLd = {
   <section id="products" class="talent">
     <div class="talent__words">
       <h2 class="talent__name">{talent.name}</h2>
-      <p class="talent__lead">{talent.lead}</p>
+      <p class="talent__lead" data-kumi="display">{talent.lead}</p>
       <p class="talent__text">{talent.text}</p>
       <p><a href={`${prefix}/products/talent`} class="talent__link">{talent.link}</a></p>
     </div>
