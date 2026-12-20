@@ -1,8 +1,8 @@
 /* トップページ (日英共通、 components/Top.astro) */
 
 /* ---- 紙と絵 ---- */
-.hero { position: relative; min-height: 56rem; display: flex; flex-direction: column; }
-.hero > .site-header, .hero__main, .hero__light { width: 100%; max-width: var(--page); margin-inline: auto; }
+.hero { position: relative; min-height: 51.5rem; display: flex; flex-direction: column; }
+.hero__main, .hero__light { width: 100%; max-width: var(--page); margin-inline: auto; }
 .hero__main {
   position: relative;
   flex: 1;

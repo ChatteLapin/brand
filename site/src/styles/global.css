@@ -52,7 +52,7 @@
  * 土台
  * ============================================================ */
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
 
 body {
   position: relative;
@@ -201,7 +201,7 @@ code { font-size: 0.95em; }
   .product-section .section__body { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 4rem; }
   .product-section .section__body > * { grid-column: 2; }
   .product-section .section__body > :nth-child(2) { margin-top: 0; }
-  .product-section .section__title { grid-column: 1; grid-row: 1 / span 40; align-self: start; position: sticky; top: 2rem; }
+  .product-section .section__title { grid-column: 1; grid-row: 1 / span 40; align-self: start; position: sticky; top: 6.5rem; }
 }
 .product-section .section__epigraph {
   font-family: var(--serif);

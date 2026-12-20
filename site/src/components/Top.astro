@@ -2,7 +2,6 @@
 // トップページ (日英共通)。 文言は data/i18n/{ja,en}.yaml、 紙に光をあてる描画は scripts/paper.ts
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
-import Header from './Header.astro';
 import LightSwitch from './LightSwitch.astro';
 import artwork from '../assets/chattelapin-logotype.png';
 import coin from '../assets/products/talent/coin.webp';
@@ -32,9 +31,8 @@ const info = [
 ];
 ---
 
-<Layout title="ChatteLapin" description={description} locale={locale} header={false}>
+<Layout title="ChatteLapin" description={description} locale={locale}>
   <div id="top" class="hero">
-    <Header />
     <div class="hero__main">
       <Image
         src={artwork}

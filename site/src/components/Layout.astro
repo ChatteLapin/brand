@@ -14,8 +14,6 @@ interface Props {
   description?: string;
   ogImage?: string;
   locale?: 'ja' | 'en';
-  /** トップは紙の絵の上に自分で Header を置くので、 false にする */
-  header?: boolean;
 }
 
 const inferredLocale: 'ja' | 'en' = Astro.url.pathname.startsWith('/en') ? 'en' : 'ja';
@@ -27,7 +25,6 @@ const {
     : 'テクノロジーとアナログの間に、 静かな時間を置く。 シャラパン (ChatteLapin) はソフトウェア開発業として、 文化・教育・コミュニティ運営の領域でデジタルとアナログを橋渡しする個人事業です。',
   ogImage = '/og-image.png',
   locale = inferredLocale,
-  header = true,
 } = Astro.props;
 
 const fullTitle = title === 'ChatteLapin' ? title : `${title} | ChatteLapin`;
@@ -112,7 +109,7 @@ const skipLinkText = locale === 'en' ? 'Skip to main content' : 'メインコン
   <body>
     <div class="paper" data-paper aria-hidden="true"><canvas></canvas></div>
     <a href="#main" class="skip-link">{skipLinkText}</a>
-    {header && <Header />}
+    <Header />
     <main id="main">
       <slot />
     </main>
