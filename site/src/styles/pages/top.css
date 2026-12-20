@@ -1,9 +1,7 @@
 /* トップページ (日英共通、 components/Top.astro) */
 
 /* ---- 紙と絵 ---- */
-.hero { position: relative; min-height: 56rem; display: flex; flex-direction: column; overflow: hidden; }
-.hero__paper { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
-.hero.is-lit .hero__paper { opacity: 1; }
+.hero { position: relative; min-height: 56rem; display: flex; flex-direction: column; }
 .hero > .site-header, .hero__main, .hero__light { width: 100%; max-width: var(--page); margin-inline: auto; }
 .hero__main {
   position: relative;
@@ -28,7 +26,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-light]) .hero__art { filter: brightness(0.6); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 12%, #000 92%, transparent); }
 }
-.hero.is-lit .hero__art { opacity: 0; }
+.is-lit .hero__art { opacity: 0; }
 
 .hero__words { flex: 1; min-width: 0; padding-bottom: 2rem; }
 .hero__title { margin: 0; font-size: clamp(2.625rem, 5vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; }
@@ -69,7 +67,7 @@
 .talent__lead { margin: 2rem 0 0; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.6; word-break: auto-phrase; }
 .talent__text { margin: 1.25rem 0 0; max-width: 34rem; color: var(--soft); }
 .talent__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2rem; font-weight: 700; }
-.talent__coin { flex: 0 1 25rem; min-width: 0; margin: 0 auto; perspective: 900px; }
+.talent__coin { filter: drop-shadow(var(--cast) rgb(var(--shade))); flex: 0 1 25rem; min-width: 0; margin: 0 auto; perspective: 900px; }
 
 /* ---- 支える取り組み ---- */
 .works { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }

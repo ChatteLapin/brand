@@ -19,7 +19,7 @@
  * ============================================================ */
 
 .product-header__grid { display: grid; grid-template-columns: 1fr auto; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-.product-header__coin { width: clamp(12rem, 24vw, 20rem); }
+.product-header__coin { box-shadow: var(--cast) rgb(var(--shade)); width: clamp(12rem, 24vw, 20rem); }
 @media (max-width: 879px) {
   .product-header__grid { grid-template-columns: 1fr; }
   .product-header__coin { order: -1; width: min(60vw, 15rem); }
@@ -50,6 +50,7 @@
   border-radius: 10px;
   border: 1px solid var(--line);
   background-color: var(--panel);
+  box-shadow: var(--cast) -6px rgb(var(--shade));
 }
 
 .product-section__figure--small img {
@@ -103,6 +104,7 @@
   margin: 2rem 0 0;
   padding: 1.5rem 1.75rem;
   background-color: var(--panel);
+  box-shadow: var(--cast) -6px rgb(var(--shade));
   position: relative;
 }
 
@@ -187,6 +189,7 @@
 .axes-grid__item {
   padding: 1.5rem;
   background-color: var(--panel);
+  box-shadow: var(--cast) -6px rgb(var(--shade));
   border: 1px solid var(--line);
   transition: border-color 200ms ease, background-color 200ms ease;
 }
@@ -194,6 +197,7 @@
 .axes-grid__item:hover {
   border-color: var(--mark);
   background-color: var(--panel);
+  box-shadow: var(--cast) -6px rgb(var(--shade));
 }
 
 .axes-grid__num {
@@ -267,6 +271,7 @@
 .category-list__item {
   padding: 1.25rem;
   background-color: var(--panel);
+  box-shadow: var(--cast) -6px rgb(var(--shade));
   border: 1px solid var(--line);
 }
 
@@ -309,6 +314,7 @@
 .thread-list li {
   padding: 1.25rem 1.5rem;
   background-color: var(--panel);
+  box-shadow: var(--cast) -6px rgb(var(--shade));
   font-family: var(--sans);
   font-size: 0.9375rem;
   line-height: 1.95;

@@ -110,6 +110,7 @@ const skipLinkText = locale === 'en' ? 'Skip to main content' : 'メインコン
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
+    <div class="paper" data-paper aria-hidden="true"><canvas></canvas></div>
     <a href="#main" class="skip-link">{skipLinkText}</a>
     {header && <Header />}
     <main id="main">
@@ -119,6 +120,7 @@ const skipLinkText = locale === 'en' ? 'Skip to main content' : 'メインコン
 
     <script>
       import '../scripts/light';
+      import '../scripts/paper';
     </script>
   </body>
 </html>
