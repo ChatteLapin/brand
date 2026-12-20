@@ -53,6 +53,17 @@ export interface LightDict {
   note: string;
 }
 
+/** 検索結果・ブラウザのタブに出る題 */
+export interface SeoDict {
+  top_title: string;
+}
+
+export interface NotFoundDict {
+  title: string;
+  text: string;
+  link: string;
+}
+
 export interface HeaderDict {
   brand_aria: string;
   nav_aria: string;
@@ -363,6 +374,8 @@ export interface ContactDict {
 export interface I18nDict {
   hero: HeroDict;
   light: LightDict;
+  seo: SeoDict;
+  not_found: NotFoundDict;
   header: HeaderDict;
   footer: FooterDict;
   about: AboutDict;

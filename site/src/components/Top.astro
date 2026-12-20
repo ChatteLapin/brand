@@ -29,9 +29,33 @@ const info = [
   [t.about.info.form, businessInfo.business_form[locale]],
   [t.about.info.industry, businessInfo.industry[locale]],
 ];
+// 「シャラパン」と「ChatteLapin」が同じものだと検索エンジンに伝える。個人事業なので法人の項目 (legalName など) は書かない
+const siteUrl = businessInfo.site.official_url;
+const names = { name: businessInfo.name.ja, alternateName: businessInfo.name.en };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}#organization`,
+      ...names,
+      url: siteUrl,
+      logo: new URL('/icon-512.png', siteUrl).toString(),
+      sameAs: [businessInfo.github.url],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      ...names,
+      url: siteUrl,
+      inLanguage: ['ja', 'en'],
+      publisher: { '@id': `${siteUrl}#organization` },
+    },
+  ],
+};
 ---
 
-<Layout title="ChatteLapin" description={description} locale={locale}>
+<Layout title={t.seo.top_title} bareTitle description={description} locale={locale} jsonLd={jsonLd}>
   <div id="top" class="hero">
     <div class="hero__main">
       <Image

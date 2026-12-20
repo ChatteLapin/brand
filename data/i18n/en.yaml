@@ -21,6 +21,14 @@ light:
   night: "Night"
   note: "The light follows your local time and your device settings."
 
+seo:
+  top_title: "ChatteLapin | Between Technology and the Analog"
+
+not_found:
+  title: "Page not found."
+  text: "The address may have changed, or may have been mistyped."
+  link: "Back to the top page"
+
 header:
   brand_aria: "ChatteLapin home"
   nav_aria: "Primary navigation"
