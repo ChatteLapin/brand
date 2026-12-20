@@ -9,14 +9,14 @@ const p = i18n.products_ducat;
 
 <Layout title={p.layout.title} description={p.layout.description}>
   <article class="product-article">
-    <header class="product-header reveal">
+    <header class="product-header">
       <div class="col-wrap">
         <p class="product-header__breadcrumb">
           <a href="/#products">{p.breadcrumb_label}</a>
           <span aria-hidden="true">/</span>
           <span>{p.header.title}</span>
         </p>
-        <p class="eyebrow product-header__eyebrow">{p.header.eyebrow}</p>
+        <p class="product-header__eyebrow">{p.header.eyebrow}</p>
         <h1 class="product-header__title">{p.header.title}</h1>
         <p class="product-header__tagline">{p.header.tagline}</p>
         <div class="product-header__meta">
@@ -27,76 +27,52 @@ const p = i18n.products_ducat;
       </div>
     </header>
 
-    <section class="product-section reveal">
+    <section class="product-section">
       <div class="col-wrap">
-        <div class="editorial-grid">
-          <aside class="section__aside">
-            <p class="section-num">{p.position.num}</p>
-            <p class="marginalia">{p.position.marginalia}</p>
-          </aside>
-          <div class="section__body">
-            <h2 class="section__title">{p.position.title}</h2>
-            <p class="section__paragraph" set:html={p.position.paragraph_1}></p>
-            <p class="section__paragraph" set:html={p.position.paragraph_2}></p>
-          </div>
+        <div class="section__body">
+          <h2 class="section__title">{p.position.title}</h2>
+          <p class="section__paragraph" set:html={p.position.paragraph_1}></p>
+          <p class="section__paragraph" set:html={p.position.paragraph_2}></p>
         </div>
       </div>
     </section>
 
-    <section class="product-section reveal">
+    <section class="product-section">
       <div class="col-wrap">
-        <div class="editorial-grid">
-          <aside class="section__aside">
-            <p class="section-num">{p.origin.num}</p>
-            <p class="marginalia">{p.origin.marginalia}</p>
-          </aside>
-          <div class="section__body">
-            <h2 class="section__title">{p.origin.title}</h2>
-            <p class="section__paragraph" set:html={p.origin.paragraph_1}></p>
-            <p class="section__paragraph" set:html={p.origin.paragraph_2}></p>
-          </div>
+        <div class="section__body">
+          <h2 class="section__title">{p.origin.title}</h2>
+          <p class="section__paragraph" set:html={p.origin.paragraph_1}></p>
+          <p class="section__paragraph" set:html={p.origin.paragraph_2}></p>
         </div>
       </div>
     </section>
 
-    <section class="product-section reveal">
+    <section class="product-section">
       <div class="col-wrap">
-        <div class="editorial-grid">
-          <aside class="section__aside">
-            <p class="section-num">{p.progress.num}</p>
-            <p class="marginalia">{p.progress.marginalia}</p>
-          </aside>
-          <div class="section__body">
-            <h2 class="section__title">{p.progress.title}</h2>
-            <p class="section__paragraph" set:html={p.progress.paragraph_1}></p>
-          </div>
+        <div class="section__body">
+          <h2 class="section__title">{p.progress.title}</h2>
+          <p class="section__paragraph" set:html={p.progress.paragraph_1}></p>
         </div>
       </div>
     </section>
 
-    <section class="product-section reveal">
+    <section class="product-section">
       <div class="col-wrap">
-        <div class="editorial-grid">
-          <aside class="section__aside">
-            <p class="section-num">{p.links.num}</p>
-            <p class="marginalia">{p.links.marginalia}</p>
-          </aside>
-          <div class="section__body">
-            <h2 class="section__title">{p.links.title}</h2>
-            <ul class="link-list">
-              {p.links.items.map((item: { label: string; href: string; text: string; note: string; external: boolean }) => (
-                <li>
-                  <span class="link-list__label">{item.label}</span>
-                  <span>
-                    {item.external
-                      ? <a href={item.href} target="_blank" rel="noopener">{item.text}</a>
-                      : <a href={item.href}>{item.text}</a>}
-                    {item.note && <span class="link-list__note"> {item.note}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div class="section__body">
+          <h2 class="section__title">{p.links.title}</h2>
+          <ul class="link-list">
+            {p.links.items.map((item: { label: string; href: string; text: string; note: string; external: boolean }) => (
+              <li>
+                <span class="link-list__label">{item.label}</span>
+                <span>
+                  {item.external
+                    ? <a href={item.href} target="_blank" rel="noopener">{item.text}</a>
+                    : <a href={item.href}>{item.text}</a>}
+                  {item.note && <span class="link-list__note"> {item.note}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

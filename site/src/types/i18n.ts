@@ -22,8 +22,6 @@ export interface LinkItem {
 }
 
 export interface LinksSection {
-  num: string;
-  marginalia: string;
   title: string;
   items: LinkItem[];
 }
@@ -34,155 +32,75 @@ export interface CalloutBlock {
 }
 
 // ============================================================
-// hero
+// top page と全ページ共通の部品
 // ============================================================
 
 export interface HeroDict {
-  eyebrow: { num: string; label: string };
   title: { line1: string; line2: string; line3: string };
   lede: string;
-  meta: {
-    founded_label: string;
-    founded_value: string;
-    trade_label: string;
-    trade_value: string;
-    domicile_label: string;
-    domicile_value: string;
-  };
   logo_alt: string;
-  scroll_label: string;
-  scroll_aria: string;
 }
 
-// ============================================================
-// header
-// ============================================================
+/** 光 (朝・昼・夕・夜) の切り替え。 決まる順は scripts/light.ts */
+export interface LightDict {
+  group_aria: string;
+  open_aria: string;
+  auto: string;
+  morning: string;
+  noon: string;
+  evening: string;
+  night: string;
+  note: string;
+}
+
+/** 検索結果・ブラウザのタブに出る題 */
+export interface SeoDict {
+  top_title: string;
+}
+
+export interface NotFoundDict {
+  title: string;
+  text: string;
+  link: string;
+}
 
 export interface HeaderDict {
   brand_aria: string;
   nav_aria: string;
   switch_locale_aria: string;
   switch_locale_label: string;
+  /** 狭い画面で使う短い表記 */
+  switch_locale_short: string;
   switch_locale_suggested_tooltip: string;
-  nav: {
-    mission: string;
-    products: string;
-    about: string;
-    contact: string;
-  };
+  nav: { products: string; about: string; contact: string };
 }
 
-// ============================================================
-// footer
-// ============================================================
-
 export interface FooterDict {
-  colophon_label: string;
-  colophon_text: string;
-  nav_label_navigation: string;
-  nav_label_elsewhere: string;
   nav_aria: string;
   github_org: string;
   issues_link: string;
-  copy_name: string;
-  rights: string;
 }
-
-// ============================================================
-// mission
-// ============================================================
-
-export interface BridgeItem {
-  num: string;
-  title: string;
-  text: string;
-}
-
-export interface MissionDict {
-  num: string;
-  marginalia: string;
-  title: string;
-  lede: string;
-  bridge: {
-    talent: BridgeItem;
-    ducat: BridgeItem;
-    kan: BridgeItem;
-    brand: BridgeItem;
-  };
-}
-
-// ============================================================
-// about
-// ============================================================
 
 export interface AboutDict {
-  num: string;
-  marginalia: string;
-  eyebrow: string;
-  title: string;
-  mission_frame: {
-    label: string;
-    text: string;
-    body_1: string;
-    body_2: string;
-  };
-  overview: {
-    subtitle: string;
-    paragraph_1: string;
-    paragraph_2: string;
-    paragraph_3: string;
-  };
-  legacy: {
-    subtitle: string;
-    intro: string;
-    quote_text: string;
-    quote_attribution: string;
-    inheritance: string;
-  };
-  profile: {
-    subtitle: string;
-    intro: string;
-    bio: string[];
-    lift: string;
-  };
-  info: {
-    subtitle: string;
-    labels: {
-      name: string;
-      founded: string;
-      form: string;
-      industry: string;
-      tax_office: string;
-      github_org: string;
-    };
-  };
+  /** 改行してよい区切りごとに分けた見出し */
+  title: string[];
+  body: string;
+  quote: string;
+  quote_source: string;
+  info: { name: string; founded: string; form: string; industry: string };
 }
 
-// ============================================================
-// products (= top page の products section)
-// ============================================================
-
-export interface ProductCardSummary {
+export interface ProductRow {
   name: string;
-  tagline: string;
-  badge: string;
+  text: string;
+  status: string;
+  link: string;
 }
 
 export interface ProductsDict {
-  num: string;
-  marginalia: string;
-  eyebrow: string;
-  title: string;
-  lede: string;
-  divider_label: string;
   subtitle: string;
-  satellite_lede: string;
-  cards: {
-    talent: ProductCardSummary;
-    ducat: ProductCardSummary;
-    kan: ProductCardSummary;
-    brand: ProductCardSummary;
-  };
+  talent: { name: string; lead: string; text: string; link: string; coin_alt: string };
+  cards: { ducat: ProductRow; kan: ProductRow; brand: ProductRow };
 }
 
 // ============================================================
@@ -217,8 +135,6 @@ export interface ProductKanHeader extends ProductHeaderBase {
 }
 
 interface ProductTextSection {
-  num: string;
-  marginalia: string;
   title: string;
 }
 
@@ -268,22 +184,16 @@ export interface ProductsBrandDict {
   breadcrumb_label: string;
   header: ProductBrandHeader;
   position: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph_1: string;
     paragraph_2: string;
     paragraph_3: string;
   };
   assets: {
-    num: string;
-    marginalia: string;
     title: string;
     items: ProductBrandAssetItem[];
   };
   operation: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph: string;
   };
@@ -292,7 +202,7 @@ export interface ProductsBrandDict {
 
 // --- products_talent ---
 
-export interface ProductTalentHeader extends ProductHeaderBase {
+export interface ProductTalentHeader extends Omit<ProductHeaderBase, 'eyebrow'> {
   meta: {
     field_label: string;
     field_value: string;
@@ -361,8 +271,6 @@ export interface ProductsTalentDict {
   breadcrumb_label: string;
   header: ProductTalentHeader;
   overview: {
-    num: string;
-    marginalia: string;
     title: string;
     epigraph: string;
     paragraph_1: string;
@@ -370,30 +278,22 @@ export interface ProductsTalentDict {
     callout: CalloutBlock;
   };
   etymology: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph_1: string;
     paragraph_2: string;
     callout: CalloutBlock;
   };
   principles: {
-    num: string;
-    marginalia: string;
     title: string;
     lede: string;
     items: TalentPrincipleItem[];
   };
   axes: {
-    num: string;
-    marginalia: string;
     title: string;
     items: TalentAxisItem[];
     lift_text: string;
   };
   curriculum: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph: string;
     categories: { tag: string; title: string; text: string }[];
@@ -412,16 +312,12 @@ export interface ProductsTalentDict {
     };
   };
   vocations: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph: string;
     items: TalentVocationItem[];
     lift_text: string;
   };
   safety: {
-    num: string;
-    marginalia: string;
     title: string;
     check_items: string[];
     subtitle: string;
@@ -430,8 +326,6 @@ export interface ProductsTalentDict {
     standards: TalentSafetyStandard[];
   };
   language: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph_1: string;
     paragraph_2: string;
@@ -440,8 +334,6 @@ export interface ProductsTalentDict {
     paragraph_quiet: string;
   };
   market: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph: string;
     table: { head_area: string; head_titles: string; head_gap: string };
@@ -449,22 +341,16 @@ export interface ProductsTalentDict {
     lift_text: string;
   };
   continuity: {
-    num: string;
-    marginalia: string;
     title: string;
     paragraph: string;
     items: string[];
   };
   roadmap: {
-    num: string;
-    marginalia: string;
     title: string;
     table: { head_version: string; head_content: string; head_time: string };
     rows: TalentRoadmapRow[];
   };
   distribution: {
-    num: string;
-    marginalia: string;
     title: string;
     items: TalentDistributionItem[];
   };
@@ -476,13 +362,9 @@ export interface ProductsTalentDict {
 // ============================================================
 
 export interface ContactDict {
-  num: string;
-  marginalia: string;
-  eyebrow: string;
   title: string;
   lede: string;
-  cta: { label: string; hint: string };
-  fallback: string;
+  cta: string;
 }
 
 // ============================================================
@@ -491,9 +373,11 @@ export interface ContactDict {
 
 export interface I18nDict {
   hero: HeroDict;
+  light: LightDict;
+  seo: SeoDict;
+  not_found: NotFoundDict;
   header: HeaderDict;
   footer: FooterDict;
-  mission: MissionDict;
   about: AboutDict;
   products: ProductsDict;
   products_kan: ProductsKanDict;

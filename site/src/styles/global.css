@@ -1,651 +1,121 @@
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
 @import "tailwindcss";
 
 /* ============================================================
- * Fonts — 古典セリフ × デジタル機能美の対比設計
- *  和文見出し: Shippori Mincho B1 (= 文学的明朝、 高可読)
- *  和文本文:   Noto Sans JP (= 安定した可読性)
- *  欧文見出し: EB Garamond (= 古典セリフ、 italic 美麗)
- *  欧文本文:   IBM Plex Sans (= 機能美、 デジタル機能性側)
- *  等幅:       IBM Plex Mono (= 節番号・データ表・コード)
+ * 光と色
+ *
+ * ページ全体の色は、 朝・昼・夕・夜の 4 つの光で決まる。 <html data-light> を
+ * scripts/light.ts (最初だけ Layout.astro の <head>) が付け替える。
+ * 色を足すときは、 4 つの光すべてで文字と地の明るさの比を 4.5 以上にする。
  * ============================================================ */
 
-/* ============================================================
- * Theme — ロゴから抽出した配色を Tailwind v4 theme として定義
- * ============================================================ */
-
-@theme {
-  --color-paper: #f5ecd7;
-  --color-paper-warm: #ebe0c4;
-  --color-paper-fold: #d9cdb0;
-  --color-paper-deep: #c4b594;
-
-  --color-ink-deep: #2a1f15;
-  --color-ink-soft: #5a4a3a;
-  --color-ink-faint: #8a7a6a;
-  --color-ink-mute: #b5a896;
-
-  --color-olive: #6b7a3f;
-  --color-olive-deep: #4a5a2f;
-  --color-olive-soft: #9aa570;
-
-  --color-blue-grey: #5a7080;
-  --color-blue-grey-deep: #3f5360;
-  --color-blue-grey-soft: #8ea0ad;
-
-  --color-blush: #c9959b;
-  --color-blush-soft: #d4a8ac;
-  --color-blush-deep: #a06d73;
-
-  --font-serif-jp: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', 'Times New Roman', serif;
-  --font-sans-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', system-ui, sans-serif;
-  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Menlo', 'Consolas', ui-monospace, monospace;
-}
-
-/* ============================================================
- * Base
- * ============================================================ */
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
+:root {
+  --paper: #EBE8DF;
+  --ink: #20292C;
+  --soft: #3A464B;
+  --line: #B9B7AC;
+  --mark: #454C0C;
+  /* 紙の上に置いた紙片。 下の光が透ける */
+  --panel: rgb(255 253 246 / 0.42);
+  /* 影の向きと色。 光 (scripts/paper.ts の SETTINGS) の来る側の反対へ落とす */
+  --cast: 0 10px 14px;
+  --shade: 60 50 35 / 0.28;
   color-scheme: light;
+
+  --sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  --latin: 'EB Garamond', Georgia, serif;
+  --serif: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --page: 82rem;
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
 }
+:root:lang(en) { --serif: var(--latin); }
+
+[data-light='morning'] { --paper: #E3E4DF; --line: #A6ACAA; --cast: 14px 12px 14px; }
+[data-light='evening'] { --paper: #E7D6C4; --ink: #2C211D; --soft: #47352E; --line: #AF927B; --mark: #45420A; --cast: -22px 10px 16px; --shade: 80 40 20 / 0.32; }
+[data-light='night'] {
+  --paper: #141A1E; --ink: #ECE7DB; --soft: #C6CDCA; --line: #55605F; --mark: #D6DD6C;
+  --panel: rgb(255 244 220 / 0.05); --cast: -8px 14px 18px; --shade: 0 0 0 / 0.5;
+  color-scheme: dark;
+}
+/* JavaScript が無いときは、 端末の設定だけで決める */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-light]) {
+    --paper: #141A1E; --ink: #ECE7DB; --soft: #C6CDCA; --line: #55605F; --mark: #D6DD6C;
+    --panel: rgb(255 244 220 / 0.05); --cast: -8px 14px 18px; --shade: 0 0 0 / 0.5;
+    color-scheme: dark;
+  }
+}
+
+/* ページを移るとき、 画面を切らずに重ねて移る (対応するブラウザだけ) */
+@view-transition { navigation: auto; }
+
+/* ============================================================
+ * 土台
+ * ============================================================ */
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
 
 body {
-  background-color: var(--color-paper);
-  color: var(--color-ink-deep);
-  font-family: var(--font-sans-jp);
-  font-weight: 400;
-  line-height: 1.85;
-  letter-spacing: 0.02em;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  /* 日本語カーニング・禁則処理 — プロ印刷物の文字組みに近づける */
-  font-feature-settings: "palt" 1, "kern" 1, "pkna" 1, "vpal" 1, "vkrn" 1;
-  font-kerning: normal;
-  word-break: keep-all;
+  position: relative;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  font-feature-settings: "palt" 1;
   line-break: strict;
   overflow-wrap: anywhere;
-  hanging-punctuation: allow-end;
-  text-wrap: pretty;
-
-  /* 紙のテクスチャを SVG noise + radial gradient で再現
-     ※ over-the-top にならない強度 */
-  background-image:
-    radial-gradient(at 18% 12%, rgba(217, 205, 176, 0.32) 0%, transparent 55%),
-    radial-gradient(at 82% 78%, rgba(196, 181, 148, 0.22) 0%, transparent 55%),
-    radial-gradient(at 50% 50%, rgba(245, 236, 215, 0.0) 0%, rgba(235, 224, 196, 0.08) 100%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.045 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
-  background-attachment: fixed;
-  background-size: 100% 100%, 100% 100%, 100% 100%, 240px 240px;
+  overflow-x: clip;
+  transition: background-color 0.9s, color 0.9s;
 }
+:lang(en) body { line-height: 1.7; }
 
-main {
-  position: relative;
-}
-
-/* ============================================================
- * Typography
- * ============================================================ */
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif-jp);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--color-ink-deep);
-  line-height: 1.4;
-  /* 見出しはバランス改行で「孤立行」 「孤立文字」 を避ける */
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: keep-all;
-}
-
-h1 {
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
-p {
-  letter-spacing: 0.025em;
-}
-
-strong {
-  font-weight: 600;
-  color: var(--color-ink-deep);
-}
-
-em {
-  font-style: italic;
-  font-family: var(--font-serif);
-}
-
-/* small caps utility (= 欧文用) */
-.small-caps {
-  font-family: var(--font-serif);
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-feature-settings: "smcp" 1;
-  font-size: 0.8125rem;
-}
-
-/* mono utility (= 節番号・ラベル・データ) */
-.mono {
-  font-family: var(--font-mono);
-  letter-spacing: 0.02em;
-  font-feature-settings: "tnum" 1, "lnum" 1;
-}
-
-/* drop cap (= 古典写本風) */
-.dropcap {
-  position: relative;
-}
-.dropcap::first-letter {
-  font-family: var(--font-serif-jp);
-  font-size: 4.2em;
-  font-weight: 600;
-  float: left;
-  line-height: 0.85;
-  margin: 0.08em 0.14em 0 -0.04em;
-  color: var(--color-olive-deep);
-}
-
-/* section 番号 (= 編集 layout) */
-.section-num {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  color: var(--color-ink-faint);
-  text-transform: uppercase;
-  display: inline-block;
-}
-
-/* marginalia (= 余白に置く脇注ラベル) */
-.marginalia {
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-ink-faint);
-  font-weight: 500;
-}
-
-/* eyebrow (= 見出し上の小ラベル) */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-olive);
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 1.5rem;
-  height: 1px;
-  background-color: currentColor;
-}
-
-/* ============================================================
- * Links
- * ============================================================ */
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.4; text-wrap: balance; word-break: auto-phrase; }
+:lang(en) :is(h1, h2, h3) { font-weight: 500; }
+strong { font-weight: 700; }
 
 a {
-  color: var(--color-olive-deep);
+  color: inherit;
   text-decoration: underline;
+  text-decoration-color: var(--mark);
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--color-olive-soft);
-  text-underline-offset: 4px;
-  transition: color 180ms ease, text-decoration-color 180ms ease, text-decoration-thickness 180ms ease;
+  text-underline-offset: 0.3em;
 }
+a:hover { color: var(--mark); }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
 
-a:hover {
-  color: var(--color-blush-deep);
-  text-decoration-color: var(--color-blush);
-  text-decoration-thickness: 2px;
-}
+/* 全ページの地になる紙 (scripts/paper.ts が光をあてる) */
+.paper { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+.paper canvas { display: block; width: 100%; }
+.is-lit .paper { opacity: 1; }
+@media print { .paper { display: none; } }
 
-a:focus-visible {
-  outline: 2px solid var(--color-olive-deep);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
+.skip-link { position: absolute; left: -9999px; z-index: 10; }
+.skip-link:focus { left: 1rem; top: 1rem; padding: 0.75rem 1.25rem; background: var(--ink); color: var(--paper); }
 
-/* ============================================================
- * Selection
- * ============================================================ */
-
-::selection {
-  background-color: var(--color-blush);
-  color: var(--color-paper);
-}
-
-/* ============================================================
- * Decorative rules
- * ============================================================ */
-
-.ornament-rule {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  margin: 4rem 0;
-  color: var(--color-olive);
-}
-
-.ornament-rule::before,
-.ornament-rule::after {
-  content: "";
-  flex: 1;
-  max-width: 8rem;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--color-paper-fold) 30%,
-    var(--color-paper-fold) 70%,
-    transparent
-  );
-}
-
-.ornament-rule__glyph {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  letter-spacing: 0.4em;
-  opacity: 0.7;
-}
-
-/* paper edge — 紙の縁を模した区切り */
-.paper-edge {
-  position: relative;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--color-paper-fold) 12%,
-    var(--color-paper-fold) 88%,
-    transparent 100%
-  );
-}
-
-/* ============================================================
- * Blockquote (= 引用)
- * ============================================================ */
-
-blockquote {
-  font-family: var(--font-serif-jp);
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.05em;
-  line-height: 1.95;
-  color: var(--color-ink-soft);
-  position: relative;
-}
-
-blockquote::before {
-  content: "❝";
-  position: absolute;
-  top: -0.5rem;
-  left: -2rem;
-  font-family: var(--font-serif);
-  font-size: 2.5rem;
-  color: var(--color-olive-soft);
-  opacity: 0.7;
-  line-height: 1;
-}
-
-/* ============================================================
- * Code
- * ============================================================ */
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  padding: 0.1em 0.4em;
-  background-color: var(--color-paper-warm);
-  border: 1px solid var(--color-paper-fold);
-  border-radius: 3px;
-  color: var(--color-ink-soft);
-}
-
-/* ============================================================
- * Tables — 編集記事的な情報密度の高い表
- * ============================================================ */
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-family: var(--font-sans-jp);
-}
-
-thead tr {
-  border-bottom: 1px solid var(--color-ink-faint);
-}
-
-th {
-  text-align: left;
-  padding: 0.75rem 1rem 0.75rem 0;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-ink-faint);
-}
-
-tbody tr {
-  border-bottom: 1px solid var(--color-paper-fold);
-  transition: background-color 160ms ease;
-}
-
-tbody tr:hover {
-  background-color: rgba(235, 224, 196, 0.4);
-}
-
-td {
-  text-align: left;
-  padding: 0.875rem 1rem 0.875rem 0;
-  font-size: 0.9375rem;
-  letter-spacing: 0.02em;
-  color: var(--color-ink-deep);
-  vertical-align: top;
-}
-
-/* ============================================================
- * Buttons — デジタル機能性側を担う鋭いボタン
- * ============================================================ */
-
-.btn {
+.button {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1.5rem;
-  font-family: var(--font-sans-jp);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  border: 1px solid var(--color-ink-deep);
-  background-color: transparent;
-  color: var(--color-ink-deep);
-  position: relative;
-  overflow: hidden;
-  transition: color 200ms ease;
-  cursor: pointer;
-}
-
-.btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-ink-deep);
-  transform: translateX(-101%);
-  transition: transform 280ms cubic-bezier(0.65, 0, 0.35, 1);
-  z-index: -1;
-}
-
-.btn:hover {
-  color: var(--color-paper);
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
   text-decoration: none;
 }
+.button:hover { background: var(--mark); color: var(--paper); }
 
-.btn:hover::before {
-  transform: translateX(0);
-}
+table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.8; }
+th, td { padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--soft); font-weight: 500; }
+code { font-size: 0.95em; }
 
-.btn--arrow::after {
-  content: "→";
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  transition: transform 220ms ease;
-}
-
-.btn:hover .btn--arrow::after,
-.btn--arrow:hover::after {
-  transform: translateX(4px);
-}
-
-/* ============================================================
- * Motion
- * ============================================================ */
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.fade-up { animation: fadeUp 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-.fade-in { animation: fadeIn 1200ms ease-out both; }
-
-.delay-1 { animation-delay: 100ms; }
-.delay-2 { animation-delay: 220ms; }
-.delay-3 { animation-delay: 360ms; }
-.delay-4 { animation-delay: 520ms; }
-.delay-5 { animation-delay: 700ms; }
-.delay-6 { animation-delay: 900ms; }
-
-/* scroll-triggered reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.col-wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .reveal { opacity: 1; transform: none; }
-}
-
-/* ============================================================
- * Skip link
- * ============================================================ */
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  padding: 0.75rem 1.25rem;
-  background-color: var(--color-ink-deep);
-  color: var(--color-paper);
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  letter-spacing: 0.1em;
-  z-index: 100;
-}
-
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-}
-
-/* ============================================================
- * Scrollbar
- * ============================================================ */
-
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-paper-warm);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-paper-deep);
-  border: 3px solid var(--color-paper-warm);
-  border-radius: 6px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-faint);
-}
-
-/* ============================================================
- * Card — プロダクトカード 共通
- * ============================================================ */
-
-.editorial-card {
-  display: block;
-  position: relative;
-  padding: 2rem 2rem 1.75rem;
-  background-color: rgba(255, 252, 245, 0.5);
-  border: 1px solid var(--color-paper-fold);
-  text-decoration: none;
-  color: var(--color-ink-deep);
-  transition: background-color 240ms ease, border-color 240ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.editorial-card:hover {
-  background-color: rgba(255, 252, 245, 0.85);
-  border-color: var(--color-olive);
-  transform: translateY(-2px);
-  text-decoration: none;
-  color: var(--color-ink-deep);
-}
-
-.editorial-card__num {
-  position: absolute;
-  top: 1rem;
-  right: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  color: var(--color-ink-faint);
-  text-transform: uppercase;
-}
-
-.editorial-card__title {
-  font-family: var(--font-serif-jp);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--color-ink-deep);
-}
-
-.editorial-card__badge {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  background-color: var(--color-paper-warm);
-  border: 1px solid var(--color-paper-fold);
-  color: var(--color-ink-soft);
-}
-
-.editorial-card__badge--primary {
-  background-color: var(--color-olive);
-  border-color: var(--color-olive);
-  color: var(--color-paper);
-}
-
-.editorial-card__tagline {
-  margin-top: 1.25rem;
-  color: var(--color-ink-soft);
-  line-height: 1.85;
-  font-size: 0.9375rem;
-}
-
-.editorial-card__arrow {
-  margin-top: 1.5rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-olive-deep);
-}
-
-.editorial-card:hover .editorial-card__arrow {
-  color: var(--color-blush-deep);
-}
-
-.editorial-card__arrow::after {
-  content: "→";
-  font-family: var(--font-serif);
-  transition: transform 220ms ease;
-}
-
-.editorial-card:hover .editorial-card__arrow::after {
-  transform: translateX(6px);
-}
-
-/* ============================================================
- * Layout grid utilities
- * ============================================================ */
-
-.col-wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: clamp(1.5rem, 5vw, 3rem);
-  padding-right: clamp(1.5rem, 5vw, 3rem);
-}
-
-.col-wrap-narrow {
-  max-width: 760px;
-  margin: 0 auto;
-  padding-left: clamp(1.5rem, 5vw, 2.5rem);
-  padding-right: clamp(1.5rem, 5vw, 2.5rem);
-}
-
-/* editorial grid for body content with marginalia */
-.editorial-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-}
-
-@media (min-width: 960px) {
-  .editorial-grid {
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: 3rem;
-  }
-}
-
-/* hero grid */
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-@media (min-width: 880px) {
-  .hero-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-  }
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* ============================================================
@@ -657,55 +127,49 @@ td {
 
 .product-article { padding-bottom: 4rem; }
 
-.product-header {
-  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--color-paper-fold);
-}
+.product-header { padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem); }
 .product-header__breadcrumb {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-ink-faint);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--soft);
   margin: 0 0 1.5rem;
   display: flex;
   gap: 0.625rem;
   align-items: center;
 }
 .product-header__breadcrumb a {
-  color: var(--color-ink-faint);
+  color: var(--soft);
   text-decoration: none;
 }
 .product-header__breadcrumb a:hover {
-  color: var(--color-olive-deep);
+  color: var(--mark);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .product-header__eyebrow { margin: 0 0 0.875rem; }
 .product-header__title {
-  font-family: var(--font-serif-jp);
+  font-family: var(--latin);
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 600;
-  letter-spacing: 0.06em;
   margin: 0 0 1rem;
   line-height: 1;
-  color: var(--color-ink-deep);
+  color: var(--ink);
 }
 .product-header__tagline {
-  font-family: var(--font-serif-jp);
-  font-style: italic;
+  font-family: var(--serif);
   font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-  color: var(--color-ink-soft);
-  letter-spacing: 0.05em;
+  color: var(--soft);
   margin: 0 0 2.5rem;
   max-width: 60ch;
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 .product-header__meta {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-paper-fold);
+  border-top: 1px solid var(--line);
   max-width: 48rem;
 }
 @media (min-width: 640px) {
@@ -713,69 +177,44 @@ td {
 }
 .product-header__meta > div { display: flex; flex-direction: column; gap: 0.35rem; }
 .product-header__meta span {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.22em;
-  color: var(--color-ink-faint);
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--soft);
   font-weight: 500;
 }
 .product-header__meta strong {
-  font-family: var(--font-serif-jp);
+  font-family: var(--serif);
   font-size: 0.9375rem;
-  color: var(--color-ink-deep);
-  letter-spacing: 0.06em;
+  color: var(--ink);
   font-weight: 500;
 }
 
-.product-section {
-  padding: clamp(3rem, 6vw, 4.5rem) 0;
-  border-bottom: 1px solid var(--color-paper-fold);
-}
-.product-section:last-of-type { border-bottom: none; }
+.product-section .section__body { border-top: 1px solid var(--line); padding: clamp(3rem, 6vw, 4.5rem) 0; }
 
-/* (注: .section__aside / .section__body / .section__title / .section__paragraph は
-    既存 top page (= index.astro / en/index.astro) でも使われ、 同 class 名で products 配下と
-    共有可能。 ただし top page では別ファイル内 style scope で同名定義していた経緯あり →
-    後段で top page 側も global 利用に統一する余地あり (= 本コミットでは products のみ集約)。 ) */
-.product-section .section__aside {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  padding-top: 0.5rem;
+/* 見出しは左の段、 本文は右の段。 狭い画面では 1 段 */
+.product-section .section__body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.product-section .section__title {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  margin: 0 0 1.5rem;
 }
 @media (min-width: 960px) {
-  .product-section .section__aside {
-    position: sticky;
-    top: 6rem;
-    align-self: flex-start;
-    padding-top: 1rem;
-  }
-}
-.product-section .section__body { min-width: 0; }
-.product-section .section__title {
-  font-family: var(--font-serif-jp);
-  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  color: var(--color-ink-deep);
-  margin: 0.5rem 0 1.5rem;
+  .product-section .section__body { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 4rem; }
+  .product-section .section__body > * { grid-column: 2; }
+  .product-section .section__body > :nth-child(2) { margin-top: 0; }
+  .product-section .section__title { grid-column: 1; grid-row: 1 / span 40; align-self: start; position: sticky; top: 6.5rem; }
 }
 .product-section .section__epigraph {
-  font-family: var(--font-serif-jp);
+  font-family: var(--serif);
   font-size: clamp(1.25rem, 3vw, 1.875rem);
-  font-style: italic;
   font-weight: 400;
-  letter-spacing: 0.14em;
   line-height: 2;
-  color: var(--color-ink-deep);
+  color: var(--ink);
   text-align: center;
   margin: 1.5rem auto 2.5rem;
   max-width: 38ch;
   padding: 1.75rem 1rem;
-  border-top: 1px solid var(--color-ink-soft);
-  border-bottom: 1px solid var(--color-ink-soft);
+  border-top: 1px solid var(--soft);
+  border-bottom: 1px solid var(--soft);
   position: relative;
 }
 .product-section .section__epigraph::before,
@@ -784,7 +223,7 @@ td {
   display: block;
   width: 2.5rem;
   height: 1px;
-  background: var(--color-ink-soft);
+  background: var(--soft);
   margin: 0 auto;
   opacity: 0.55;
 }
@@ -800,25 +239,24 @@ td {
   font-style: normal;
 }
 .product-section .section__epigraph rt {
-  font-family: var(--font-serif-jp);
+  font-family: var(--serif);
   font-size: 0.42em;
   font-style: normal;
   font-weight: 400;
-  letter-spacing: 0.05em;
-  color: var(--color-ink-soft);
+  color: var(--soft);
   text-align: center;
 }
 .product-section .section__paragraph {
-  font-family: var(--font-sans-jp);
+  font-family: var(--sans);
   font-size: 0.9375rem;
   line-height: 1.95;
-  color: var(--color-ink-deep);
+  color: var(--ink);
   margin: 0 0 1.25rem;
   max-width: 62ch;
 }
 .product-section .section__paragraph--quiet {
-  color: var(--color-ink-soft);
-  font-size: 0.875rem;
+  color: var(--soft);
+  font-size: 1rem;
 }
 
 /* shared list types used across product pages */
@@ -834,18 +272,22 @@ td {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  font-family: var(--font-sans-jp);
+  font-family: var(--sans);
   font-size: 0.9375rem;
   line-height: 1.85;
-  color: var(--color-ink-deep);
+  color: var(--ink);
 }
 .check-list li::before {
-  content: "✓";
+  content: "";
+  align-self: flex-start;
+  height: 1px;
+  margin-top: 0.95em;
+  background: currentColor;
   flex-shrink: 0;
   width: 1.25rem;
-  font-family: var(--font-serif);
+  font-family: var(--latin);
   font-size: 1rem;
-  color: var(--color-olive);
+  color: var(--mark);
   line-height: 1.85;
 }
 
@@ -862,7 +304,7 @@ td {
   grid-template-columns: 1fr;
   gap: 0.25rem;
   padding: 0.875rem 0;
-  border-top: 1px solid var(--color-paper-fold);
+  border-top: 1px solid var(--line);
 }
 @media (min-width: 640px) {
   .link-list li {
@@ -872,16 +314,36 @@ td {
   }
 }
 .link-list__label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-ink-faint);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--soft);
   font-weight: 500;
 }
 .link-list__note {
-  font-family: var(--font-serif-jp);
-  font-size: 0.8125rem;
-  color: var(--color-ink-faint);
-  font-style: italic;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+/* ============================================================
+ * Talent の金貨 (= トップと /products/talent)。 ページを移るとき、 同じ金貨がつながって動く
+ * ============================================================ */
+
+.coin {
+  --gx: 30%;
+  --gy: 22%;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  view-transition-name: talent-coin;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.coin img { display: block; width: 100%; height: 100%; }
+.coin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 246, 205, 0.7), transparent 42%);
+  mix-blend-mode: soft-light;
 }

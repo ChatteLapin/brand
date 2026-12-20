@@ -1,0 +1,32 @@
+---
+// 存在しない URL のページ (日英共通)。Cloudflare Pages は、404.html があると状態コード 404 でこれを返す
+import Layout from './Layout.astro';
+import jaDict from '../../../data/i18n/ja.yaml';
+import enDict from '../../../data/i18n/en.yaml';
+
+interface Props {
+  locale: 'ja' | 'en';
+}
+const { locale } = Astro.props;
+const t = (locale === 'ja' ? jaDict : enDict).not_found;
+---
+
+<Layout title={t.title.replace(/[。.]$/, '')} description={t.text} locale={locale} noindex>
+  <div class="not-found">
+    <h1>{t.title}</h1>
+    <p>{t.text}</p>
+    <p><a href={locale === 'ja' ? '/' : '/en'}>{t.link}</a></p>
+  </div>
+</Layout>
+
+<style>
+  .not-found {
+    max-width: var(--page);
+    /* 頭と足を足して画面の高さを超えるようにし、紙の下端を見せない */
+    min-height: calc(100svh - 11rem);
+    margin: 0 auto;
+    padding: clamp(4rem, 14vh, 9rem) var(--gutter);
+  }
+  .not-found h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); }
+  .not-found a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
