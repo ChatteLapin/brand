@@ -71,7 +71,6 @@
   font-family: var(--serif);
   font-size: clamp(1.125rem, 2.5vw, 1.375rem);
   font-weight: 600;
-  line-height: 1.5;
   color: var(--ink);
   margin: 3rem 0 1rem;
   padding-bottom: 0.5rem;
@@ -119,7 +118,6 @@
 .callout__text {
   font-family: var(--sans);
   font-size: 0.9375rem;
-  line-height: 1.9;
   color: var(--ink);
   margin: 0;
 }
@@ -164,7 +162,6 @@
 .principle-list__text {
   font-family: var(--sans);
   font-size: 0.9375rem;
-  line-height: 1.85;
   color: var(--soft);
   margin: 0;
 }
@@ -219,7 +216,6 @@
 .axes-grid__text {
   font-family: var(--sans);
   font-size: 1rem;
-  line-height: 1.85;
   color: var(--soft);
   margin: 0;
 }
@@ -293,7 +289,6 @@
 .category-list__text {
   font-family: var(--sans);
   font-size: 1rem;
-  line-height: 1.8;
   color: var(--soft);
   margin: 0;
 }
@@ -317,7 +312,6 @@
   box-shadow: var(--cast) -6px rgb(var(--shade));
   font-family: var(--sans);
   font-size: 0.9375rem;
-  line-height: 1.95;
   color: var(--ink);
 }
 
@@ -362,7 +356,6 @@
 .stage-list li p {
   font-family: var(--sans);
   font-size: 0.9375rem;
-  line-height: 1.85;
   color: var(--soft);
   margin: 0;
 }
