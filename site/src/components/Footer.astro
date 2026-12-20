@@ -1,6 +1,5 @@
 ---
 // 全ページ共通の足。 リンク・帰属・© は data/footer.yaml が正 (= 統一フッター規約、 brand/guidelines.md)
-import LightSwitch from './LightSwitch.astro';
 import jaDict from '../../../data/i18n/ja.yaml';
 import enDict from '../../../data/i18n/en.yaml';
 import footerData from '../../../data/footer.yaml';
@@ -16,7 +15,6 @@ const siblings = (footerData.services || []).filter((s) => s.id !== 'brand');
 ---
 
 <footer class="site-footer">
-  <LightSwitch />
   <div class="site-footer__row">
     <p>© {copyYears} {footerData.copyright.holder}{isJa && ` (${name})`}</p>
     <nav aria-label={t.nav_aria}>
@@ -40,7 +38,6 @@ const siblings = (footerData.services || []).filter((s) => s.id !== 'brand');
     align-items: center;
     justify-content: space-between;
     gap: 0 2rem;
-    margin-top: 1rem;
     border-top: 1px solid var(--line);
     padding-top: 1rem;
   }

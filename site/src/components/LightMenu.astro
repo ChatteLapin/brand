@@ -1,0 +1,69 @@
+---
+// ヘッダの光のボタン。 今の光を絵で見せ、 押すと選べる一覧が開く。
+// 選んでも閉じないので、 続けて押して見比べられる。 外を押すか Esc で閉じる (popover の標準の動き)。
+// 選んだあとの動きは scripts/light.ts
+import LightIcon from './LightIcon.astro';
+import jaDict from '../../../data/i18n/ja.yaml';
+import enDict from '../../../data/i18n/en.yaml';
+
+const t = (Astro.currentLocale === 'en' ? enDict : jaDict).light;
+const lights = ['morning', 'noon', 'evening', 'night'] as const;
+const picks = ['auto', ...lights] as const;
+---
+
+<div class="light-menu">
+  <button type="button" class="light-menu__open" popovertarget="light-menu" aria-label={t.open_aria} title={t.open_aria}>
+    {lights.map((id) => <LightIcon light={id} />)}
+  </button>
+  <div id="light-menu" popover class="light-menu__list" role="group" aria-label={t.group_aria}>
+    {picks.map((id) => (
+      <button type="button" data-light-pick={id} aria-pressed={id === 'auto' ? 'true' : 'false'}><LightIcon light={id} />{t[id]}</button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .light-menu button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .light-menu__open { display: grid; place-items: center; width: var(--light-button, 44px); height: 44px; padding: 0; }
+  .light-menu__open:hover { color: var(--mark); }
+  .light-menu__open :global(svg) { grid-area: 1 / 1; display: none; }
+  :global([data-light='morning']) .light-menu__open :global([data-icon='morning']),
+  :global([data-light='noon']) .light-menu__open :global([data-icon='noon']),
+  :global([data-light='evening']) .light-menu__open :global([data-icon='evening']),
+  :global([data-light='night']) .light-menu__open :global([data-icon='night']) { display: block; }
+
+  /* ヘッダのすぐ下、 ページの右端にそろえて開く */
+  .light-menu__list {
+    position: fixed;
+    inset: 4.5rem max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))) auto auto;
+    margin: 0;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--cast) rgb(var(--shade));
+  }
+  .light-menu__list button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 9rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    text-align: start;
+  }
+  .light-menu__list button:hover { color: var(--mark); }
+  .light-menu__list button[aria-pressed='true'] { font-weight: 700; box-shadow: inset 0 -2px var(--mark); }
+
+  /* 開く仕組みが無い古いブラウザと、 JavaScript が無いときは出さない */
+  @supports not selector(:popover-open) { .light-menu { display: none; } }
+  @media (scripting: none) { .light-menu { display: none; } }
+</style>

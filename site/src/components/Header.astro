@@ -1,5 +1,6 @@
 ---
 // 全ページ共通の頭。 送っても画面の上に残る。 文言は data/i18n/{ja,en}.yaml
+import LightMenu from './LightMenu.astro';
 import jaDict from '../../../data/i18n/ja.yaml';
 import enDict from '../../../data/i18n/en.yaml';
 
@@ -29,6 +30,8 @@ const navItems = [
     <nav class="site-header__nav" aria-label={t.nav_aria}>
       {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
+    <div class="site-header__settings">
+    <LightMenu />
     <a
       href={altLocalePath}
       id="locale-switch"
@@ -38,7 +41,8 @@ const navItems = [
       data-current-locale={locale}
       data-suggested-title={t.switch_locale_suggested_tooltip}
       aria-label={t.switch_locale_aria}
-    >{t.switch_locale_label}</a>
+    ><span class="site-header__wide">{t.switch_locale_label}</span><span class="site-header__narrow">{t.switch_locale_short}</span></a>
+    </div>
   </div>
   </div>
 </header>
@@ -87,6 +91,15 @@ const navItems = [
   .site-header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
   .site-header__brand { white-space: nowrap; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
   .site-header__side, .site-header__nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); }
+  /* 左はページの中の移動、 ここから右は見え方の設定 */
+  .site-header__settings {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: clamp(0.5rem, 1.5vw, 1.25rem);
+    background: linear-gradient(var(--soft), var(--soft)) left / 1px 1.5rem no-repeat;
+  }
+  .site-header__narrow { display: none; }
   .site-header .site-header__locale {
     position: relative;
     min-width: 44px;
@@ -111,13 +124,19 @@ const navItems = [
     .site-header__side, .site-header__nav { gap: clamp(0.5rem, 2.8vw, 1rem); }
     .site-header__side { font-size: clamp(0.8125rem, 3.6vw, 0.9375rem); white-space: nowrap; }
     .site-header__brand { font-size: clamp(0.9375rem, 4.4vw, 1.25rem); }
-    .site-header .site-header__locale { min-width: 0; }
+    .site-header .site-header__locale { min-width: 1.75rem; }
+    .site-header__settings { gap: 0; padding-left: 0; }
+    .site-header__wide { display: none; }
+    .site-header__narrow { display: inline; }
   }
-  @media (max-width: 380px) {
+  @media (max-width: 430px) {
     .site-header__inner { padding-inline: 1rem; gap: 0.5rem; }
-    .site-header__side, .site-header__nav { gap: 0.45rem; }
+    .site-header__side, .site-header__nav { gap: 0.5rem; }
+    .site-header__settings { --light-button: 2.125rem; }
+    .site-header .site-header__locale { min-width: 1.5rem; }
   }
   @media (max-width: 345px) {
+    .site-header__side, .site-header__nav { gap: 0.3rem; }
     .site-header__side { font-size: 0.75rem; }
     .site-header__brand { font-size: 0.8125rem; }
   }

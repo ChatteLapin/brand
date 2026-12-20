@@ -1,12 +1,8 @@
 ---
-// 光 (自動・朝・昼・夕・夜) を選ぶボタン。 動きは scripts/light.ts、 見た目の色は styles/global.css の [data-light]
+// 光 (自動・朝・昼・夕・夜) を 5 つ並べて選ぶボタン (トップの絵の下)。 ヘッダのほうは LightMenu.astro。 動きは scripts/light.ts、 見た目の色は styles/global.css の [data-light]
 import jaDict from '../../../data/i18n/ja.yaml';
 import enDict from '../../../data/i18n/en.yaml';
 
-interface Props {
-  note?: boolean;
-}
-const { note = false } = Astro.props;
 const t = (Astro.currentLocale === 'en' ? enDict : jaDict).light;
 const picks = ['auto', 'morning', 'noon', 'evening', 'night'] as const;
 ---
@@ -17,7 +13,7 @@ const picks = ['auto', 'morning', 'noon', 'evening', 'night'] as const;
       <button type="button" class="light-switch__pick" data-light-pick={id} aria-pressed={id === 'auto' ? 'true' : 'false'}>{t[id]}</button>
     ))}
   </div>
-  {note && <p class="light-switch__note">{t.note}</p>}
+  <p class="light-switch__note">{t.note}</p>
 </div>
 
 <style>

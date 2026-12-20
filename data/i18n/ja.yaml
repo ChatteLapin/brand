@@ -13,6 +13,7 @@ hero:
 
 light:
   group_aria: "ページの光"
+  open_aria: "ページの光を選ぶ"
   auto: "自動"
   morning: "朝"
   noon: "昼"
@@ -25,6 +26,7 @@ header:
   nav_aria: "主要ナビゲーション"
   switch_locale_aria: "Switch to English"
   switch_locale_label: "EN"
+  switch_locale_short: "EN"
   switch_locale_suggested_tooltip: "Based on your browser language"
   nav:
     products: "プロダクト"

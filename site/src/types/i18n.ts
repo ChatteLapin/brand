@@ -44,6 +44,7 @@ export interface HeroDict {
 /** 光 (朝・昼・夕・夜) の切り替え。 決まる順は scripts/light.ts */
 export interface LightDict {
   group_aria: string;
+  open_aria: string;
   auto: string;
   morning: string;
   noon: string;
@@ -57,6 +58,8 @@ export interface HeaderDict {
   nav_aria: string;
   switch_locale_aria: string;
   switch_locale_label: string;
+  /** 狭い画面で使う短い表記 */
+  switch_locale_short: string;
   switch_locale_suggested_tooltip: string;
   nav: { products: string; about: string; contact: string };
 }
