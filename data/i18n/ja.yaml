@@ -21,6 +21,14 @@ light:
   night: "夜"
   note: "光は、見ている時刻と端末の設定に合わせて変わります。"
 
+seo:
+  top_title: "シャラパン (ChatteLapin) | テクノロジーとアナログの間に"
+
+not_found:
+  title: "ページが見つかりません。"
+  text: "アドレスが変わったか、入力が違うようです。"
+  link: "トップへ戻る"
+
 header:
   brand_aria: "ChatteLapin トップへ"
   nav_aria: "主要ナビゲーション"

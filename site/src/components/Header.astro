@@ -12,7 +12,7 @@ const homeHref = isJa ? '/' : '/en';
 // 言語を替えても同じページに留まる (= /products/talent <-> /en/products/talent)。
 // Astro.url.pathname は `format: 'file'` 設定下では `.html` が付くので除く
 const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
-const altLocalePath = isJa
+const altLocalePath = pathname.endsWith('/404') ? (isJa ? '/en' : '/') : isJa
   ? (pathname === '/' ? '/en' : `/en${pathname}`)
   : (pathname.replace(/^\/en/, '') || '/');
 
