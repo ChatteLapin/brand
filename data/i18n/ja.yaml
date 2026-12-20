@@ -1,28 +1,24 @@
 # ChatteLapin 公式サイト 日本語翻訳辞書 (= source of truth)
 #
-# 構造方針: section 単位の namespace (= hero / mission / products / about / contact / footer)
+# 構造方針: section 単位の namespace (= hero / light / header / footer / about / products / products_* / contact)
 # page 側からは `import jaDict from '../../../data/i18n/ja.yaml'` で読み込み、 `{jaDict.hero.title.line1}` 等で参照。
-# 段階移行中: 現状 hero + mission のみ yaml 化。 残り section は段階的に別 commit で移行。
 
 hero:
-  eyebrow:
-    num: "§ 00"
-    label: "Prologue"
   title:
     line1: "テクノロジーと"
     line2: "アナログの間に、"
     line3: "静かな時間を置く。"
-  lede: "デジタルが急ぎ足で奪ったもの — ゆっくり読む時間、 自分のペースで考える時間、 紙のような手触り、 人と人の小さな縁 — を、 もう一度デジタルの中に置きなおす。 かつて音楽劇団として掲げた「心のゆとりを取り戻す」 ミッションを、 デジタル時代の手段で再実装することが、 ChatteLapin の仕事です。"
-  meta:
-    founded_label: "Founded"
-    founded_value: "2026·05·19"
-    trade_label: "Trade"
-    trade_value: "Software Studio"
-    domicile_label: "Domicile"
-    domicile_value: "Atami, JP"
+  lede: "ゆっくり読む時間、紙のような手触り、人と人の小さな縁。デジタルが急ぎ足で奪ったものを、もう一度デジタルの中に置きなおす。"
   logo_alt: "ChatteLapin のロゴ。 水彩で描かれた猫的兎の図と、 手書きの Chatte Lapin の文字"
-  scroll_label: "Scroll"
-  scroll_aria: "次のセクションへ"
+
+light:
+  group_aria: "ページの光"
+  auto: "自動"
+  morning: "朝"
+  noon: "昼"
+  evening: "夕"
+  night: "夜"
+  note: "光は、見ている時刻と端末の設定に合わせて変わります。"
 
 header:
   brand_aria: "ChatteLapin トップへ"
@@ -31,115 +27,53 @@ header:
   switch_locale_label: "EN"
   switch_locale_suggested_tooltip: "Based on your browser language"
   nav:
-    mission: "ミッション"
     products: "プロダクト"
-    about: "事業概要"
+    about: "理念"
     contact: "お問合せ"
-    talent_label: "Talent"
-    talent_aria: "主力プロダクト『Talent』 (= 国際文化 × 経営シム × 教育) の詳細へ"
 
 footer:
-  colophon_label: "サイトについて"
-  colophon_text: '<strong>シャラパン (ChatteLapin)</strong> の公式サイトです。 <br /> 2026 年 5 月、 熱海税務署管轄の個人事業として開業。 <br /> 業種はソフトウェア開発業。 <br /> このサイトは Astro と Tailwind で制作しています。'
-  nav_label_navigation: "Navigation"
-  nav_label_elsewhere: "Elsewhere"
   nav_aria: "フッターナビゲーション"
-  github_org: "GitHub Organization"
+  github_org: "GitHub"
   issues_link: "お問合せ Issues"
-  copy_name: "ChatteLapin · シャラパン"
-  rights: "All rights reserved."
-
-mission:
-  num: "§ 01"
-  marginalia: "Mission"
-  title: "どの橋をかけているか。"
-  lede: "デジタルは便利を運んできましたが、 同時に「ゆっくり考える時間」 「紙のような手触り」 「人と人の小さな縁」 を、 そっと脇に追いやってきました。 ChatteLapin の各活動は、 失われがちなアナログの価値を、 デジタルの中にもう一度置きなおす試みです。"
-  bridge:
-    talent:
-      num: "01"
-      title: "主力 — Talent"
-      text: "デジタルゲームの中に、 紙の本のような読書の時間を取り戻す。"
-    ducat:
-      num: "02"
-      title: "開発中 — ducat"
-      text: "ゲームのコミュニティの手間を bot が静かに引き受け、 人と人の縁に時間を返す。"
-    kan:
-      num: "03"
-      title: "開発中 — kan (仮称)"
-      text: "引き出しに眠る人生の書類を、 期限つきの「やること」 に置きなおす。"
-    brand:
-      num: "04"
-      title: "広報 — brand"
-      text: "印刷物と画面の双方で揺るがないブランド体験 / 公式サイトの土台。"
 
 about:
-  num: "§ 03"
-  marginalia: "About"
-  eyebrow: "事業概要"
-  title: 'テクノロジーで実現する、<br />静けさのある営み。'
-  mission_frame:
-    label: "Mission Statement"
-    text: 'テクノロジーとアナログの間に、 <br />静かな時間を置く。'
-    body_1: "デジタルは便利を運んできた一方で、 ゆっくり考える時間・紙のような手触り・人と人の小さな縁を、 そっと脇に追いやってきました。 ChatteLapin の各活動は、 失われがちなアナログの価値を、 デジタルの中にもう一度置きなおす試みです。"
-    body_2: '単に古き良きを保存するのではなく、 <strong>テクノロジーで運営しなければ実現できない静けさ</strong> を、 設計の段階から組み込みます。 すべての活動 — 主力プロダクトの開発も、 それを支える事業基盤の整備も — がこの基準のうえに立ちます。'
-  overview:
-    subtitle: "事業の概要。"
-    paragraph_1: 'ChatteLapin の業種は <strong>ソフトウェア開発業</strong> です。 ソフトウェアという一つの道具で、 <strong>文化・教育・コミュニティ運営</strong> の領域に静かな時間を置く — それが事業の中核です。'
-    paragraph_2: '主力は新規ゲーム事業『<a href="/products/talent">Talent</a>』 (= 国際文化 × 経営シミュレーション × 教育の PWA ゲーム)。 これを軸として、 周辺の活動 (= ゲームのコミュニティ向けの bot の土台 (= ducat、 コードネーム)、 人生の書類を期限つきの「やること」 に変える開発中のプロダクト (= kan、 仮称)、 ブランド・広報資産を一元化する公開基盤) を内製で並行展開しています。'
-    paragraph_3: 'いずれも独立した「製品ライン」 ではなく、 ひとつのミッションから派生した手段の集合として位置づけています。'
-  legacy:
-    subtitle: "前史 — 音楽劇団シャラパンからの継承。"
-    intro: '事業者は過去に「音楽劇団シャラパン」 を立ち上げ、 主宰として「空想音楽劇 真昼の銀河」 等の公演を行ってきました。 当時の主宰メッセージには以下の理念が掲げられていました:'
-    quote_text: "経済的なゆとりだけでなく、 精神的なゆとりまでもが社会から失われがちな時代に — 観る人の心にゆとりが生まれ、 自身と隣の人々の心の豊かさを取り戻すこと。 質と量の高いステージを提供して社会に貢献すること。"
-    quote_attribution: "音楽劇団シャラパン 主宰"
-    inheritance: '音楽劇団シャラパンの理念は、 メディアを変えて現在も継承しています。 演劇というアナログメディアで実現してきた <strong>「心のゆとり」</strong> を、 デジタル時代の手法 (= ゲーム / AI / コミュニティ運営) で再実装する — それが現在の ChatteLapin の活動です。 『シャラパン』 の名を継続しているのも、 この理念の連続性を象徴しています。'
-  profile:
-    subtitle: "事業者プロフィール。"
-    intro: '1984 年 (= 昭和 59 年) 生まれ。 就職氷河期末期に社会に出て、 続く <strong>ゆとり世代</strong> を一歩前から見つめてきた世代です。 世間で「悪名」 のように扱われた『ゆとり』 という言葉の用法とは別に、 <strong>本当の意味でのゆとり</strong> — 経済の余裕だけでなく、 時間と精神の余白 — を意識し続けてきました。 ChatteLapin のミッション「テクノロジーとアナログの間に、 静かな時間を置く」 は、 個人的な実感とも地続きの取り組みです。'
-    bio:
-      - "米国アリゾナ大学 Eller 経営学部卒業 (= 情報システム経営学・起業学・国際経営学 三重専攻)"
-      - "過去に Web ベンチャーを設立"
-      - "音楽劇団シャラパン主宰として「空想音楽劇 真昼の銀河」 等の舞台公演を企画・制作"
-      - "並行して芸能・舞台・モデル業の活動経験 (= ダンス / 2.5 次元舞台プロデュース 等)"
-      - "現職: 企業で IT エンジニア・経営企画の実務に従事 (= 勤務先の副業許可のもとで本事業を運営)"
-      - "2026-05-19 シャラパン (ChatteLapin) を個人事業として開業"
-    lift: '<strong>国際経営学の学術背景</strong>・ <strong>20 年超の IT エンジニアと経営企画の実装力</strong>・ <strong>音楽劇団主宰として培った文化事業の現場経験</strong> — この 3 つが交差する立場から、 単なる技術プロダクトではなく <strong>文化・教育・経営の交差点に位置する作品</strong> を生み出すことを事業の中核に据えています。'
+  title:
+    - "テクノロジーで"
+    - "実現する、"
+    - "静けさのある営み。"
+  body: "古き良きを保存するだけではなく、<strong>テクノロジーで運営しなければ実現できない静けさ</strong>を、設計の段階から組み込みます。主力プロダクトの開発も、それを支える土台づくりも、すべてこの基準のうえに立っています。"
+  quote: "経済的なゆとりだけでなく、精神的なゆとりまでもが社会から失われがちな時代に、観る人の心にゆとりが生まれ、自身と隣の人々の心の豊かさを取り戻すこと。"
+  quote_source: "前身「音楽劇団シャラパン」の主宰メッセージより。この理念を、いまはゲーム、AI、コミュニティ運営で受け継いでいます。"
   info:
-    subtitle: "基本情報。"
-    labels:
-      name: "事業者名"
-      founded: "開業日"
-      form: "事業形態"
-      industry: "業種"
-      tax_office: "管轄税務署"
-      github_org: "GitHub Org"
+    name: "事業者名"
+    founded: "開業日"
+    form: "事業形態"
+    industry: "業種"
 
 products:
-  num: "§ 02"
-  marginalia: "Products"
-  eyebrow: "事業の中核"
-  title: "主力プロダクト。"
-  lede: "外部に提供する、 事業の長期的な収益と社会的価値の軸を担うプロダクト。"
-  divider_label: "そして、 これを支える"
-  subtitle: "主力を支える周辺の取り組み。"
-  satellite_lede: "主力プロダクトの開発と長期運営を可能にするための、 開発中のプロダクトと、 公開ブランド広報基盤。"
+  subtitle: "主力を支える取り組み"
+  talent:
+    name: "Talent"
+    lead: "世界を旅する若き商人として、各国の店を切り盛りする。"
+    text: "文化・言葉・経済・人との縁を、いつの間にか身につけていく PWA ゲーム。国際文化、経営シミュレーション、教育の 3 つを 1 つにした、シャラパンの主力プロダクトです。"
+    link: "Talent を詳しく見る"
+    coin_alt: "Talent のロゴの金貨"
   cards:
-    talent:
-      name: "Talent"
-      tagline: "国際文化 × 経営シミュレーション × 教育 の 3 軸を統合する PWA ゲーム。 世界を旅する若き商人として、 各国の店を切り盛りしながら、 文化・言葉・経済・人との縁を、 いつの間にか身につけていく。"
-      badge: "主力"
     ducat:
       name: "ducat"
-      tagline: "ゲームのコミュニティ向けの Discord bot の土台。 ゲームごとの決まりや計算を、 あとから足していける形で開発中。"
-      badge: "開発中"
+      text: "ゲームのコミュニティ向けの Discord bot の土台。ゲームごとの決まりや計算を、あとから足していける形で作っています。"
+      status: "開発中 (コードネーム)"
+      link: "ducat を見る"
     kan:
-      name: "kan (仮称)"
-      tagline: "お金・健康・契約・説明書など、 人生の書類を預かり、 期限つきの「やること」 に変える。 助言や診断はせず、 記録と見通しと一般的な案内まで。"
-      badge: "開発中"
+      name: "kan"
+      text: "お金・健康・契約・説明書など、人生の書類を預かり、期限つきの「やること」に変える。助言や診断はせず、記録と見通しと一般的な案内まで。"
+      status: "開発中 (仮称)"
+      link: "kan を見る"
     brand:
       name: "brand"
-      tagline: "ロゴ・ガイドライン・公式サイトのソース・将来の広報物を集約する公開ブランド・広報資産基盤。 印刷物と画面の双方で揺らがないブランド体験の source of truth。"
-      badge: "公開ブランド・広報"
+      text: "印刷物と画面の双方で揺るがないブランド体験と、この公式サイトの土台。ソースごと公開しています。"
+      status: "公開中"
+      link: "brand を見る"
 
 products_kan:
   layout:
@@ -158,24 +92,16 @@ products_kan:
       name_label: "名前"
       name_value: "仮称 (= コードネーム)"
   position:
-    num: "§ 01"
-    marginalia: "Position"
     title: "位置づけ。"
     paragraph_1: 'kan (仮称) は、 お金・健康・契約・説明書など、 暮らしの中で手元にたまっていく <strong>人生の書類</strong> を預かり、 <strong>期限つきの「やること」</strong> に変えるソフトウェアです。'
     paragraph_2: '書類の多くは、 届いた日ではなく、 更新や支払い、 見直しの期限の日に意味を持ちます。 引き出しに眠る紙を「いつ・何をすればよいか」 の形に置きなおす ーー ミッション「テクノロジーとアナログの間に、 静かな時間を置く」 を、 暮らしの書類という身近な領域で形にする試みです。'
   stance:
-    num: "§ 02"
-    marginalia: "Stance"
     title: "しないこと。"
     paragraph_1: 'kan は <strong>助言や診断をしません</strong>。 扱うのは、 預かった書類の記録と、 そこから読み取れる期限の見通し、 そして一般的な案内までです。 お金・健康・契約についての判断は、 本人が行うものとして設計しています。'
   progress:
-    num: "§ 03"
-    marginalia: "Progress"
     title: "開発状況。"
     paragraph_1: '<strong>開発中</strong> です。 現在、 一般に公開している機能はありません。 名前の kan は開発上の仮称です。'
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "関連リンク。"
     items:
       - label: "お問合せ"
@@ -200,25 +126,17 @@ products_ducat:
       name_label: "名前"
       name_value: "コードネーム"
   position:
-    num: "§ 01"
-    marginalia: "Position"
     title: "位置づけ。"
     paragraph_1: 'ducat (コードネーム) は、 ゲームのコミュニティ向けの <strong>Discord bot の土台</strong> です。 ゲームごとの決まりや計算を、 <strong>あとから足していける形</strong> で作っています。'
     paragraph_2: 'コミュニティの運営には、 予定の調整や記録の集計など、 遊ぶ時間の外で人の手がかかる仕事がつきものです。 その手間を bot が静かに引き受け、 メンバーが遊ぶ時間と人との縁に向き合えるようにする ーー ミッション「テクノロジーとアナログの間に、 静かな時間を置く」 を、 ゲームのコミュニティという場で形にする試みです。'
   origin:
-    num: "§ 02"
-    marginalia: "Origin"
     title: "volt から。"
     paragraph_1: 'ducat は、 <strong>あるオンラインゲームのコミュニティで動かしてきた bot (= volt)</strong> の運用をもとに開発しています。 volt は、 そのコミュニティの運営を手伝ってきました。'
     paragraph_2: 'そこで得た「どの場面で人は bot の手を借りたいか」 「bot が静かに在ることの効果」 といった知見を、 土台の設計に生かしています。'
   progress:
-    num: "§ 03"
-    marginalia: "Progress"
     title: "開発状況。"
     paragraph_1: '<strong>開発中</strong> です。 現在、 一般に公開している機能はありません。 ducat は開発上のコードネームです。'
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "関連リンク。"
     items:
       - label: "お問合せ"
@@ -244,15 +162,11 @@ products_brand:
       access_label: "公開"
       access_value: "public repo"
   position:
-    num: "§ 01"
-    marginalia: "Position"
     title: "位置づけ。"
     paragraph_1: 'brand は、 ChatteLapin の <strong>対外的なブランド表現の source of truth</strong> です。 ロゴ・favicon 等のデザイン資産に加え、 公式サイト (= 本サイト <a href="/">chattelapin.orz.cc</a>) のソースコード、 将来的に名刺・チラシ・プレスリリース等の広報物までを公開 repo として一元管理します。'
     paragraph_2: 'ミッション「テクノロジーとアナログの間に、 静かな時間を置く」 を、 ブランド表現の側面で実装。 画面 (= デジタル) と印刷物 (= アナログ) の双方で同じ「静けさ」 「温かみ」 が感じられる意匠を一元管理します。'
     paragraph_3: '商品として外販はしませんが、 ロゴガイドライン・公式サイトのソースを公開することで、 取材・コラボ・ブランド引用時の参照先を提供します。'
   assets:
-    num: "§ 02"
-    marginalia: "Assets"
     title: "資産構成。"
     items:
       - title: "マスターロゴ"
@@ -271,13 +185,9 @@ products_brand:
         text: '名刺・チラシ・パンフレット (<code>brand/print/</code>) / プレスリリース・取材対応資料 (<code>brand/pr/</code>)'
         future: true
   operation:
-    num: "§ 03"
-    marginalia: "Operation"
     title: "運用方針。"
     paragraph: 'マスターロゴを source of truth とし、 派生 file は ImageMagick 等のコマンドで再生成します。 各プロダクトは brand repo から <code>cp</code> で取り込み、 ブランド変更時の追従コストを最小化する設計です。 公式サイトは本 repo から直接 Cloudflare Pages にデプロイされます。'
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "関連リンク。"
     items:
       - label: "repo"
@@ -317,8 +227,6 @@ products_talent:
       status_label: "状態"
       status_value: "v0.x 初期版 開発中"
   overview:
-    num: "§ 01"
-    marginalia: "Overview"
     title: "作品概要"
     epigraph: '店を構えて、旅に出る。<br /><ruby>商<rt>あきな</rt></ruby>い学び、お金で買えない何かに気づく。'
     paragraph_1: '<strong>Talent</strong> は、 PWA (= プログレッシブ Web アプリ) として配信される、 経営シミュレーションゲームです。 プレイヤーは、 海辺の小さな商業町で店を構え、 朝の市場で材料を求め、 自らの手で品を仕上げ、 お客さまをお迎えし、 夜には町の人々と短いひとときを過ごす — その一日一日を、 暦のように静かに重ねていきます。'
@@ -327,8 +235,6 @@ products_talent:
       label: "Design Principle"
       text: '本作に <strong>ゲームオーバーは存在しません</strong>。 在庫を切らした翌日は「もう少し多く焼いてみよう」、 売れ残った翌日は「次は何を変えようか」 — 失敗が、 そのまま <strong>翌日の工夫</strong> と <strong>やりがい</strong> の入口に変わるよう設計されています。 苦痛と絶望でプレイヤーを縛るのではなく、 工夫の余地と「次の一手」 を促す作品です。'
   etymology:
-    num: "§ 02"
-    marginalia: "Etymology"
     title: "タイトルについて。"
     paragraph_1: '古代ギリシャ・ローマ時代、 「タレント (talent)」 は重量と通貨の単位として用いられていました。 やがて新約聖書の「タラントのたとえ話」 を経て、 中世以降のヨーロッパ諸言語では「神から与えられた才能」 を意味する言葉として広がっていきます。 経済的な価値の単位と、 人がもつ可能性 — その二重の意味が、 ひとつの語に静かに重ねられているのです。'
     paragraph_2: '本作のタイトル <strong>『Talent』</strong> は、 この二重性を意図的に引き受けています。 ゲーム内では、 プレイヤーが日々の商いで得る通貨の単位もまた <strong>「タレント」 (Ŧ)</strong> と呼ばれます。 商売の収支を積み重ねることは、 そのまま <strong>才能の蓄積</strong> でもある — タイトルと通貨が同じ語を共有することで、 経営シミュレーションでありながら教育性を備えた本作の構造を、 通貨記号ひとつが静かに体現しています。'
@@ -336,8 +242,6 @@ products_talent:
       label: "Etymology"
       text: '<strong>talent</strong> (英) / <strong>τάλαντον</strong> (古ギ) / <strong>talentum</strong> (羅) — 元来は天秤に乗せて量る重さの単位であり、 そこから秤量された貴金属の量、 ひいては通貨単位を指すようになりました。 通貨記号 <strong>Ŧ</strong> (U+0166) は、 ラテン文字 T に横線を加えた字形で、 「秤の梁を載せた T」 という視覚的記号性も兼ねます。'
   principles:
-    num: "§ 03"
-    marginalia: "Principles"
     title: "設計原則。<br />押しつけない、 教えない、 隠さない。"
     lede: "Talent の教育設計には、 一貫した三つの原則があります。 ゲーム内体験のなかに学習が織り込まれていますが、 プレイヤーに「いま勉強している」 と感じさせる演出は徹底して避けます。"
     items:
@@ -351,8 +255,6 @@ products_talent:
         title: "隠さない"
         text: '子どもが意味を取りにくい言葉や概念には、 文脈で自然に意味が伝わる工夫を入れる。 ふりがな (= ルビ) は初出時に必ず付けます。'
   axes:
-    num: "§ 04"
-    marginalia: "Three Axes"
     title: "3 軸統合の独自性。"
     items:
       - num: "01"
@@ -360,14 +262,12 @@ products_talent:
         text: "仕入・製造・値付け・接客の毎日サイクル。 収支感覚を自然に。"
       - num: "02"
         title: "国際文化"
-        text: "第 1 篇から始まり、 シリーズを通じて多国モチーフを展開。 各国文化の魅力的・肯定的側面を意図的に描写。 ただし <em>肯定的描写は盲目的描写と異なります</em>。 商業や国際関係の両義性 (= 公平 / 搾取 / 競争 / 協力) は、 シリーズ進行とともに <strong>学術系譜</strong> (= §05 参照) に裏打ちされた形で扱います。"
+        text: "第 1 篇から始まり、 シリーズを通じて多国モチーフを展開。 各国文化の魅力的・肯定的側面を意図的に描写。 ただし <em>肯定的描写は盲目的描写と異なります</em>。 商業や国際関係の両義性 (= 公平 / 搾取 / 競争 / 協力) は、 シリーズ進行とともに <strong>学術系譜</strong> に裏打ちされた形で扱います。"
       - num: "03"
         title: "教育"
         text: "国語 / 外国語 / 算数 / 社会 / 経済・商業 / 食育 / 社会性 / 歴史・道徳 の 8 領域を体系化。"
     lift_text: '既存ゲーム市場では、 これら 3 軸を同時に高水準で統合した作品は <strong>ほぼ存在しません</strong>。 Talent はこの空白地帯を占有することで、 子どもと保護者・教育機関に新しい選択肢を提供します。'
   curriculum:
-    num: "§ 05"
-    marginalia: "Curriculum"
     title: "教育設計 — 3 上位カテゴリ × 8 領域の体系化。"
     paragraph: "本作の教育的価値は、 大きく <strong>3 つの上位カテゴリ</strong> に整理されます (= 下記)。 これを最上位の訴求軸として、 配下の <strong>経営学カリキュラム 12 分野</strong> (= 「実務」 カテゴリの中身、 さらに下) と <strong>8 領域</strong> (= 学校科目軸の詳細、 さらに下表) をそれぞれ体系化します。 教育機関への導入を視野に入れた、 説明可能な根拠資料です。"
     categories:
@@ -414,13 +314,13 @@ products_talent:
           text: "「始める」 軸。 開店挑戦 (= GameOver なしの設計と直結) を段階 1 とし、 機会発見・新規事業 (= 段階 2)、 多角化・事業承継 (= 段階 3) へ。 「<em>失敗してもいい</em>」 と「<em>次の一手</em>」 を育てる土台。"
         - tag: "中堅"
           title: "09 — International Business / 国際ビジネス"
-          text: "「越える」 軸。 異国の客の来店・食文化の違い (= 段階 1) → 為替・関税・現地化 (= 段階 2) → 多国展開・価値交換 (= 段階 3)。 国際文化軸 (= §04) と直結し、 終章で「商業 × 平和」 の頂点を担います。"
+          text: "「越える」 軸。 異国の客の来店・食文化の違い (= 段階 1) → 為替・関税・現地化 (= 段階 2) → 多国展開・価値交換 (= 段階 3)。 国際文化軸 と直結し、 終章で「商業 × 平和」 の頂点を担います。"
         - tag: "種まき"
           title: "10 — Business Analytics & DX (MIS 後継) / ビジネスアナリティクス"
           text: "経営情報システム (= MIS) の後継分野。 子供向けには「<em>数える・観察する</em>」 として Accounting と算数に溶け込ませます。 需要記録・在庫データ・顧客傾向の活用が、 説教なしで日常に。 (= 学部 <strong>Business Statistics</strong> 相当の基礎は本分野の段階 0-2 = Descriptive Statistics + Regression に格納、 MBA Y1 Q1 必修 Quantitative Methods コアと地続き。 独立分野としてはカウントしないのが現代 MBA 標準。)"
         - tag: "厚く"
           title: "11 — Business Ethics・Sustainability・ESG / 倫理・持続可能性"
-          text: "商業の両義性 (= 公平 / 搾取・競争 / 協力・自地域 / 他地域)。 <em>子供向けでも十分に厚く扱える</em> 領域。 シリーズ終章で寓話として結実する平和教育 (= §05 rigor の Kant / Doyle 系譜) と直結する基礎。"
+          text: "商業の両義性 (= 公平 / 搾取・競争 / 協力・自地域 / 他地域)。 <em>子供向けでも十分に厚く扱える</em> 領域。 シリーズ終章で寓話として結実する平和教育 (= 後述の Kant / Doyle 系譜) と直結する基礎。"
         - tag: "終章核"
           title: "12 — Negotiation / ネゴシエーション"
           text: "シリーズ全体の <em>終章核</em>。 Win-Win 取引設計。 各篇で蓄積した信頼ネットワーク (= 友人・取引先・他国との関係) を回収する場として頂点に位置。 「新しいスキルを急に要求された」 でなく「<strong>積んできたものがここで効いた</strong>」 体験。"
@@ -477,8 +377,6 @@ products_talent:
           title: "Robert Axelrod — 『協力の進化』 (1984)"
           text: "反復囚人のジレンマで「裏切りより協力が長期利得」 を学習する agents。 互恵戦略 (= Tit for Tat) の優位性を実証。 talent 終章 <em>Win-Win 取引設計</em> ミニゲームの理論基盤。"
   vocations:
-    num: "§ 06"
-    marginalia: "Vocations"
     title: "業種拡張による社会科の補強。"
     paragraph: '従来の経営シミュレーションは、 カフェ・コンビニ・住宅街など華やかな職種に偏ることが多い分野です。 Talent はこれと異なり、 シリーズを通じて <strong>社会を支える多様な職業</strong> を意図的に取り上げます。 これは社会科 (= 職業観・労働観・社会構造の理解) を担う本作の中核差別化軸です。'
     figure_alt: "第 1 篇 第 1 章「アスカ皇国 逢海町」 の章ヘッダー画面 (= 業種 = おにぎり屋でゲーム開始)"
@@ -497,8 +395,6 @@ products_talent:
         text: "電気・水道・ガス・郵便・ゴミ収集等。 「当たり前を支える人々」 への気づきと感謝。"
     lift_text: 'この拡張により、 将来の進路選択時に <strong>「思い出される選択肢」</strong> を増やし、 「華やかな職業 = 良い職業」 という単純化された価値観を、 ゲーム体験のなかで自然に解体することを目指します。 ただしゲームメカニクスの連続性を保つため、 <strong>プレイアブル経営シム</strong> として直接遊ばせる業種は仕入→製造→販売の骨格を持つもの (= カテゴリ A 中心 + B の一部) に絞り、 大規模インフラ職業等の <strong>「触れる職業」</strong> は <em>客・登場人物・エピソード・背景描写</em> として登場させます (= 触れる / 経営する分離)。'
   safety:
-    num: "§ 07"
-    marginalia: "Safety"
     title: "親が安心して子に渡せる設計。"
     check_items:
       - "<strong>個人情報収集ゼロ</strong> — アカウント登録不要、 ローカルセーブのみ (= COPPA / GDPR-K への構造的準拠)"
@@ -533,8 +429,6 @@ products_talent:
         href: "https://www.esrb.org/ratings-guide/"
         text: "北米娯楽ソフトウェア審議会 Everyone 全年齢 (= 全年代向け)"
   language:
-    num: "§ 08"
-    marginalia: "Language"
     title: "言語切替で外国語学習を内包。"
     paragraph_1: "多くのゲームが「設定 → 言語選択 → 再起動」 という重い手順で言語切替を隠す結果、 プレイヤーが第 1 言語のまま終わってしまう現状があります。"
     paragraph_2: "Talent は <strong>言語切替ボタンを画面右上に常設</strong> し、 ゲーム進行を保ったままワンクリックで JA ↔ EN を切り替えられます。 同じ場面の同じ意味を、 母語と他言語で並べて見比べる — これが、 子どもにとって最初の外国語接触の入口になります。"
@@ -555,8 +449,6 @@ products_talent:
         en: "Turn off the lamp. Tomorrow is another day"
     paragraph_quiet: "翻訳は機械翻訳の素通しではなく、 各言語の素朴さを尊重した人の手による調整。 初期版は JA / EN の 2 言語、 シリーズ進行とともにフランス語・ドイツ語等を篇に対応して段階追加できる構造です。"
   market:
-    num: "§ 09"
-    marginalia: "Market"
     title: "ゲーム市場での位置づけ。<br />3 軸統合の空白地帯。"
     paragraph: "既存の経営シミュレーション・教育系ゲーム・歴史商業ゲームのいずれも、 <strong>「経営シミュレーション × 国際文化 × 教育」 の 3 軸を同時に高水準で揃えていません</strong>。 Talent はこの空白地帯に位置します。"
     table:
@@ -578,8 +470,6 @@ products_talent:
         gap: "国際文化展開なし / 学習主眼ではない"
     lift_text: 'Talent は、 Minecraft / Roblox のような大企業教育プロダクトと直接競合せず、 <strong>「Minecraft の隣の選択肢」</strong> として、 経済・経営・国際文化の体系学習を担う位置を狙います。'
   continuity:
-    num: "§ 10"
-    marginalia: "Continuity"
     title: "シリーズ縦糸 — 篇を超える継承。"
     paragraph: "Talent は第 1 篇単独で完結する作品ではなく、 シリーズを通じて世界が広がっていく構造を持ちます。 各篇で出会った人物・身につけた言葉・蓄積した関係性が、 次の篇でも生き続けます。"
     items:
@@ -587,8 +477,6 @@ products_talent:
       - '<strong>言語の縦糸</strong> — 第 1 篇では JA / EN、 第 2 篇以降は各篇のモチーフ国に対応する言語が、 物語の自然な流れで段階追加。'
       - '<strong>業種の縦糸</strong> — 第 1 篇のおにぎり屋から始まり、 篇ごとに新業種を扱いつつ、 「商売の基本サイクル」 という共通文法は維持。'
   roadmap:
-    num: "§ 11"
-    marginalia: "Roadmap"
     title: "ロードマップ。"
     table:
       head_version: "バージョン"
@@ -605,7 +493,7 @@ products_talent:
         content: "B2B 教育機関ライセンス / 学校向け管理画面 / 多言語追加 (= フランス語ほか)"
         time: "v1.0 後"
       - version: "v2.0"
-        content: "第 2 章 = 段階 A の器をひとつ実装 (= 異文化貿易系 / 観光地系 / 専門店系 のいずれか)。 線形固定章順は撤回 (= ADR-062 改訂、 スキル段階ゲート + プレイヤー器選択)"
+        content: "第 2 章 = 段階 A の器をひとつ実装 (= 異文化貿易系 / 観光地系 / 専門店系 のいずれか)。 線形固定章順は撤回 (= スキル段階ゲート + プレイヤー器選択)"
         time: "2027 想定"
       - version: "外伝 (= 軸×器分離による拡張)"
         content: "同じ軸の上に新しい器を足す (= サラ視点 / 鷲五郎の若き日 / 番外編)。 プレイヤーは覚え直し不要"
@@ -614,8 +502,6 @@ products_talent:
         content: "軸自体を一段拡張 (= ESG / Sustainability を中核、 世代交代等)。 商業の両義性を主題化"
         time: "長期"
   distribution:
-    num: "§ 12"
-    marginalia: "Distribution"
     title: "配信プラットフォーム。"
     items:
       - num: "01"
@@ -631,8 +517,6 @@ products_talent:
         title: "教育機関向け"
         text: "別途 B2B チャネルで提供。"
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "関連リンク。"
     items:
       - label: "限定公開デモ"
@@ -652,12 +536,6 @@ products_talent:
         external: false
 
 contact:
-  num: "§ 04"
-  marginalia: "Contact"
-  eyebrow: "お問合せ"
   title: "声をかけてください。"
-  lede: '業務関連のご連絡は <strong>GitHub Issues</strong> でお受けしています。 下のボタンから Issue 作成画面が直接開きます (= 入力には GitHub アカウントが必要です。 無料、 数分で作成可能)。'
-  cta:
-    label: "GitHub Issues でお問合せ"
-    hint: "新規タブで GitHub.com の Issue 作成画面が開きます"
-  fallback: 'お問合せは <a href="https://github.com/ChatteLapin/brand" target="_blank" rel="noopener">brand</a> repo (= 本サイトのソースとブランド・広報資産を集約する公開 repo) の Issues でお受けします。 ご用件に関わらずお受けし、 適切な担当領域へ振り分けます。 メールフォームは順次整備します。'
+  lede: "業務関連のご連絡は <strong>GitHub Issues</strong> でお受けしています。無料の GitHub アカウントが必要です。書いた内容は公開されます。"
+  cta: "GitHub Issues でお問合せ"

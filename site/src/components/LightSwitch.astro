@@ -1,0 +1,42 @@
+---
+// 光 (自動・朝・昼・夕・夜) を選ぶボタン。 動きは scripts/light.ts、 見た目の色は styles/global.css の [data-light]
+import jaDict from '../../../data/i18n/ja.yaml';
+import enDict from '../../../data/i18n/en.yaml';
+
+interface Props {
+  note?: boolean;
+}
+const { note = false } = Astro.props;
+const t = (Astro.currentLocale === 'en' ? enDict : jaDict).light;
+const picks = ['auto', 'morning', 'noon', 'evening', 'night'] as const;
+---
+
+<div class="light-switch">
+  <div role="group" aria-label={t.group_aria} class="light-switch__group">
+    {picks.map((id) => (
+      <button type="button" class="light-switch__pick" data-light-pick={id} aria-pressed={id === 'auto' ? 'true' : 'false'}>{t[id]}</button>
+    ))}
+  </div>
+  {note && <p class="light-switch__note">{t.note}</p>}
+</div>
+
+<style>
+  .light-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+  .light-switch__group { display: flex; margin-left: -0.6rem; }
+  .light-switch__pick {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .light-switch__pick:hover { border-color: var(--line); }
+  .light-switch__pick[aria-pressed='true'] { border-color: var(--mark); font-weight: 700; }
+  .light-switch__note { margin: 0; font-size: 0.9375rem; color: var(--soft); }
+  /* JavaScript が無いと切り替えられないので、 出さない */
+  @media (scripting: none) { .light-switch { display: none; } }
+</style>

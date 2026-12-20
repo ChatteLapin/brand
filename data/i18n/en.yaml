@@ -1,145 +1,79 @@
 # ChatteLapin official site — English translation dictionary
 #
 # Mirrors ja.yaml key structure 1:1. When ja.yaml gains a key, en.yaml must follow.
-# Stage migration: only hero + mission migrated so far. Remaining sections (products /
 # about / contact / footer) move section-by-section in separate commits.
 
 hero:
-  eyebrow:
-    num: "§ 00"
-    label: "Prologue"
   title:
     line1: "Place a quiet hour"
     line2: "between technology"
     line3: "and the analog."
-  lede: "What the digital quietly took away — the time to read slowly, the time to think at one's own pace, the texture of paper, the small ties between people — we set it back, within the digital. The mission once carried by our musical theatre company, <em>to restore inner ease</em>, is now reimplemented through digital means. This is the work of ChatteLapin."
-  meta:
-    founded_label: "Founded"
-    founded_value: "2026·05·19"
-    trade_label: "Trade"
-    trade_value: "Software Studio"
-    domicile_label: "Domicile"
-    domicile_value: "Atami, JP"
+  lede: "Time to read slowly, the texture of paper, the small ties between people. What the digital took away in its hurry, we set back within the digital."
   logo_alt: "ChatteLapin logo. A watercolor figure of a cat-like rabbit, with hand-lettered Chatte Lapin"
-  scroll_label: "Scroll"
-  scroll_aria: "To the next section"
+
+light:
+  group_aria: "Light on the page"
+  auto: "Auto"
+  morning: "Morning"
+  noon: "Noon"
+  evening: "Evening"
+  night: "Night"
+  note: "The light follows your local time and your device settings."
 
 header:
   brand_aria: "ChatteLapin home"
   nav_aria: "Primary navigation"
   switch_locale_aria: "日本語に切替"
-  switch_locale_label: "JA"
+  switch_locale_label: "日本語"
   switch_locale_suggested_tooltip: "ブラウザ言語に基づくおすすめ"
   nav:
-    mission: "Mission"
     products: "Products"
-    about: "About"
+    about: "Philosophy"
     contact: "Contact"
-    talent_label: "Talent"
-    talent_aria: "Explore Talent — our flagship game (= cross-cultural management sim × education)"
 
 footer:
-  colophon_label: "About this site"
-  colophon_text: 'The official site of <strong>ChatteLapin</strong> (Japanese: シャラパン). <br /> Opened in May 2026 as a sole proprietorship under Atami Tax Office, Japan. <br /> A software development business. <br /> This site is built with Astro and Tailwind.'
-  nav_label_navigation: "Navigation"
-  nav_label_elsewhere: "Elsewhere"
   nav_aria: "Footer navigation"
-  github_org: "GitHub Organization"
+  github_org: "GitHub"
   issues_link: "Contact via Issues"
-  copy_name: "ChatteLapin"
-  rights: "All rights reserved."
-
-mission:
-  num: "§ 01"
-  marginalia: "Mission"
-  title: "Which bridges we build."
-  lede: "The digital has brought convenience; at the same time, it has quietly pushed aside the time to think at one's own pace, the texture of paper, and the small ties between people. Each activity of ChatteLapin is an attempt to set the receding analog values back, within the digital."
-  bridge:
-    talent:
-      num: "01"
-      title: "Flagship — Talent"
-      text: "Restoring, within a digital game, the time to read as one reads a paper book."
-    ducat:
-      num: "02"
-      title: "In development — ducat"
-      text: "A bot that quietly takes on a game community's chores, returning time to the ties between people."
-    kan:
-      num: "03"
-      title: "In development — kan (working title)"
-      text: "Placing the documents of a life, asleep in a drawer, back into to-dos with deadlines."
-    brand:
-      num: "04"
-      title: "Brand — brand"
-      text: "An unwavering brand experience across print and screen / the foundation of this official site."
 
 about:
-  num: "§ 03"
-  marginalia: "About"
-  eyebrow: "About"
-  title: 'A quiet practice,<br />made possible by technology.'
-  mission_frame:
-    label: "Mission Statement"
-    text: 'Place a quiet hour <br />between technology and the analog.'
-    body_1: "The digital has brought convenience; at the same time, it has quietly pushed aside the time to think at one's own pace, the texture of paper, and the small ties between people. Each activity of ChatteLapin is an attempt to set the receding analog values back, within the digital."
-    body_2: 'Not a mere preservation of the old; rather, <strong>a quietness that can only be operated through technology</strong> is built in from the design stage. All activities — both the development of the flagship and the operating bases that support it — stand on this principle.'
-  overview:
-    subtitle: "Business overview."
-    paragraph_1: "ChatteLapin's industry is <strong>Software Development</strong>. With a single tool — software — we place quiet time within the realms of <strong>culture, education, and community operations</strong>. This is the core of the business."
-    paragraph_2: "The flagship is the new game project <strong>Talent</strong> (a PWA game weaving global cultures × business simulation × education). Around this core, we run in parallel — in-house — the surrounding activities: a bot foundation for game communities (ducat, a code name), a product in development that turns the documents of a life into to-dos with deadlines (kan, a working title), and a public foundation consolidating brand and communications assets."
-    paragraph_3: 'None of these are independent "product lines"; they are a set of means derived from a single mission.'
-  legacy:
-    subtitle: "Prelude — inherited from the ChatteLapin musical theatre."
-    intro: 'The proprietor previously founded a musical theatre company, <em>音楽劇団シャラパン</em> ("ChatteLapin Musical Theatre" in English), and produced stage works including <em>Daydream Musical: Midday Galaxy</em>. The mission statement of that time read as follows:'
-    quote_text: "In an age when society loses not only economic ease but also the ease of the heart — that the audience may find a quietness of the heart born within them, and that they and the people beside them may recover an inner richness. To contribute to society through high-quality, high-volume stage works."
-    quote_attribution: "Director, 音楽劇団シャラパン (ChatteLapin Musical Theatre)"
-    inheritance: 'The principle of the ChatteLapin musical theatre has changed its medium, and continues today. The <strong>"inner ease"</strong> once realized through the analog medium of theatre is now reimplemented through digital means — games, AI, community operations. This is the present work of ChatteLapin. Continuing the name <em>シャラパン (ChatteLapin)</em> is a token of this continuity.'
-  profile:
-    subtitle: "About the proprietor."
-    intro: "Born in 1984 (Shōwa 59). Entered the workforce at the tail end of Japan's Employment Ice Age, and watched the subsequent \"yutori generation\" from a step ahead. Apart from the popular pejorative usage of the word <em>yutori</em>, the proprietor has long held in mind a different sense — <strong>genuine ease</strong>, meaning not only financial comfort but the margin of time and spirit. The ChatteLapin mission, \"Place a quiet hour between technology and the analog,\" is continuous with that personal conviction."
-    bio:
-      - "BBA, Eller College of Management, University of Arizona — triple major in Management Information Systems, Entrepreneurship, and International Management"
-      - "Previously founded a web venture"
-      - 'Director of 音楽劇団シャラパン (ChatteLapin Musical Theatre), producing stage works including <em>Daydream Musical: Midday Galaxy</em>'
-      - "Parallel experience in performing arts and modeling (dance, 2.5D stage production, etc.)"
-      - "Day job: IT engineer / business planning in industry (this business runs with the employer's permission for side work)"
-      - "2026-05-19, opened ChatteLapin (Japanese: シャラパン) as a sole proprietorship"
-    lift: '<strong>An academic grounding in International Management</strong>, <strong>over 20 years of practice as an IT engineer and business planner</strong>, and <strong>field experience in cultural enterprise as director of a musical theatre company</strong> — from the intersection of these three, the business places at its core not mere technical products but <strong>works at the crossroads of culture, education, and management</strong>.'
+  title:
+    - "A quiet practice, "
+    - "made possible "
+    - "by technology."
+  body: "Not a mere preservation of the old: <strong>a quietness that can only be operated through technology</strong> is built in from the design stage. The flagship and the groundwork that supports it all stand on this principle."
+  quote: "In an age when society loses not only economic ease but also the ease of the heart, that the audience may find a quietness born within them, and that they and the people beside them may recover an inner richness."
+  quote_source: "From the director’s message of ChatteLapin Musical Theatre (音楽劇団シャラパン), where the name began. The same principle continues today through games, AI and community operations."
   info:
-    subtitle: "Basic information."
-    labels:
-      name: "Name"
-      founded: "Founded"
-      form: "Form"
-      industry: "Industry"
-      tax_office: "Tax office"
-      github_org: "GitHub Org"
+    name: "Name"
+    founded: "Founded"
+    form: "Form"
+    industry: "Industry"
 
 products:
-  num: "§ 02"
-  marginalia: "Products"
-  eyebrow: "Core of the business"
-  title: "Flagship product."
-  lede: "The product offered to the outside world, carrying the long-term revenue and social value of the business."
-  divider_label: "and supporting it"
-  subtitle: "Surrounding work that supports the flagship."
-  satellite_lede: "Products in development and a public brand foundation — together they make the development and long-term operation of the flagship possible."
+  subtitle: "Work that supports the flagship"
+  talent:
+    name: "Talent"
+    lead: "Travel the world as a young merchant, running shops in many countries."
+    text: "A web game (PWA) in which you take in cultures, languages, economies and quiet bonds with people along the way. It weaves global cultures, business simulation and education into one, and is the flagship product of ChatteLapin."
+    link: "More about Talent"
+    coin_alt: "The gold coin from the Talent logo"
   cards:
-    talent:
-      name: "Talent"
-      tagline: "A PWA game weaving three axes — global cultures × business simulation × education. As a young merchant traveling the world, run shops in many countries, and along the way, take in cultures, languages, economies, and quiet bonds with people."
-      badge: "Flagship"
     ducat:
       name: "ducat"
-      tagline: "A Discord bot foundation for game communities, in development so that each game's rules and calculations can be added later."
-      badge: "In development"
+      text: "A Discord bot foundation for game communities, built so that each game's rules and calculations can be added later."
+      status: "In development (code name)"
+      link: "See ducat"
     kan:
-      name: "kan (working title)"
-      tagline: "Holds the documents of a life — money, health, contracts, manuals — and turns them into to-dos with deadlines. It gives no advice or diagnoses: records, outlook, and general guidance only."
-      badge: "In development"
+      name: "kan"
+      text: "Holds the documents of a life (money, health, contracts, manuals) and turns them into to-dos with deadlines. It gives no advice or diagnoses: records, outlook and general guidance only."
+      status: "In development (working title)"
+      link: "See kan"
     brand:
       name: "brand"
-      tagline: "A public brand and communications foundation that consolidates the logo, guidelines, official site source, and future printed materials. The source of truth for a brand experience that does not waver between print and screen."
-      badge: "Public brand"
+      text: "An unwavering brand experience across print and screen, and the foundation of this site. The source is open to read."
+      status: "Public"
+      link: "See brand"
 
 products_kan:
   layout:
@@ -158,24 +92,16 @@ products_kan:
       name_label: "Name"
       name_value: "Working title (code name)"
   position:
-    num: "§ 01"
-    marginalia: "Position"
     title: "Positioning."
     paragraph_1: 'kan (working title) is software that holds the <strong>documents of a life</strong> that quietly pile up at home — money, health, contracts, manuals — and turns them into <strong>to-dos with deadlines</strong>.'
     paragraph_2: 'Most documents matter not on the day they arrive, but on the day something is due: a renewal, a payment, a review. Placing the paper asleep in a drawer back into the shape of "what to do, and by when" — kan is an attempt to give form to the mission "Place a quiet hour between technology and the analog" in the familiar realm of household documents.'
   stance:
-    num: "§ 02"
-    marginalia: "Stance"
     title: "What it does not do."
     paragraph_1: 'kan <strong>does not give advice or make diagnoses</strong>. What it handles is the record of the documents it holds, the outlook on deadlines that can be read from them, and general guidance. Decisions about money, health, and contracts are designed to remain with the person.'
   progress:
-    num: "§ 03"
-    marginalia: "Progress"
     title: "Development status."
     paragraph_1: '<strong>In development.</strong> No features are publicly available at this time. The name kan is a working title used during development.'
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "Related links."
     items:
       - label: "Contact"
@@ -200,25 +126,17 @@ products_ducat:
       name_label: "Name"
       name_value: "Code name"
   position:
-    num: "§ 01"
-    marginalia: "Position"
     title: "Positioning."
     paragraph_1: 'ducat (a code name) is a <strong>Discord bot foundation</strong> for game communities. It is being built so that <strong>each game''s rules and calculations can be added later</strong>.'
     paragraph_2: 'Running a community comes with work that takes up people''s time outside of play: arranging schedules, tallying records. The idea is to have a bot quietly take on that work, so that members can turn to their play and to one another; ducat is an attempt to give form to the mission "Place a quiet hour between technology and the analog" in the setting of game communities.'
   origin:
-    num: "§ 02"
-    marginalia: "Origin"
     title: "From volt."
     paragraph_1: 'ducat is being developed from the operation of <strong>a bot that has been running in an online game community (= volt)</strong>. volt has helped run that community.'
     paragraph_2: 'The insights gained there — "at which moments do people want a bot''s help," "the effect of a bot that is quietly present" — inform the design of the foundation.'
   progress:
-    num: "§ 03"
-    marginalia: "Progress"
     title: "Development status."
     paragraph_1: '<strong>In development.</strong> No features are publicly available at this time. ducat is a code name used during development.'
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "Related links."
     items:
       - label: "Contact"
@@ -244,15 +162,11 @@ products_brand:
       access_label: "Access"
       access_value: "public repo"
   position:
-    num: "§ 01"
-    marginalia: "Position"
     title: "Positioning."
     paragraph_1: 'brand is the <strong>source of truth for ChatteLapin''s outward-facing brand expression</strong>. Alongside design assets such as the logo and favicon, it consolidates the source code of the official site (= this site <a href="/en">chattelapin.orz.cc</a>) and, in time, communications materials such as business cards, leaflets, and press releases — all in a single public repo.'
     paragraph_2: 'It implements the mission "Place a quiet hour between technology and the analog" on the side of brand expression. The same sense of quietness and warmth is consolidated across both screen (= digital) and print (= analog).'
     paragraph_3: 'It is not sold as a product, but by publishing the logo guidelines and the source of the official site, it provides a reference point for coverage, collaboration, and brand citation.'
   assets:
-    num: "§ 02"
-    marginalia: "Assets"
     title: "Asset composition."
     items:
       - title: "Master logo"
@@ -271,13 +185,9 @@ products_brand:
         text: 'Business cards, leaflets, brochures (<code>brand/print/</code>) / press releases, media kits (<code>brand/pr/</code>)'
         future: true
   operation:
-    num: "§ 03"
-    marginalia: "Operation"
     title: "Operating policy."
     paragraph: 'The master logo is the source of truth; derivative files are regenerated through commands such as ImageMagick. Each product pulls in assets from the brand repo via <code>cp</code>, minimizing the cost of following brand changes. The official site is deployed directly to Cloudflare Pages from this repo.'
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "Related links."
     items:
       - label: "repo"
@@ -317,8 +227,6 @@ products_talent:
       status_label: "Status"
       status_value: "v0.x initial build in development"
   overview:
-    num: "§ 01"
-    marginalia: "Overview"
     title: "About the work"
     epigraph: 'Set up a shop, set out on a journey.<br />Learn the trade — and notice what money cannot buy.'
     paragraph_1: '<strong>Talent</strong> is a business simulation game delivered as a PWA (= Progressive Web App). The player opens a small shop in a seaside trading town, finds materials at the morning market, finishes the goods by hand, welcomes guests through the day, and spends a brief moment with the townspeople at night — quietly layering one day upon the next, like leaves of a calendar.'
@@ -327,8 +235,6 @@ products_talent:
       label: "Design Principle"
       text: 'There is <strong>no game over</strong> in this work. The day after stock runs out becomes "let''s bake a little more next time"; the day after goods go unsold becomes "what shall we change tomorrow?" — failure is designed to turn directly into <strong>tomorrow''s ingenuity</strong> and the <strong>delight of trying</strong>. The work does not bind the player with pain and despair; it invites them toward the room for ingenuity and the next move.'
   etymology:
-    num: "§ 02"
-    marginalia: "Etymology"
     title: "About the title."
     paragraph_1: 'In ancient Greece and Rome, "talent" was used as a unit of weight and currency. By way of the New Testament''s Parable of the Talents, the word later spread through medieval European languages to mean "a gift bestowed from above." A unit of economic value, and the possibility a person holds — those two meanings are quietly layered in a single word.'
     paragraph_2: 'The title <strong>Talent</strong> deliberately takes on this duality. Inside the game, the unit of currency the player earns through daily trade is also called <strong>"Talent" (Ŧ)</strong>. To accumulate the books of trade is, at the same time, to <strong>accumulate one''s talent</strong> — by sharing a single word for the title and the currency, the structure of the work, at once business simulation and educational, is quietly carried by a single currency mark.'
@@ -336,8 +242,6 @@ products_talent:
       label: "Etymology"
       text: '<strong>talent</strong> (Eng.) / <strong>τάλαντον</strong> (Greek) / <strong>talentum</strong> (Lat.) — originally a unit of weight placed on a balance, and from there a measure of weighed precious metal, and in time a unit of currency. The currency mark <strong>Ŧ</strong> (U+0166) is the Latin letter T with a crossbar, also bearing the visual sign of "a T carrying the beam of a balance."'
   principles:
-    num: "§ 03"
-    marginalia: "Principles"
     title: "Design principles.<br />Do not impose, do not lecture, do not hide."
     lede: 'Talent''s educational design rests on three consistent principles. Learning is woven into the in-game experience, yet any device that would make the player feel "I am studying now" is carefully avoided.'
     items:
@@ -351,8 +255,6 @@ products_talent:
         title: "Do not hide"
         text: 'For words and concepts that may be hard for a child to grasp, the meaning is made to come across naturally through context. Furigana (= phonetic ruby annotations) are always provided on first appearance.'
   axes:
-    num: "§ 04"
-    marginalia: "Three Axes"
     title: "The originality of integrating three axes."
     items:
       - num: "01"
@@ -360,14 +262,12 @@ products_talent:
         text: "The daily cycle of purchasing, making, pricing, and serving. A natural sense of the ledger."
       - num: "02"
         title: "Global culture"
-        text: "Starting with Part I and unfolding through the series, motifs from many nations. The attractive and affirming sides of each culture are depicted with deliberate care. Yet <em>affirming depiction is not the same as blind affirmation</em>. As the series unfolds, the duality of commerce and international relations (= fairness / exploitation / competition / cooperation) is treated with the support of the <strong>scholarly lineage</strong> (= see §05)."
+        text: "Starting with Part I and unfolding through the series, motifs from many nations. The attractive and affirming sides of each culture are depicted with deliberate care. Yet <em>affirming depiction is not the same as blind affirmation</em>. As the series unfolds, the duality of commerce and international relations (= fairness / exploitation / competition / cooperation) is treated with the support of the <strong>scholarly lineage</strong>."
       - num: "03"
         title: "Education"
         text: "A systematized framework of eight domains: national language / foreign language / arithmetic / social studies / economics & commerce / food education / sociality / history & ethics."
     lift_text: 'In the existing game market, works that integrate these three axes simultaneously and at a high level <strong>scarcely exist</strong>. By occupying this empty quarter, Talent offers a new option to children, parents, and educational institutions.'
   curriculum:
-    num: "§ 05"
-    marginalia: "Curriculum"
     title: "Educational design — three overarching categories across eight domains."
     paragraph: "This work's educational value is organized into <strong>three overarching categories</strong> (= shown below). Using these as the top-level positioning, the <strong>twelve management disciplines</strong> (= the contents of the 'Practical' category, further below) and the <strong>eight domains</strong> (= subject-level detail, further below) are each systematized as evidence. The whole serves as an evidence document presentable to educational institutions considering adoption."
     categories:
@@ -414,13 +314,13 @@ products_talent:
           text: 'The "start" axis. The challenge of opening a shop (= dovetailed with the no-Game-Over design) is Stage 1, then opportunity discovery and new ventures (= Stage 2), and diversification and succession (= Stage 3). The ground that nurtures "<em>failure is allowed</em>" and "<em>the next move</em>."'
         - tag: "Mid"
           title: "09 — International Business"
-          text: 'The "cross" axis. Foreign customers visiting, differences in food culture (= Stage 1) → exchange rates, tariffs, localization (= Stage 2) → multi-country expansion and value exchange (= Stage 3). Directly tied to the international-culture axis (= §04), reaching the peak of "commerce × peace" in the final chapter.'
+          text: 'The "cross" axis. Foreign customers visiting, differences in food culture (= Stage 1) → exchange rates, tariffs, localization (= Stage 2) → multi-country expansion and value exchange (= Stage 3). Directly tied to the international-culture axis, reaching the peak of "commerce × peace" in the final chapter.'
         - tag: "Seed"
           title: "10 — Business Analytics & DX (successor to MIS)"
           text: 'The successor to Management Information Systems. For children, it is dissolved into Accounting and arithmetic as "<em>count and observe</em>." Demand records, inventory data, and customer trends become part of daily play without preaching. (= The foundations corresponding to undergraduate <strong>Business Statistics</strong> are placed in Stages 0–2 of this discipline = Descriptive Statistics + Regression, continuous with the MBA Y1 Q1 core "Quantitative Methods." Not counted as an independent discipline in the modern MBA standard.)'
         - tag: "Core"
           title: "11 — Business Ethics · Sustainability · ESG"
-          text: "The duality of commerce (= fairness / exploitation, competition / cooperation, one's own region / others). A domain that bears <em>full weight even for children</em>. The foundation that connects to the peace-education fable in the final chapter (= the Kant / Doyle lineage in §05 rigor)."
+          text: "The duality of commerce (= fairness / exploitation, competition / cooperation, one's own region / others). A domain that bears <em>full weight even for children</em>. The foundation that connects to the peace-education fable in the final chapter (= the Kant / Doyle lineage below)."
         - tag: "Finale"
           title: "12 — Negotiation"
           text: 'The <em>core of the final chapter</em> across the series. Win-Win deal design. Positioned at the peak as the venue for redeeming the trust networks (= friends, partners, foreign relations) accumulated across each Part. Not "a new skill demanded suddenly," but "<strong>what you have built actually works here</strong>."'
@@ -477,8 +377,6 @@ products_talent:
           title: "Robert Axelrod — <em>The Evolution of Cooperation</em> (1984)"
           text: "In the iterated prisoner's dilemma, agents learn that long-term gain favors cooperation over defection; the superiority of reciprocal strategies (= Tit for Tat) is empirically demonstrated. The theoretical basis for the final chapter's <em>Win-Win deal-design</em> mini-game."
   vocations:
-    num: "§ 06"
-    marginalia: "Vocations"
     title: "Strengthening social studies through vocational expansion."
     paragraph: 'Conventional business simulations have tended to favor showy occupations — cafés, convenience stores, residential districts. Talent departs from this; through the series, it deliberately takes up <strong>the wide range of vocations that support society</strong>. This is the core differentiating axis through which the work carries the social-studies aim of understanding work, labor, and social structure.'
     figure_alt: "Part 1 Chapter 1 header screen: Aumi Town, Asuka Kingdom (= the player opens as an onigiri shop owner)"
@@ -497,8 +395,6 @@ products_talent:
         text: 'Electricity, water, gas, postal service, waste collection. Awareness of, and gratitude toward, "the people who hold up the everyday."'
     lift_text: 'Through this expansion, the work aims to increase the <strong>options that come to mind</strong> at the moment of future career choice, and to quietly take apart, through game experience, the oversimplified view that "a showy job is a good job." To preserve continuity of game mechanics, however, the vocations played as <strong>full business simulations</strong> are limited to those with a sourcing → making → selling backbone (= Category A in the main, and parts of B); large-scale industrial and infrastructure vocations are introduced instead as <strong>"vocations to encounter"</strong> — <em>customers, characters, episodes, and background</em> (= the <em>encounter / operate</em> distinction).'
   safety:
-    num: "§ 07"
-    marginalia: "Safety"
     title: "A design parents can safely hand to their children."
     check_items:
       - "<strong>Zero personal-data collection</strong> — no account registration, local save only (= structural conformance to COPPA / GDPR-K)"
@@ -533,8 +429,6 @@ products_talent:
         href: "https://www.esrb.org/ratings-guide/"
         text: "North America's Entertainment Software Rating Board, Everyone (= suitable for all ages)"
   language:
-    num: "§ 08"
-    marginalia: "Language"
     title: "Foreign-language learning, embedded through language switching."
     paragraph_1: 'In many games, language switching is hidden behind the heavy steps of "settings → language selection → restart," and as a result, many players finish in their first language.'
     paragraph_2: 'Talent <strong>anchors the language-switch button at the top-right of the screen</strong>, so the player can switch JA ↔ EN with a single click while keeping game progress intact. The same meaning in the same scene, placed side by side in the mother tongue and another — for a child, this becomes the doorway to a first contact with a foreign language.'
@@ -555,8 +449,6 @@ products_talent:
         en: "Turn off the lamp. Tomorrow is another day"
     paragraph_quiet: "Translation is not the unfiltered output of machine translation; it is adjusted by human hand, with respect for the plainness of each language. The initial build supports two languages — JA and EN — and the structure allows stage-by-stage additions of French, German, and other languages as the series turns to parts themed on each country."
   market:
-    num: "§ 09"
-    marginalia: "Market"
     title: "Position within the game market.<br />The empty quarter where three axes meet."
     paragraph: 'None of the existing business simulations, educational games, or historical-commerce games <strong>line up the three axes — business simulation × global culture × education — simultaneously and at a high level</strong>. Talent sits within this empty quarter.'
     table:
@@ -578,8 +470,6 @@ products_talent:
         gap: "No global-culture rollout / not centered on learning"
     lift_text: 'Talent does not directly compete with large-scale educational products such as Minecraft and Roblox; it aims to sit, as <strong>"the option next to Minecraft,"</strong> in the place that carries the systematic learning of economics, management, and global culture.'
   continuity:
-    num: "§ 10"
-    marginalia: "Continuity"
     title: "Series warp — inheritance across parts."
     paragraph: 'Talent is not a work that concludes with Part I alone; it has a structure in which the world widens through the series. The people met in each chapter, the words taken in, the relationships accumulated — all continue to live in the next part.'
     items:
@@ -587,8 +477,6 @@ products_talent:
       - '<strong>The warp of languages</strong> — JA / EN in Part I; from Part II onward, languages corresponding to the motif country of each part are added in stages, in the natural flow of the story.'
       - '<strong>The warp of vocations</strong> — beginning with the onigiri shop in Part I, each part takes up a new vocation, while maintaining the common grammar of "the basic cycle of trade."'
   roadmap:
-    num: "§ 11"
-    marginalia: "Roadmap"
     title: "Roadmap."
     table:
       head_version: "Version"
@@ -605,7 +493,7 @@ products_talent:
         content: "B2B educational-institution license / school admin console / additional languages (= French and others)"
         time: "After v1.0"
       - version: "v2.0"
-        content: "Chapter 2 = a single Stage A vessel implemented (= one of: cross-cultural trade / tourist town / specialty shop). Linear fixed chapter order has been withdrawn (= ADR-062 revision; skill-stage gates + player vessel selection)"
+        content: "Chapter 2 = a single Stage A vessel implemented (= one of: cross-cultural trade / tourist town / specialty shop). Linear fixed chapter order has been withdrawn (= skill-stage gates + player vessel selection)"
         time: "Targeted for 2027"
       - version: "Side stories (= expansion via the axis × vessel split)"
         content: "New vessels placed on the same axis (= Sara's perspective / Washigorou's youth / spin-offs). Players need no relearning."
@@ -614,8 +502,6 @@ products_talent:
         content: "The axis itself extended one step (= ESG / Sustainability at the center, generational handover). The duality of commerce is brought to the fore."
         time: "Long term"
   distribution:
-    num: "§ 12"
-    marginalia: "Distribution"
     title: "Distribution platforms."
     items:
       - num: "01"
@@ -631,8 +517,6 @@ products_talent:
         title: "For educational institutions"
         text: "Offered through a separate B2B channel."
   links:
-    num: "§ —"
-    marginalia: "Links"
     title: "Related links."
     items:
       - label: "Restricted demo"
@@ -652,12 +536,6 @@ products_talent:
         external: false
 
 contact:
-  num: "§ 04"
-  marginalia: "Contact"
-  eyebrow: "Contact"
   title: "Get in touch."
-  lede: 'Business inquiries are received via <strong>GitHub Issues</strong>. The button below opens the Issue form directly (a free GitHub account is required; sign-up takes only a few minutes).'
-  cta:
-    label: "Contact via GitHub Issues"
-    hint: "Opens the GitHub.com Issue form in a new tab"
-  fallback: 'Inquiries are received on the <a href="https://github.com/ChatteLapin/brand" target="_blank" rel="noopener">brand</a> repo (the public repository that consolidates the source of this site and ChatteLapin''s brand and communications assets). We accept inquiries of any kind, and route them to the appropriate area. An email form will be added in due course.'
+  lede: "Business inquiries are received via <strong>GitHub Issues</strong>. A free GitHub account is required, and what you write there is public."
+  cta: "Contact via GitHub Issues"

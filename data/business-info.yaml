@@ -11,8 +11,7 @@
 # (= ブランド名 / 日付 / 数値 / URL) は scalar 維持。
 #
 # 更新時の影響範囲:
-#   - brand/site/src/pages/index.astro (= ja TOP § 04 基本情報)
-#   - brand/site/src/pages/en/index.astro (= en TOP § 04 Basic Info)
+#   - brand/site/src/components/Top.astro (= 日英のトップの基本情報)
 #   - internal/strategy/templates/*.md.j2 (= 銀行 / 教育機関 / 投資家 PDF テンプレ)
 
 # === 屋号 ===

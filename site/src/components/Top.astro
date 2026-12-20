@@ -1,0 +1,116 @@
+---
+// トップページ (日英共通)。 文言は data/i18n/{ja,en}.yaml、 紙に光をあてる描画は scripts/paper.ts
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import Header from './Header.astro';
+import LightSwitch from './LightSwitch.astro';
+import artwork from '../assets/chattelapin-logotype.png';
+import coin from '../assets/products/talent/coin.webp';
+import businessInfo from '../../../data/business-info.yaml';
+import jaDict from '../../../data/i18n/ja.yaml';
+import enDict from '../../../data/i18n/en.yaml';
+import '../styles/pages/top.css';
+
+interface Props {
+  locale: 'ja' | 'en';
+  description: string;
+}
+const { locale, description } = Astro.props;
+const t = locale === 'ja' ? jaDict : enDict;
+const prefix = locale === 'ja' ? '' : '/en';
+const { talent, cards } = t.products;
+const rows = [
+  { ...cards.ducat, href: `${prefix}/products/ducat` },
+  { ...cards.kan, href: `${prefix}/products/kan` },
+  { ...cards.brand, href: `${prefix}/products/brand` },
+];
+const info = [
+  [t.about.info.name, businessInfo.brand_display[locale]],
+  [t.about.info.founded, businessInfo.founded_date],
+  [t.about.info.form, businessInfo.business_form[locale]],
+  [t.about.info.industry, businessInfo.industry[locale]],
+];
+---
+
+<Layout title="ChatteLapin" description={description} locale={locale} header={false}>
+  <div id="top" class="hero" data-paper>
+    <canvas class="hero__paper" aria-hidden="true"></canvas>
+    <Header />
+    <div class="hero__main">
+      <Image
+        src={artwork}
+        alt={t.hero.logo_alt}
+        width={1200}
+        height={1200}
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 820px) 400px, 672px"
+        format="webp"
+        quality={84}
+        loading="eager"
+        fetchpriority="high"
+        class="hero__art"
+        data-art
+      />
+      <div class="hero__words">
+        <h1 class="hero__title">
+          <span>{t.hero.title.line1}</span>{' '}
+          <span>{t.hero.title.line2}</span>{' '}
+          <span>{t.hero.title.line3}</span>
+        </h1>
+        <p class="hero__lede">{t.hero.lede}</p>
+      </div>
+    </div>
+    <div class="hero__light"><LightSwitch note /></div>
+  </div>
+
+  <section id="products" class="talent">
+    <div class="talent__words">
+      <h2 class="talent__name">{talent.name}</h2>
+      <p class="talent__lead">{talent.lead}</p>
+      <p class="talent__text">{talent.text}</p>
+      <p><a href={`${prefix}/products/talent`} class="talent__link">{talent.link}</a></p>
+    </div>
+    <div class="talent__coin">
+      <div class="coin" data-coin><Image src={coin} alt={talent.coin_alt} widths={[400, 600]} sizes="400px" /></div>
+    </div>
+  </section>
+
+  <section class="works" aria-labelledby="works-title">
+    <h2 id="works-title" class="works__title">{t.products.subtitle}</h2>
+    {rows.map((r) => (
+      <article class="works__row">
+        <h3 class="works__name">{r.name}</h3>
+        <div class="works__body">
+          <p>{r.text}</p>
+          <p class="works__meta"><span>{r.status}</span><a href={r.href}>{r.link}</a></p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section id="about" class="pair">
+    <div>
+      <h2 class="pair__title">{t.about.title.map((part) => <span>{part}</span>)}</h2>
+      <p class="pair__text" set:html={t.about.body}></p>
+    </div>
+    <figure class="pair__quote">
+      <blockquote>{t.about.quote}</blockquote>
+      <figcaption>{t.about.quote_source}</figcaption>
+    </figure>
+  </section>
+
+  <section id="contact" class="pair pair--contact">
+    <div>
+      <h2 class="pair__title">{t.contact.title}</h2>
+      <p class="pair__text" set:html={t.contact.lede}></p>
+      <p><a href={businessInfo.site.contact_url} target="_blank" rel="noopener" class="button">{t.contact.cta}</a></p>
+    </div>
+    <dl class="info">
+      {info.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}
+    </dl>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/paper';
+</script>

@@ -14,6 +14,8 @@ interface Props {
   description?: string;
   ogImage?: string;
   locale?: 'ja' | 'en';
+  /** トップは紙の絵の上に自分で Header を置くので、 false にする */
+  header?: boolean;
 }
 
 const inferredLocale: 'ja' | 'en' = Astro.url.pathname.startsWith('/en') ? 'en' : 'ja';
@@ -25,6 +27,7 @@ const {
     : 'テクノロジーとアナログの間に、 静かな時間を置く。 シャラパン (ChatteLapin) はソフトウェア開発業として、 文化・教育・コミュニティ運営の領域でデジタルとアナログを橋渡しする個人事業です。',
   ogImage = '/og-image.png',
   locale = inferredLocale,
+  header = true,
 } = Astro.props;
 
 const fullTitle = title === 'ChatteLapin' ? title : `${title} | ChatteLapin`;
@@ -65,8 +68,24 @@ const skipLinkText = locale === 'en' ? 'Skip to main content' : 'メインコン
     <link rel="alternate" hreflang="en" href={enAlternateUrl} />
     <link rel="alternate" hreflang="x-default" href={jaAlternateUrl} />
 
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // 最初の色が決まる前に描かれてちらつくのを防ぐ。 決まる順と時刻の区切りは src/scripts/light.ts と同じにする
+      (function () {
+        var v = null;
+        try { v = localStorage.getItem('light'); } catch (e) {}
+        if (['morning', 'noon', 'evening', 'night'].indexOf(v) < 0) {
+          var h = new Date().getHours();
+          v = matchMedia('(prefers-color-scheme: dark)').matches ? 'night'
+            : h >= 5 && h < 10 ? 'morning' : h >= 10 && h < 16 ? 'noon' : h >= 16 && h < 19 ? 'evening' : 'night';
+        }
+        document.documentElement.dataset.light = v;
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
@@ -87,32 +106,19 @@ const skipLinkText = locale === 'en' ? 'Skip to main content' : 'メインコン
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site).toString()} />
 
-    <meta name="theme-color" content="#f5ecd7" />
+    <meta name="theme-color" content="#EBE8DF" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
     <a href="#main" class="skip-link">{skipLinkText}</a>
-    <Header />
+    {header && <Header />}
     <main id="main">
       <slot />
     </main>
     <Footer />
 
     <script>
-      // scroll-triggered reveal — sections fade in as they enter viewport
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
-      );
-
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      import '../scripts/light';
     </script>
   </body>
 </html>

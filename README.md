@@ -55,11 +55,12 @@ brand/
 - フレームワーク: Astro v5 (= 静的サイトジェネレータ)
 - スタイル: Tailwind CSS
 - デプロイ: Cloudflare Pages (= 本 repo を接続、 Build root = `site/`)
+- 光: ページの色は朝・昼・夕・夜の 4 つ。端末がダークモードなら夜、それ以外は見る人の時刻で決まり、ボタンで選ぶとその光を覚える (= `site/src/scripts/light.ts`、色は `site/src/styles/global.css`)。トップの紙の描画は `site/src/scripts/paper.ts` (= WebGL、外部ライブラリなし)
 - 開発: `cd site && npm install && npm run dev` (= localhost:5178 で HMR)
 - 本番ビルド: `cd site && npm run build` → `site/dist/` 生成
 
 ### 公式サイトの構成
-- `/` — 事業者紹介 + 主力プロダクト + 周辺活動 + 事業概要 + 事業者プロフィール + お問合せ (= single-page スクロール構造)
+- `/` — 理念の一文 + 主力プロダクト Talent + 支える取り組み + 理念 + お問合せと基本情報 (= single-page スクロール構造)
 - `/products/talent` — 主力プロダクト Talent 紹介ページ (= talent docs 公開可能部分のサブセット、 talent の成長に合わせて同期更新)
 - `/products/ducat` — 開発中のプロダクト ducat (コードネーム) の紹介ページ (旧 `/products/volt` は `site/public/_redirects` で転送)
 - `/products/kan` — 開発中のプロダクト kan (仮称) の紹介ページ (旧 `/products/business-automation` は `site/public/_redirects` で転送)
