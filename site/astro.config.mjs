@@ -1,4 +1,4 @@
-// Astro v5 + Tailwind v4 (= Vite plugin 形式)
+// Astro v7 + Tailwind v4 (= Vite plugin 形式)
 // ChatteLapin 公式サイト / chattelapin.orz.cc + cl.orz.cc
 // build target: Cloudflare Pages (= static output)
 
@@ -23,5 +23,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
     format: 'file',
   },
+  // v7 の既定 ('jsx') は要素の間の空白の扱いが変わり、文字の位置が数 px ずれる。v5 と同じ詰め方にする
+  compressHTML: true,
   trailingSlash: 'never',
 });
