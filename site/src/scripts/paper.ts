@@ -150,7 +150,8 @@ function prepare(gl: WebGLRenderingContext, art: HTMLImageElement | null): Unifo
 
 function start(canvas: HTMLCanvasElement, art: HTMLImageElement | null) {
   // 描画を CPU で肩代わりする端末では、 送るたびに重くなるので使わない
-  const context = canvas.getContext('webgl', { antialias: false, alpha: false, failIfMajorPerformanceCaveat: true });
+  // 光が落ち着くと描くのを止めるので、描いた中身を残しておく。残さないと、Safari の仲間で画面が組み直されたときに真っ黒になる
+  const context = canvas.getContext('webgl', { antialias: false, alpha: false, failIfMajorPerformanceCaveat: true, preserveDrawingBuffer: true });
   if (!context) return;
   const gl: WebGLRenderingContext = context;
   let u = prepare(gl, art);
