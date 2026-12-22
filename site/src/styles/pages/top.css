@@ -65,7 +65,9 @@
 .talent__lead { margin: 2rem 0 0; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; }
 .talent__text { margin: 1.25rem 0 0; max-width: 34rem; color: var(--soft); }
 .talent__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2rem; font-weight: 700; }
-.talent__coin { filter: drop-shadow(var(--cast) rgb(var(--shade))); flex: 0 1 25rem; min-width: 0; margin: 0 auto; perspective: 900px; }
+.talent__coin { flex: 0 1 25rem; min-width: 0; margin: 0 auto; perspective: 900px; }
+/* 影は box-shadow で付ける。立体の親に filter の影を掛けると、WebKit で画面の左上に黒い四角が出る */
+.talent__coin .coin { box-shadow: var(--cast) rgb(var(--shade)); }
 
 /* ---- 支える取り組み ---- */
 .works { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
