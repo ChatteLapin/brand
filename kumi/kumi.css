@@ -61,7 +61,8 @@
   :where([data-kumi='tate']) {
     writing-mode: vertical-rl;
     letter-spacing: var(--kumi-tsume);
-    font-feature-settings: 'vpal' 1, 'vkrn' 1;
+    /* vert: 「ー」「、」「。」を縦の形にする。ふつうは自動で替わるが、Linux 版の WebKit では替わらなかった */
+    font-feature-settings: 'vert' 1, 'vpal' 1, 'vkrn' 1;
   }
 
   /* ---- 日本語の強調は斜めにしない (日本語の書体に斜体は無く、機械的に傾くだけになる) ---- */

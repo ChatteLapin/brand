@@ -39,7 +39,7 @@ const {
 
 const fullTitle = bareTitle ? title : `${title} | ChatteLapin`;
 
-// Astro v5 + `format: 'file'` 設定下では Astro.url.pathname に `.html` 拡張子が含まれる
+// `format: 'file'` 設定下では Astro.url.pathname に `.html` 拡張子が含まれる
 // (= build output が flat file)。 ユーザーアクセス URL は拡張子なしで通るので、 canonical /
 // hreflang / og:url で参照する pathname からは `.html` を除去して URL の見え方と一致させる。
 const rawPath = Astro.url.pathname;

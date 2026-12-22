@@ -52,7 +52,7 @@ brand/
 
 シャラパン (ChatteLapin) の公式サイト <https://chattelapin.orz.cc/> のソースコード。
 
-- フレームワーク: Astro v5 (= 静的サイトジェネレータ)
+- フレームワーク: Astro v7 (= 静的サイトジェネレータ)
 - スタイル: Tailwind CSS
 - デプロイ: Cloudflare Pages (= 本 repo を接続、 Build root = `site/`)
 - 光: ページの色は朝・昼・夕・夜の 4 つ。端末がダークモードなら夜、それ以外は見る人の時刻で決まり、ボタンで選ぶとその光を覚える (= `site/src/scripts/light.ts`、色は `site/src/styles/global.css`)。全ページの地の紙と、画面いっぱいに当たる光 (朝の窓・昼の木漏れ日・夕の西日・夜のランプと月明かり) は `site/src/scripts/paper.ts` (= WebGL、外部ライブラリなし)
