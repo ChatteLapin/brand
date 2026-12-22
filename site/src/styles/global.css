@@ -1,7 +1,7 @@
 /* 層の順。 後ろほど強い。 層に入れない指定 (= このファイルの残り) がいちばん強い */
-@layer theme, base, kumi, components, utilities;
+@layer theme, base, agate, components, utilities;
 @import "tailwindcss";
-@import "../../../kumi/kumi.css";
+@import "@chattelapin/agate/typeset.css";
 
 /* 見出しの明朝。 scripts/font-chars.mjs が作る */
 @import "../assets/fonts/shippori-kumi.css";
@@ -67,7 +67,7 @@ body {
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.95;
-  --kumi-air: 1.08;
+  --agate-air: 1.08;
   overflow-wrap: anywhere;
   overflow-x: clip;
   transition: background-color 0.9s, color 0.9s;

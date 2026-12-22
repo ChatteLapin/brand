@@ -1,6 +1,6 @@
 // 日本語のページで使っている字を集めて、詰め情報つきの書体 (src/assets/fonts/) に入れる字の一覧を作る。
 // トップで使う字 (top) と、ほかのページだけで使う字 (rest) の 2 つに分け、要るほうだけ読ませる。
-//   npm run build && npm run fonts:chars   … 一覧 (chars-*.txt) と shippori-kumi.css を書き直す。続けて kumi/tools/subset.py で書体を作る
+//   npm run build && npm run fonts:chars   … 一覧 (chars-*.txt) と shippori-kumi.css を書き直す。続けて scripts/subset.py で書体を作る
 //   npm run build && npm run fonts:check   … 書体に無い字がページに出ていないか確かめる (あれば終了コード 1)
 // 書体に無い字は Google Fonts の同じ書体で出る。読めなくはならないが、その字だけ詰まらない。
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
