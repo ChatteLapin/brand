@@ -7,6 +7,8 @@ export interface Env { DB: Database; ACCESS_TEAM?: string; ACCESS_AUD?: string }
 
 /** 置き場。 同じ住所にほかの管理の画面も並ぶので、 この下だけで動く */
 const BASE = '/contact';
+/** 一覧。 道順の設定 (wrangler.jsonc) は ? の後ろまで見るので、 /contact?tab= の形ではこの Worker に届かない */
+const listUrl = (tab: Tab): string => `${BASE}/?tab=${tab}`;
 const OWNER = { kind: 'owner' } as const;
 const STATUS: Record<Status, string> = { received: '未対応', checking: '対応中', replied: '返事済み', closed: '完了' };
 const TOPIC: Record<string, string> = { personal: '個人情報', service: 'サービスについて', work: '仕事の相談', other: 'そのほか' };
@@ -74,7 +76,7 @@ ${notice ? `<p class="notice" role="alert">${notice}</p>` : ''}<form method="pos
 async function page(db: Database, tab: Tab, id: string | undefined, status = 200, draft?: Draft, notice?: string): Promise<Response> {
   const [items, one] = await Promise.all([list(db, OWNER, tab), id ? get(db, OWNER, id) : null]);
   if (!items.ok || (one && !one.ok)) return html(404, `<h1>このお問合せはありません</h1><p><a href="${BASE}">一覧へ戻る</a></p>`);
-  return html(status, `<header><h1><a href="${BASE}">お問合せ</a></h1><nav aria-label="絞り込み">${TABS.map(([t, l]) => `<a href="${BASE}?tab=${t}"${t === tab ? ' aria-current="page"' : ''}>${l}${t === tab ? ` ${items.data.length}` : ''}</a>`).join('')}</nav></header>
+  return html(status, `<header><h1><a href="${BASE}">お問合せ</a></h1><nav aria-label="絞り込み">${TABS.map(([t, l]) => `<a href="${listUrl(t)}"${t === tab ? ' aria-current="page"' : ''}>${l}${t === tab ? ` ${items.data.length}` : ''}</a>`).join('')}</nav></header>
 <div class="cols${one ? ' has-one' : ''}"><ul class="list">${items.data.map((c) => item(c, tab, id)).join('') || '<li class="empty">ここには何もありません。</li>'}</ul>${one ? detail(one.data, tab, draft, notice) : ''}</div>`);
 }
 
@@ -114,7 +116,7 @@ export default {
         }
       }
       if (!done.ok) return html(400, `<h1>できませんでした</h1><p><a href="${BASE}">一覧へ戻る</a></p>`);
-      return new Response(null, { status: 303, headers: { location: `${url.origin}${BASE}${action === 'delete' ? '' : `/${id}`}?tab=${tab}`, 'cache-control': 'no-store' } });
+      return new Response(null, { status: 303, headers: { location: `${url.origin}${action === 'delete' ? listUrl(tab) : `${BASE}/${id}?tab=${tab}`}`, 'cache-control': 'no-store' } });
     }
     if (request.method !== 'GET') return html(404, '<h1>ページがありません</h1>');
     // 書きかけを戻した画面 (/<id>/status など) を開き直したときは、 その 1 件へ
