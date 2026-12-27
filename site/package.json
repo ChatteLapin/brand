@@ -9,13 +9,14 @@
     "preview": "astro preview --host 0.0.0.0 --port 5178",
     "astro": "astro",
     "type-check": "astro check",
-    "test": "node --test contact/operations.test.ts contact/api.test.ts ../contact-admin/access.test.ts ../contact-admin/worker.test.ts",
+    "test": "node --test contact/operations.test.ts contact/api.test.ts contact/notify.test.ts ../contact-admin/access.test.ts ../contact-admin/worker.test.ts",
     "fonts:chars": "node scripts/font-chars.mjs",
     "fonts:check": "node scripts/font-chars.mjs --check"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@chattelapin/agate": "https://codeload.github.com/ChatteLapin/agate/tar.gz/refs/tags/v0.9.1",
+    "@chattelapin/discord-agent-kit": "https://codeload.github.com/ChatteLapin/discord-agent-kit/tar.gz/refs/tags/v0.8.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "tailwindcss": "^4.3.5",

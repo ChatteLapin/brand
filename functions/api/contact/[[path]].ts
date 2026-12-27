@@ -1,6 +1,7 @@
 // お問合せの入口 (Cloudflare Pages Functions)。 決まりごとは ../../../site/contact/operations.ts
 // 中身・合言葉・接続元は、 ログに出さない
 import { hashKey, mine, normalizeKey, remove, setStatus, submit, write, type Database, type Reason, type Result } from '../../../site/contact/operations.ts';
+import { tellOwner } from '../../../site/contact/notify.ts';
 
 interface Env {
   DB?: Database;
@@ -57,20 +58,6 @@ async function human(env: Env, request: Request, token: unknown): Promise<boolea
   return res.ok && ((await res.json()) as { success?: boolean }).success === true;
 }
 
-/** 中身も用件も書かない。 失敗しても、 受け付けは済んでいる */
-async function tellOwner(url: string): Promise<void> {
-  try {
-    await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ content: 'お問合せに新しい書き込みがあります。', allowed_mentions: { parse: [] } }),
-      signal: AbortSignal.timeout(8000),
-    });
-  } catch {
-    console.error('contact: 知らせを送れない');
-  }
-}
-
 export async function onRequest({ request, env, params, waitUntil }: Context): Promise<Response> {
   try {
     if (!HOSTS.includes(new URL(request.url).hostname)) return json(404, { error: 'not_found' });
@@ -108,7 +95,7 @@ export async function onRequest({ request, env, params, waitUntil }: Context): P
       if (!(await human(env, request, input.token))) return json(403, { error: 'human' });
       const done = await submit(db, { key: input.key, topic: input.topic, service: input.service, locale: input.locale, message: input.message }, now);
       if (!done.ok) return json(STATUS[done.reason], { error: done.reason });
-      if (done.data.created && env.NOTIFY_WEBHOOK) waitUntil(tellOwner(env.NOTIFY_WEBHOOK));
+      if (done.data.created && env.NOTIFY_WEBHOOK) waitUntil(tellOwner(env.NOTIFY_WEBHOOK, done.data.id, true));
       return json(200, { id: done.data.id }, withKey(saved, given!));
     }
     // 合言葉で開く。 save が false なら、 このブラウザに覚えさせない
@@ -131,7 +118,7 @@ export async function onRequest({ request, env, params, waitUntil }: Context): P
     else if (path === 'delete') result = await remove(db, who, input.id);
     else return json(404, { error: 'not_found' });
     if (!result.ok) return json(STATUS[result.reason], { error: result.reason });
-    if (result.data?.written && env.NOTIFY_WEBHOOK) waitUntil(tellOwner(env.NOTIFY_WEBHOOK));
+    if (result.data?.written && env.NOTIFY_WEBHOOK) waitUntil(tellOwner(env.NOTIFY_WEBHOOK, String(input.id), false));
     return json(200, { cases: await mine(db, who.keys) });
   } catch (e) {
     console.error('contact: 失敗', e instanceof Error ? e.name : 'unknown');
