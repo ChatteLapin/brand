@@ -87,3 +87,17 @@ test('Enter で書きかけの返事が出ないよう、 フォームの最初�
   const page = await (await ask(`/${await fresh()}`)).text();
   assert.match(page.match(/<button[^>]*>/)![0], / disabled/);
 });
+
+test('画面の中の行き先は、 どれも道順の設定に当てはまる', async () => {
+  // Cloudflare の道順は ? の後ろも含めて比べる。 * は何文字でもよい
+  const routes = [...readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8').matchAll(/"pattern": "admin\.orz\.cc([^"]*)"/g)].map((m) => m[1]!);
+  assert.ok(routes.length > 0);
+  const reach = (path: string): boolean => routes.some((r) => (r.endsWith('*') ? path.startsWith(r.slice(0, -1)) : path === r));
+  const id = await fresh();
+  const pages = [await (await ask('')).text(), await (await ask('/?tab=all')).text(), await (await ask(`/${id}?tab=closed`)).text()];
+  const links = pages.flatMap((p) => [...p.matchAll(/(?:href|action|formaction)="([^"]*)"/g)].map((m) => m[1]!));
+  const gone = await ask(`/${id}/delete?tab=all`, {});
+  links.push(gone.headers.get('location')!.replace(O, ''));
+  assert.ok(links.length > 10);
+  assert.deepEqual(links.filter((l) => !reach(l)), []);
+});
