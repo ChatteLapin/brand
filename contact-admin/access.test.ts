@@ -87,7 +87,7 @@ test('/contact の下だけで動く。 リンクも送り先も外へ出ない'
     }
     const post = (origin: string) => go('/contact/ABCD2345/delete?tab=all', { method: 'POST', headers: { origin }, body: new URLSearchParams() });
     assert.equal((await post('https://evil.example')).status, 403);
-    assert.equal((await post('https://admin.example')).headers.get('location'), 'https://admin.example/contact?tab=all');
+    assert.equal((await post('https://admin.example')).headers.get('location'), 'https://admin.example/contact/?tab=all');
   } finally {
     globalThis.fetch = real;
   }
