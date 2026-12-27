@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@chattelapin/agate": "https://codeload.github.com/ChatteLapin/agate/tar.gz/refs/tags/v0.3.0",
+    "@chattelapin/agate": "https://codeload.github.com/ChatteLapin/agate/tar.gz/refs/tags/v0.9.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "tailwindcss": "^4.3.5",
