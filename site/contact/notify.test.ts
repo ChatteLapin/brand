@@ -13,9 +13,11 @@ test('全員に知らせ、 その 1 件を開くリンクを付ける', async (
   await tellOwner(HOOK, 'ABCD2345', true, { fetch });
   await tellOwner(HOOK, 'ABCD2345', false, { fetch });
   assert.equal(sent.length, 2);
-  for (const { body } of sent) {
+  for (const { url, body } of sent) {
+    // これが無いと、 Discord はボタンを黙って落とす
+    assert.equal(new URL(url).searchParams.get('with_components'), 'true');
     assert.match(body.content, /^@everyone /);
-    assert.match(body.content, /\(<https:\/\/admin\.orz\.cc\/contact\/ABCD2345>\)/);
+    assert.equal(body.components[0].components[0].url, 'https://admin.orz.cc/contact/ABCD2345');
     assert.deepEqual(body.allowed_mentions, { parse: ['everyone'] });
   }
   assert.notEqual(sent[0]!.body.content, sent[1]!.body.content);
