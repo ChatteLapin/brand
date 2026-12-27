@@ -1,6 +1,6 @@
 // お問合せの入口 (Cloudflare Pages Functions)。 決まりごとは ../../../contact/operations.ts
 // 中身・合言葉・接続元は、 ログに出さない
-import { hashKey, mine, normalizeKey, remove, setStatus, submit, write, type Database, type Reason, type Result } from '../../../contact/operations.ts';
+import { hashKey, mine, normalizeKey, remove, setStatus, submit, write, type Database, type Reason, type Result } from '../../../site/contact/operations.ts';
 
 interface Env {
   DB?: Database;
