@@ -49,18 +49,33 @@ const item = (c: ListItem, tab: Tab, open: string | undefined): string => `<li><
 <strong>${esc(c.first)}</strong>
 <span class="sub"><span>受付 ${stamp(c.created_at, false)}</span>${waiting(c)}${c.closed_at ? `<span>${stamp(c.closed_at + KEEP_DAYS * 86_400_000, false)} に消える</span>` : ''}</span></a></li>`;
 
-function detail(c: AdminCase, tab: Tab, draft = '', notice = ''): string {
-  const seen = `<input type="hidden" name="seen" value="${c.messages.length}">`;
+/** 書きかけ。 ほかのボタンを押しても消さないように、 いっしょに送って戻す */
+interface Draft { message?: string; memo?: string }
+const lines = (v: FormDataEntryValue | null): string => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n') : '');
+
+function detail(c: AdminCase, tab: Tab, draft: Draft = {}, notice = ''): string {
   const action = (name: string): string => `${BASE}/${c.id}/${name}?tab=${tab}`;
+  // 返事が無いのに「返事済み」にすると、 相手の画面に、 届いていない返事があると出る
+  const answered = c.status === 'replied' || c.messages.some((m) => m.author === 'owner');
+  const choices = Object.entries(STATUS).filter(([v]) => v !== 'replied' || answered);
+  // フォームの頭の使えないボタンは、 状態の欄で Enter を押したときに、 書きかけの返事が出ていかないようにするもの
   return `<article><h2>${about(c)}</h2>
 <p class="sub"><span>${c.id.slice(0, 4)}-${c.id.slice(4)}</span><span>${c.locale === 'en' ? '英語' : '日本語'}</span><span>${STATUS[c.status]}</span></p>
 <ol class="talk">${c.messages.map((m) => `<li class="${m.author}"><p class="sub"><b>${m.author === 'owner' ? 'シャラパン' : '相手'}</b>${stamp(m.at)}</p><p class="body">${esc(m.body)}</p></li>`).join('')}</ol>
-<form method="post" action="${action('reply')}"><input type="hidden" name="rid" value="${crypto.randomUUID()}">${seen}
-${notice ? `<p class="notice" role="alert">${notice}</p>` : ''}<label for="message">返事</label><textarea id="message" name="message" rows="7" maxlength="${MAX_BODY}" required>${esc(draft)}</textarea>
-<p class="note">相手がサイトで読みます。メールなどの知らせは出ません。</p><button class="main">返事を出す</button></form>
-<form method="post" action="${action('status')}" class="row">${seen}<label for="status">状態</label><select id="status" name="status">${Object.entries(STATUS).map(([v, l]) => `<option value="${v}"${v === c.status ? ' selected' : ''}>${l}</option>`).join('')}</select><button>変える</button></form>
-<form method="post" action="${action('memo')}"><label for="memo">内部メモ (相手には見えない)</label><textarea id="memo" name="memo" rows="3" maxlength="${MAX_BODY}">${esc(c.memo)}</textarea><button>メモを保存</button></form>
+${notice ? `<p class="notice" role="alert">${notice}</p>` : ''}<form method="post" action="${action('reply')}"><input type="hidden" name="rid" value="${crypto.randomUUID()}"><input type="hidden" name="seen" value="${c.messages.length}"><button disabled hidden></button>
+<label for="message">返事</label><textarea id="message" name="message" rows="7" maxlength="${MAX_BODY}" required>${esc(draft.message ?? '')}</textarea>
+<p class="note">相手がサイトで読みます。メールなどの知らせは出ません。</p><button class="main">返事を出す</button>
+<div class="part row"><label for="status">状態</label><select id="status" name="status">${choices.map(([v, l]) => `<option value="${v}"${v === c.status ? ' selected' : ''}>${l}</option>`).join('')}</select><button formaction="${action('status')}" formnovalidate>変える</button></div>
+<div class="part"><label for="memo">内部メモ (相手には見えない)</label><textarea id="memo" name="memo" rows="3" maxlength="${MAX_BODY}">${esc(draft.memo ?? c.memo)}</textarea><button formaction="${action('memo')}" formnovalidate>メモを保存</button></div></form>
 <details><summary>このお問合せを消す</summary><form method="post" action="${action('delete')}"><p>相手の画面からも消え、元に戻せません。</p><button>完全に消す</button></form></details></article>`;
+}
+
+/** 一覧と、 開いている 1 件 */
+async function page(db: Database, tab: Tab, id: string | undefined, status = 200, draft?: Draft, notice?: string): Promise<Response> {
+  const [items, one] = await Promise.all([list(db, OWNER, tab), id ? get(db, OWNER, id) : null]);
+  if (!items.ok || (one && !one.ok)) return html(404, `<h1>このお問合せはありません</h1><p><a href="${BASE}">一覧へ戻る</a></p>`);
+  return html(status, `<header><h1><a href="${BASE}">お問合せ</a></h1><nav aria-label="絞り込み">${TABS.map(([t, l]) => `<a href="${BASE}?tab=${t}"${t === tab ? ' aria-current="page"' : ''}>${l}${t === tab ? ` ${items.data.length}` : ''}</a>`).join('')}</nav></header>
+<div class="cols${one ? ' has-one' : ''}"><ul class="list">${items.data.map((c) => item(c, tab, id)).join('') || '<li class="empty">ここには何もありません。</li>'}</ul>${one ? detail(one.data, tab, draft, notice) : ''}</div>`);
 }
 
 export default {
@@ -81,19 +96,31 @@ export default {
         : action === 'memo' ? await setMemo(env.DB, OWNER, { id, memo: form.get('memo') })
         : action === 'delete' ? await remove(env.DB, OWNER, id)
         : null;
-      if (done && !done.ok && done.reason === 'changed') {
+      if (!done) return html(404, '<h1>ページがありません</h1>');
+      // 押したボタンと関係のない書きかけを、 次の画面へ持っていく
+      if (action !== 'delete') {
         const now = await get(env.DB, OWNER, id);
-        if (now.ok) return html(409, detail(now.data, tab, String(form.get('message') ?? ''), 'その間に、相手から続きが届きました。まだ何も変えていません。読んでから、もう一度押してください。'));
+        if (now.ok) {
+          const message = lines(form.get('message'));
+          const memo = lines(form.get('memo'));
+          if (!done.ok) return page(env.DB, tab, id, done.reason === 'changed' ? 409 : 400, { message, memo }, done.reason === 'changed' ? 'その間に、相手から続きが届きました。まだ何も変えていません。読んでから、もう一度押してください。' : 'できませんでした。書いた内容は残っています。');
+          const reply = action !== 'reply' && message.trim() !== '';
+          const note = action !== 'memo' && memo !== now.data.memo;
+          if (reply || note) {
+            const left = [reply && '書きかけの返事はまだ出していません', note && 'メモはまだ保存していません'].filter(Boolean).join('。');
+            const did = action === 'reply' ? '返事を出しました' : action === 'status' ? '状態を変えました' : 'メモを保存しました';
+            return page(env.DB, tab, id, 200, { ...(reply && { message }), ...(note && { memo }) }, `${did}。${left}。`);
+          }
+        }
       }
-      if (!done?.ok) return html(done ? 400 : 404, `<h1>できませんでした</h1><p>ブラウザの「戻る」で、書いた内容に戻れます。</p>`);
+      if (!done.ok) return html(400, `<h1>できませんでした</h1><p><a href="${BASE}">一覧へ戻る</a></p>`);
       return new Response(null, { status: 303, headers: { location: `${url.origin}${BASE}${action === 'delete' ? '' : `/${id}`}?tab=${tab}`, 'cache-control': 'no-store' } });
     }
-    if (request.method !== 'GET' || action !== undefined) return html(404, '<h1>ページがありません</h1>');
+    if (request.method !== 'GET') return html(404, '<h1>ページがありません</h1>');
+    // 書きかけを戻した画面 (/<id>/status など) を開き直したときは、 その 1 件へ
+    if (action !== undefined) return new Response(null, { status: 303, headers: { location: `${url.origin}${BASE}/${id}?tab=${tab}`, 'cache-control': 'no-store' } });
 
-    const [items, one] = await Promise.all([list(env.DB, OWNER, tab), id ? get(env.DB, OWNER, id) : null]);
-    if (!items.ok || (one && !one.ok)) return html(404, `<h1>このお問合せはありません</h1><p><a href="${BASE}">一覧へ戻る</a></p>`);
-    return html(200, `<header><h1><a href="${BASE}">お問合せ</a></h1><nav aria-label="絞り込み">${TABS.map(([t, l]) => `<a href="${BASE}?tab=${t}"${t === tab ? ' aria-current="page"' : ''}>${l}${t === tab ? ` ${items.data.length}` : ''}</a>`).join('')}</nav></header>
-<div class="cols${one ? ' has-one' : ''}"><ul class="list">${items.data.map((c) => item(c, tab, id)).join('') || '<li class="empty">ここには何もありません。</li>'}</ul>${one ? detail(one.data, tab) : ''}</div>`);
+    return page(env.DB, tab, id);
   },
   async scheduled(_event: unknown, env: Env): Promise<void> {
     await expire(env.DB, Date.now());

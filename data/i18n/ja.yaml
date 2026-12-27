@@ -627,7 +627,7 @@ contact:
       failed: "うまくいきませんでした。書いた内容は残っています。少し待ってから、もう一度お試しください。"
       full: "このお問合せには、これ以上書き足せません。新しいお問合せとしてお送りください。"
       number: "受付番号"
-      steps: { received: "受け付けました", checking: "確認中", replied: "返事をしました", closed: "完了" }
+      steps: { received: "受付済み", checking: "確認中", replied: "返事あり", closed: "完了" }
       you: "あなた"
       us: "シャラパン"
       add: "続きを書く"

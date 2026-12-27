@@ -96,7 +96,7 @@ const closed = !turnstileKey;
 </Layout>
 
 <script>
-  import { call, newKey, showKey } from '../scripts/contact';
+  import { call, newKey, show, showKey } from '../scripts/contact';
   import { knownService, SERVICES } from '../../contact/operations';
   const form = document.querySelector<HTMLFormElement>('[data-contact]');
   const done = document.querySelector<HTMLElement>('[data-done]');
@@ -170,6 +170,8 @@ const closed = !turnstileKey;
         failed.hidden = false;
         return;
       }
+      // スマホのキーボードを先に閉じておく
+      form.querySelector('textarea')!.blur();
       button.disabled = true;
       button.textContent = form.dataset.sending ?? label;
       try {
@@ -211,7 +213,7 @@ const closed = !turnstileKey;
         form.reset();
         form.hidden = true;
         done.hidden = false;
-        document.getElementById('done-title')!.focus();
+        show(document.getElementById('done-title')!);
       } catch (e) {
         const reason = (e as Error).message;
         failed.textContent = reason === 'human' ? form.dataset.humanText! : reason === 'busy' ? form.dataset.busyText! : reason === 'conflict' ? form.dataset.earlierText! : form.dataset.failedText!;

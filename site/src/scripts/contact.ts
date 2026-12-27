@@ -14,6 +14,15 @@ export type Answer = { ok: true; cases: Case[] } | { ok: false; error: string };
 export const newKey = (): string => randomLetters(20);
 export const showKey = (key: string): string => key.match(/.{4}/g)!.join('-');
 
+/** 画面が入れ替わったあと、 次に読む所を画面の上へ出す。 focus() まかせのなめらかな動きは、 ページが急に短くなると途中でずれる */
+export function show(el: HTMLElement): void {
+  const go = () => el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  el.focus({ preventScroll: true });
+  go();
+  // 短くなったページにブラウザが位置を合わせ直すことがあるので、 描いたあとにもう一度
+  requestAnimationFrame(() => requestAnimationFrame(go));
+}
+
 async function read(send: Promise<Response>): Promise<Answer> {
   try {
     const res = await send;

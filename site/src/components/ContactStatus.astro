@@ -67,7 +67,7 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
 </Layout>
 
 <script>
-  import { call, mine, type Answer, type Case } from '../scripts/contact';
+  import { call, mine, show, type Answer, type Case } from '../scripts/contact';
   import { SERVICES } from '../../contact/operations';
 
   const root = document.querySelector<HTMLElement>('[data-status]')!;
@@ -136,7 +136,7 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
       const draft = el.querySelector('textarea')!.value;
       fresh.querySelector('textarea')!.value = draft;
       el.replaceWith(fresh);
-      find('topic', fresh).focus();
+      show(find('topic', fresh));
     };
     const form = find<HTMLFormElement>('write', el);
     const area = form.querySelector('textarea')!;
@@ -166,7 +166,7 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
       say.textContent = find('deleted').textContent;
       say.hidden = false;
       say.tabIndex = -1;
-      say.focus();
+      show(say);
       find('empty').hidden = true;
     }));
     return el;
@@ -198,7 +198,7 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
     list.prepend(el);
     say.hidden = true;
     find('empty').hidden = true;
-    find('topic', el).focus();
+    show(find('topic', el));
   });
 
   const first = await mine();

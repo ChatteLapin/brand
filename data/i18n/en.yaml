@@ -627,7 +627,7 @@ contact:
       failed: "That did not work. What you wrote is still here. Please wait a moment and try again."
       full: "Nothing more can be added to this message. Please send a new one."
       number: "Reference number"
-      steps: { received: "Received", checking: "In review", replied: "Replied", closed: "Closed" }
+      steps: { received: "Received", checking: "In review", replied: "You have a reply", closed: "Closed" }
       you: "You"
       us: "ChatteLapin"
       add: "Add to this"
