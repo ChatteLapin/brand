@@ -8,5 +8,8 @@
   },
   "devDependencies": {
     "wrangler": "4.176.0"
+  },
+  "dependencies": {
+    "@chattelapin/agate": "https://codeload.github.com/ChatteLapin/agate/tar.gz/refs/tags/v0.11.0"
   }
 }

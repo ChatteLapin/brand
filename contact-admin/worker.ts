@@ -1,4 +1,5 @@
 // お問合せの管理の画面。 JavaScript を使わない、 ふつうのフォーム
+import { dates } from '@chattelapin/agate/date';
 import { expire, get, KEEP_DAYS, list, MAX_BODY, remove, SERVICES, setMemo, setStatus, write, type AdminCase, type Database, type ListItem, type Status } from '../site/contact/operations.ts';
 import { allowed } from './access.ts';
 import css from './style.ts';
@@ -17,13 +18,8 @@ const TABS = [['open', '未完了'], ['closed', '完了'], ['all', 'すべて']]
 type Tab = (typeof TABS)[number][0];
 
 const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const parts = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-function when(at: number, time = true): string {
-  const p = Object.fromEntries(parts.formatToParts(at).map((x) => [x.type, x.value]));
-  const thisYear = parts.formatToParts(Date.now()).find((x) => x.type === 'year')!.value;
-  return `${p.year === thisYear ? '' : `${p.year}/`}${p.month}/${p.day}(${p.weekday})${time ? ` ${p.hour}:${p.minute}` : ''}`;
-}
-const stamp = (at: number, time = true): string => `<time datetime="${new Date(at).toISOString()}">${when(at, time)}</time>`;
+const japan = dates({ timeZone: 'Asia/Tokyo' });
+const stamp = (at: number, time = true): string => `<time datetime="${new Date(at).toISOString()}">${time ? japan.dateTime(at) : japan.date(at)}</time>`;
 
 function html(status: number, body: string): Response {
   return new Response(`<!doctype html>
