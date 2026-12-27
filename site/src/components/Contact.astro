@@ -113,6 +113,8 @@ const closed = !turnstileKey;
       input.checked = true;
       field.querySelector('span')!.textContent = SERVICES[service]!;
       field.hidden = false;
+      // 言語を切り替えても、 どのサービスの話かを持っていく
+      document.querySelectorAll<HTMLAnchorElement>('header a[hreflang]').forEach((a) => (a.search = `?service=${service}`));
     }
     // 欄ごとに、 足りないものをその場に出す。 直したら消す
     const check = (name: string) => {

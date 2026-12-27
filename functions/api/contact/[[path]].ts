@@ -1,4 +1,4 @@
-// お問合せの入口 (Cloudflare Pages Functions)。 決まりごとは ../../../contact/operations.ts
+// お問合せの入口 (Cloudflare Pages Functions)。 決まりごとは ../../../site/contact/operations.ts
 // 中身・合言葉・接続元は、 ログに出さない
 import { hashKey, mine, normalizeKey, remove, setStatus, submit, write, type Database, type Reason, type Result } from '../../../site/contact/operations.ts';
 
@@ -16,6 +16,8 @@ interface Context {
   waitUntil(work: Promise<unknown>): void;
 }
 
+/** 受ける住所。 *.pages.dev から入ると、 orz.cc に掛けた回数の制限を通らない。 localhost は手元の確かめ用 */
+const HOSTS = ['chattelapin.orz.cc', 'localhost'];
 const COOKIE = '__Host-contact';
 const COOKIE_DAYS = 180;
 const MAX_KEYS = 10;
@@ -71,6 +73,7 @@ async function tellOwner(url: string): Promise<void> {
 
 export async function onRequest({ request, env, params, waitUntil }: Context): Promise<Response> {
   try {
+    if (!HOSTS.includes(new URL(request.url).hostname)) return json(404, { error: 'not_found' });
     if (!env.DB) return json(503, { error: 'unavailable' });
     const db = env.DB;
     const path = (params.path ?? []).join('/');

@@ -9,7 +9,7 @@
     "preview": "astro preview --host 0.0.0.0 --port 5178",
     "astro": "astro",
     "type-check": "astro check",
-    "test": "node --test contact/operations.test.ts ../contact-admin/access.test.ts",
+    "test": "node --test contact/operations.test.ts contact/api.test.ts ../contact-admin/access.test.ts",
     "fonts:chars": "node scripts/font-chars.mjs",
     "fonts:check": "node scripts/font-chars.mjs --check"
   },
