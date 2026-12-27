@@ -549,6 +549,9 @@ contact:
   title: "Get in touch."
   lede: "Send questions and proposals through the form. What you write is not made public."
   cta: "Open the form"
+  closed:
+    lede: "Business inquiries are received via <strong>GitHub Issues</strong>. A free GitHub account is required, and what you write there is public."
+    cta: "Contact via GitHub Issues"
   page:
     title: "Contact"
     description: "Contact form for ChatteLapin. Ask about a service, propose work, or ask about your personal data."

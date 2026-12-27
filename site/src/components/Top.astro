@@ -53,6 +53,7 @@ const jsonLd = {
     },
   ],
 };
+const open = Boolean(import.meta.env.PUBLIC_TURNSTILE_KEY);
 ---
 
 <Layout title={t.seo.top_title} bareTitle description={description} locale={locale} jsonLd={jsonLd}>
@@ -123,8 +124,9 @@ const jsonLd = {
   <section id="contact" class="pair pair--contact">
     <div>
       <h2 class="pair__title">{t.contact.title}</h2>
-      <p class="pair__text" set:html={t.contact.lede}></p>
-      <p><a href={`${prefix}/contact`} class="button">{t.contact.cta}</a></p>
+      {/* フォームの鍵が無い間は、 GitHub Issues だけを案内する */}
+      <p class="pair__text" set:html={open ? t.contact.lede : t.contact.closed.lede}></p>
+      <p>{open ? <a href={`${prefix}/contact`} class="button">{t.contact.cta}</a> : <a href={businessInfo.site.contact_url} target="_blank" rel="noopener" class="button">{t.contact.closed.cta}</a>}</p>
     </div>
     <dl class="info">
       {info.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}

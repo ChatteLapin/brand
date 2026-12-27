@@ -17,7 +17,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_KEY;
 const closed = !turnstileKey;
 ---
 
-<Layout title={t.title} description={t.description} locale={locale}>
+<Layout title={t.title} description={t.description} locale={locale} noindex={closed}>
   <article class="contact">
     <header class="contact__head">
       <h1>{t.title}</h1>

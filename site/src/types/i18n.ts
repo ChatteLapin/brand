@@ -365,6 +365,8 @@ export interface ContactDict {
   title: string;
   lede: string;
   cta: string;
+  /** フォームが開くまでの案内 */
+  closed: { lede: string; cta: string };
   /** /contact のフォーム */
   page: {
     title: string;

@@ -549,6 +549,9 @@ contact:
   title: "声をかけてください。"
   lede: "ご質問やご相談は、フォームからお送りください。書いた内容は公開されません。"
   cta: "フォームを開く"
+  closed:
+    lede: "業務関連のご連絡は <strong>GitHub Issues</strong> でお受けしています。無料の GitHub アカウントが必要です。書いた内容は公開されます。"
+    cta: "GitHub Issues でお問合せ"
   page:
     title: "お問合せ"
     description: "シャラパン (ChatteLapin) へのお問合せフォーム。サービスについてのご質問、仕事のご相談、個人情報のご相談をお受けします。"
