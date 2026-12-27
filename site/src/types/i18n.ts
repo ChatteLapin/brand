@@ -388,7 +388,7 @@ export interface ContactDict {
     /** /contact/status */
     status: Record<
       | 'title' | 'loading' | 'load_failed' | 'empty' | 'other' | 'key' | 'save' | 'save_hint' | 'open' | 'not_found' | 'failed' | 'full' | 'number'
-      | 'you' | 'us' | 'add' | 'send' | 'keep' | 'keep_open' | 'keep_closed' | 'close' | 'delete' | 'delete_note' | 'delete_yes'
+      | 'you' | 'us' | 'add' | 'send' | 'keep' | 'keep_open' | 'keep_closed' | 'close' | 'closing' | 'opening' | 'opened' | 'deleting' | 'delete' | 'delete_note' | 'delete_yes'
       | 'cancel' | 'deleted' | 'new', string
     > & { steps: Record<'received' | 'checking' | 'replied' | 'closed', string> };
     done: { title: string; text: string; key: string; key_note: string; copy: string; copied: string; copy_failed: string; remember: string; remember_hint: string; link: string };

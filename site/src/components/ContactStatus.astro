@@ -26,11 +26,10 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
       <p data-empty hidden>{t.empty}</p>
       <form data-key-form>
         <label for="key">{t.key}</label>
-        <input id="key" name="key" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="key-error" />
-        <p id="key-error" class="error" role="alert" hidden></p>
+        <input id="key" name="key" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required />
         <label class="choice"><input type="checkbox" name="save" aria-describedby="save-hint" /><span>{t.save}</span></label>
         <p id="save-hint" class="note">{t.save_hint}</p>
-        <button class="button">{t.open}</button>
+        <div class="press" data-go data-label={t.open} data-running={t.opening} data-done={t.opened}></div>
       </form>
       <p><a href={locale === 'ja' ? '/contact' : '/en/contact'}>{t.new}</a></p>
     </section>
@@ -46,18 +45,17 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
           <ol class="talk" data-talk></ol>
           <form data-write>
             <label data-add>{t.add}<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
-            <button class="button">{t.send}</button>
+            <div class="press" data-send data-label={t.send} data-running={page.sending}></div>
           </form>
-          <p class="error" role="alert" data-error hidden></p>
         </div>
         <section class="keep">
           <h3>{t.keep}</h3>
           <p data-keep></p>
-          <p><button type="button" class="plain" data-close>{t.close}</button></p>
+          <div class="press" data-close data-label={t.close} data-running={t.closing}></div>
           <p><button type="button" class="plain" data-delete>{t.delete}</button></p>
           <div data-sure hidden>
             <p>{t.delete_note}</p>
-            <p class="row"><button type="button" class="plain" data-yes>{t.delete_yes}</button><button type="button" class="plain" data-no>{t.cancel}</button></p>
+            <div class="row"><div data-yes data-label={t.delete_yes} data-running={t.deleting}></div><button type="button" class="plain" data-no>{t.cancel}</button></div>
           </div>
         </section>
       </article>
@@ -67,7 +65,8 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
 </Layout>
 
 <script>
-  import { call, mine, show, type Answer, type Case } from '../scripts/contact';
+  import { dates } from '@chattelapin/agate/date';
+  import { call, mine, must, pressable, show, type Case } from '../scripts/contact';
   import { SERVICES } from '../../contact/operations';
 
   const root = document.querySelector<HTMLElement>('[data-status]')!;
@@ -79,15 +78,9 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
   const order = ['received', 'checking', 'replied', 'closed'];
   const ja = document.documentElement.lang === 'ja';
 
-  // TODO: 次の PR で agate を上げ、 /date に差し替える
-  // 見せる日時は 1/18(月) 14:05、 今年でなければ年を付ける
-  const year = (at: number) => new Intl.DateTimeFormat('en', { timeZone: 'Asia/Tokyo', year: 'numeric' }).format(at);
-  const format = (at: number, time: boolean) => {
-    const other = year(at) !== year(Date.now());
-    if (!ja) return new Intl.DateTimeFormat('en', { timeZone: 'Asia/Tokyo', dateStyle: 'medium', ...(time && { timeStyle: 'short' }) }).format(at);
-    const p = Object.fromEntries(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(at).map((x) => [x.type, x.value]));
-    return `${other ? `${year(at)}/` : ''}${p.month}/${p.day}(${p.weekday})${time ? ` ${p.hour}:${p.minute}` : ''}`;
-  };
+  const japan = dates({ timeZone: 'Asia/Tokyo', language: ja ? 'ja' : 'en' });
+  // 英語の画面は海外からも読むので、 どこの時刻かを添える
+  const moment = (at: number) => `${japan.dateTime(at)}${ja ? '' : ' JST'}`;
 
   /** key は、 保存せずに開いたときだけ持つ */
   function card(c: Case, key?: string): HTMLElement {
@@ -95,8 +88,8 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
     el.dataset.caseId = c.id;
     find('topic', el).textContent = [topics[c.topic], SERVICES[c.service]].filter(Boolean).join(ja ? '・' : ' · ');
     find('id', el).textContent = `${c.id.slice(0, 4)}-${c.id.slice(4)}`;
-    find('keep', el).textContent = c.deletes_at === null ? text.keepOpen! : text.keepClosed!.replace('{date}', format(c.deletes_at, false));
-    find('close', el).parentElement!.hidden = c.status === 'closed';
+    find('keep', el).textContent = c.deletes_at === null ? text.keepOpen! : text.keepClosed!.replace('{date}', japan.date(c.deletes_at));
+    find('close', el).hidden = c.status === 'closed';
     el.querySelectorAll<HTMLElement>('[data-step]').forEach((step, i) => {
       const at = order.indexOf(c.status);
       step.classList.toggle('on', i <= at);
@@ -109,27 +102,27 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
       who.textContent = m.author === 'owner' ? text.us! : text.you!;
       const time = document.createElement('time');
       time.dateTime = new Date(m.at).toISOString();
-      time.textContent = format(m.at, true);
+      time.textContent = moment(m.at);
       const body = document.createElement('p');
       body.textContent = m.body;
       li.append(who, time, body);
       find('talk', el).append(li);
     }
 
-    const error = find('error', el);
+    // 1 件につき、 動かすのは 1 つずつ
     let busy = false;
-    const act = async (path: string, input: object, after: (a: Answer & { ok: true }) => void) => {
-      if (busy) return;
+    const free = () => !busy;
+    const act = async (path: string, input: object, after: (cases: Case[]) => void) => {
       busy = true;
-      error.hidden = true;
-      const a = await call(path, { ...input, id: c.id, key });
-      busy = false;
-      if (a.ok) return after(a);
-      error.textContent = a.error === 'full' ? text.full! : text.failed!;
-      error.hidden = false;
+      try {
+        after(must(await call(path, { ...input, id: c.id, key })));
+      } finally {
+        busy = false;
+      }
     };
-    const redraw = (a: Answer & { ok: true }) => {
-      const next = a.cases.find((x) => x.id === c.id);
+    const why = (reason: string) => (reason === 'full' ? text.full! : text.failed!);
+    const redraw = (cases: Case[]) => {
+      const next = cases.find((x) => x.id === c.id);
       if (!next) return el.remove();
       const fresh = card(next, key);
       // 書きかけは持ち越す
@@ -141,17 +134,21 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
     const form = find<HTMLFormElement>('write', el);
     const area = form.querySelector('textarea')!;
     let sent = { of: '', rid: '' };
+    const send = pressable(find('send', el), 'button', () => {
+      const message = area.value;
+      if (sent.of !== message) sent = { of: message, rid: crypto.randomUUID() };
+      return act('write', { message, rid: sent.rid }, (cases) => {
+        if (area.value === message) area.value = '';
+        redraw(cases);
+      });
+    }, why);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const message = area.value;
-      if (!message.trim()) return area.focus();
-      if (sent.of !== message) sent = { of: message, rid: crypto.randomUUID() };
-      void act('write', { message, rid: sent.rid }, (a) => {
-        if (area.value === message) area.value = '';
-        redraw(a);
-      });
+      if (busy) return;
+      if (!area.value.trim()) return area.focus();
+      send.start();
     });
-    find('close', el).addEventListener('click', () => void act('close', {}, redraw));
+    pressable(find('close', el), 'plain', () => act('close', {}, redraw), why, free);
     const sure = find('sure', el);
     const ask = find('delete', el);
     const toggle = (open: boolean) => {
@@ -160,38 +157,25 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
       (open ? find('no', el) : ask).focus();
     };
     ask.addEventListener('click', () => toggle(true));
-    find('no', el).addEventListener('click', () => toggle(false));
-    find('yes', el).addEventListener('click', () => void act('delete', {}, () => {
+    find('no', el).addEventListener('click', () => free() && toggle(false));
+    pressable(find('yes', el), 'plain', () => act('delete', {}, () => {
       el.remove();
       say.textContent = find('deleted').textContent;
       say.hidden = false;
       say.tabIndex = -1;
       show(say);
       find('empty').hidden = true;
-    }));
+    }), why, free);
     return el;
   }
 
   const keyForm = find<HTMLFormElement>('key-form');
   const field = keyForm.querySelector<HTMLInputElement>('#key')!;
-  const keyError = document.getElementById('key-error')!;
-  keyForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const button = keyForm.querySelector('button')!;
-    if (button.disabled) return;
-    button.disabled = true;
-    keyError.hidden = true;
+  const open = pressable(find('go'), 'button', async () => {
     const save = keyForm.querySelector<HTMLInputElement>('[name=save]')!.checked;
     const key = field.value;
-    const a = await call('open', { key, save });
-    button.disabled = false;
-    if (!a.ok) {
-      keyError.textContent = a.error === 'not_found' ? text.notFound! : text.failed!;
-      keyError.hidden = false;
-      return field.focus();
-    }
+    const [c] = must(await call('open', { key, save }));
     keyForm.reset();
-    const [c] = a.cases;
     if (!c) return;
     list.querySelector(`[data-case-id="${c.id}"]`)?.remove();
     const el = card(c, save ? undefined : key);
@@ -199,7 +183,13 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
     say.hidden = true;
     find('empty').hidden = true;
     show(find('topic', el));
+  }, (reason) => (reason === 'not_found' ? text.notFound! : text.failed!));
+  keyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void open.start().then((result) => result === 'failed' && field.focus());
   });
+  // 欄に戻ったときも、 開けなかった理由が読まれるように
+  field.setAttribute('aria-describedby', find('go').querySelector('.error')!.id);
 
   const first = await mine();
   if (first.ok) list.append(...first.cases.map((c) => card(c)));
@@ -244,6 +234,11 @@ const steps = ['received', 'checking', 'replied', 'closed'] as const;
   .status .open a { display: inline-flex; align-items: center; min-height: 44px; }
   .status .button { min-width: 10rem; justify-content: center; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .status .plain { min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--soft); border-radius: 4px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  .status [aria-busy='true'] { opacity: 0.7; cursor: progress; }
+  .status .keep .press, .status .keep .press + p, .status .keep .row { margin-top: 0.75rem; }
+  /* 消せなかった理由は、 2 つのボタンの下に出す */
+  .status .row [data-yes] { display: contents; }
+  .status .row .error { order: 1; flex-basis: 100%; }
   .status .row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .status .error { margin: 0.75rem 0; padding-left: 0.875rem; border-left: 3px solid var(--mark); font-weight: 500; }
+  .status .error { margin: 0.75rem 0 !important; padding-left: 0.875rem; border-left: 3px solid var(--mark); font-weight: 500; }
 </style>

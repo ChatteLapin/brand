@@ -28,7 +28,7 @@ const closed = !turnstileKey;
     <div class="contact__main">
       <noscript><p class="contact__error">{t.noscript}</p></noscript>
       {closed && <p>{t.closed}</p>}
-      <form action="/api/contact" method="post" novalidate data-contact data-sending={t.sending} data-failed-text={t.failed} data-human-text={t.human_error} data-busy-text={t.busy} data-earlier-text={t.earlier} hidden={closed}>
+      <form action="/api/contact" method="post" novalidate data-contact data-failed-text={t.failed} data-human-text={t.human_error} data-busy-text={t.busy} data-earlier-text={t.earlier} hidden={closed}>
         <input type="hidden" name="locale" value={locale} />
         <fieldset aria-describedby="service-hint" data-service hidden>
           <legend>{t.service.label}</legend>
@@ -67,17 +67,15 @@ const closed = !turnstileKey;
         </section>
 
         {turnstileKey && <div data-human data-sitekey={turnstileKey}></div>}
-        <p class="contact__error" role="alert" data-failed hidden></p>
-        <button type="submit" class="button">{t.submit}</button>
+        <div class="contact__send" data-send data-label={t.submit} data-running={t.sending}></div>
       </form>
 
       <section class="done" data-done hidden aria-labelledby="done-title">
         <h2 id="done-title" tabindex="-1">{t.done.title}</h2>
         <p>{t.done.text}</p>
         <dl class="slip">
-          <div><dt>{t.done.key}</dt><dd><span data-key></span><button type="button" class="slip__copy" data-copy data-copied={t.done.copied} data-copy-failed={t.done.copy_failed}>{t.done.copy}</button></dd></div>
+          <div><dt>{t.done.key}</dt><dd><span data-key></span><div data-copy data-label={t.done.copy} data-running={t.done.copy} data-done={t.done.copied} data-failed={t.done.copy_failed}></div></dd></div>
         </dl>
-        <p class="contact__error" role="status" data-copy-note></p>
         <p class="reply__hint done__note">{t.done.key_note}</p>
         <label class="choice"><input type="checkbox" checked data-remember aria-describedby="remember-hint" /><span>{t.done.remember}</span></label>
         <p id="remember-hint" class="reply__hint">{t.done.remember_hint}</p>
@@ -96,14 +94,11 @@ const closed = !turnstileKey;
 </Layout>
 
 <script>
-  import { call, newKey, show, showKey } from '../scripts/contact';
+  import { call, must, newKey, pressable, show, showKey } from '../scripts/contact';
   import { knownService, SERVICES } from '../../contact/operations';
   const form = document.querySelector<HTMLFormElement>('[data-contact]');
   const done = document.querySelector<HTMLElement>('[data-done]');
   if (form && done) {
-    const button = form.querySelector<HTMLButtonElement>('button')!;
-    const failed = form.querySelector<HTMLElement>('[data-failed]')!;
-    const label = button.textContent;
     // サービスの側から来たときは、 どのサービスの話かを見せる。 外して送れる
     const service = knownService(new URLSearchParams(location.search).get('service'));
     if (service) {
@@ -158,22 +153,13 @@ const closed = !turnstileKey;
 
     // 届いたと分かるまで、 同じ合言葉で送る (返事が途切れたあとの送り直しで、 2 件にならないように)
     const PENDING = 'contact-pending';
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (button.disabled) return;
-      const missing = ['topic', 'message'].map(check).find(Boolean);
-      if (missing) return missing.focus();
-      failed.hidden = true;
+    const send = pressable(form.querySelector<HTMLElement>('[data-send]')!, 'button', async () => {
       if (!token) {
         askHuman();
-        failed.textContent = form.dataset.humanText!;
-        failed.hidden = false;
-        return;
+        throw new Error('human');
       }
       // スマホのキーボードを先に閉じておく
       form.querySelector('textarea')!.blur();
-      button.disabled = true;
-      button.textContent = form.dataset.sending ?? label;
       try {
         const data = new FormData(form);
         const input = { topic: data.get('topic'), service: data.get('service'), message: data.get('message'), locale: data.get('locale') };
@@ -185,47 +171,53 @@ const closed = !turnstileKey;
           await call('open', { key, save: true });
           sessionStorage.removeItem(PENDING);
         }
-        if (!res.ok) throw new Error(res.error);
+        must(res);
         sessionStorage.removeItem(PENDING);
-        done.querySelector('[data-key]')!.textContent = showKey(key);
-        // 保存は受け付けたときに済んでいる。 外したら消し、 戻したら入れ直す
-        const remember = done.querySelector<HTMLInputElement>('[data-remember]')!;
-        remember.onchange = async () => {
-          const want = remember.checked;
-          remember.disabled = true;
-          const saved = await call(want ? 'open' : 'forget', { key, save: true });
-          if (!saved.ok) remember.checked = !want;
-          remember.disabled = false;
-        };
-        const copy = done.querySelector<HTMLButtonElement>('[data-copy]')!;
-        copy.onclick = async () => {
-          const note = done.querySelector<HTMLElement>('[data-copy-note]')!;
-          note.textContent = '';
-          try {
-            await navigator.clipboard.writeText(showKey(key));
-            copy.textContent = copy.dataset.copied ?? '';
-          } catch {
-            // 断られたら、 手でコピーできるように選んでおく
-            getSelection()?.selectAllChildren(done.querySelector('[data-key]')!);
-            note.textContent = copy.dataset.copyFailed!;
-          }
-        };
-        form.reset();
-        form.hidden = true;
-        done.hidden = false;
-        show(document.getElementById('done-title')!);
-      } catch (e) {
-        const reason = (e as Error).message;
-        failed.textContent = reason === 'human' ? form.dataset.humanText! : reason === 'busy' ? form.dataset.busyText! : reason === 'conflict' ? form.dataset.earlierText! : form.dataset.failedText!;
-        failed.hidden = false;
+        finish(key);
       } finally {
-        button.disabled = false;
-        button.textContent = label;
         // 確かめの印は 1 回きり
         token = '';
         if (widget) turnstile()?.reset(widget);
       }
+    }, (reason) => {
+      const text = form.dataset;
+      return reason === 'human' ? text.humanText! : reason === 'busy' ? text.busyText! : reason === 'conflict' ? text.earlierText! : text.failedText!;
     });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (send.busy()) return;
+      const missing = ['topic', 'message'].map(check).find(Boolean);
+      if (missing) return missing.focus();
+      send.start();
+    });
+
+    const finish = (key: string) => {
+      const shown = done.querySelector<HTMLElement>('[data-key]')!;
+      shown.textContent = showKey(key);
+      // 保存は受け付けたときに済んでいる。 外したら消し、 戻したら入れ直す
+      const remember = done.querySelector<HTMLInputElement>('[data-remember]')!;
+      remember.onchange = async () => {
+        const want = remember.checked;
+        remember.disabled = true;
+        const saved = await call(want ? 'open' : 'forget', { key, save: true });
+        if (!saved.ok) remember.checked = !want;
+        remember.disabled = false;
+      };
+      const copy = done.querySelector<HTMLElement>('[data-copy]')!;
+      pressable(copy, 'slip__copy', async () => {
+        try {
+          await navigator.clipboard.writeText(showKey(key));
+        } catch (e) {
+          // 断られたら、 手でコピーできるように選んでおく
+          getSelection()?.selectAllChildren(shown);
+          throw e;
+        }
+      }, () => copy.dataset.failed!);
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+      show(document.getElementById('done-title')!);
+    };
   }
 </script>
 
@@ -247,7 +239,7 @@ const closed = !turnstileKey;
   }
 
   form { display: grid; gap: 2.5rem; max-width: 40rem; }
-  form[hidden], [data-copy-note]:empty { display: none; }
+  form[hidden] { display: none; }
   fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   legend, .field label { display: block; margin: 0 0 0.75rem; padding: 0; font-weight: 700; }
   .choice { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; cursor: pointer; }
@@ -266,10 +258,11 @@ const closed = !turnstileKey;
   .field textarea { min-height: 13rem; resize: vertical; }
   .field [aria-invalid] { border-width: 2px; }
   .field__hint { margin: -0.5rem 0 0.75rem; font-size: 0.9375rem; color: var(--soft); }
-  .contact__error { margin: 0.75rem 0 0; padding-left: 0.875rem; border-left: 3px solid var(--mark); font-weight: 500; }
-  form > .contact__error { margin: 0; }
-  .button { justify-self: start; min-width: 10rem; justify-content: center; border: 0; font-family: inherit; font-size: inherit; cursor: pointer; }
-  .button:disabled { opacity: 0.7; cursor: progress; }
+  .contact__error, .contact :global(.error) { margin: 0.75rem 0 0 !important; padding-left: 0.875rem; border-left: 3px solid var(--mark); font-weight: 500; }
+  /* ボタンはあとから入る。 その分を空けておく */
+  .contact__send { min-height: 3.5rem; }
+  .contact :global(.button) { justify-self: start; min-width: 10rem; justify-content: center; border: 0; font-family: inherit; font-size: inherit; cursor: pointer; }
+  .contact :global([aria-busy='true']) { opacity: 0.7; cursor: progress; }
 
   .reply__only { margin: 0; }
   .reply__hint { margin: 0.25rem 0 0; font-size: 0.9375rem; color: var(--soft); }
@@ -277,7 +270,8 @@ const closed = !turnstileKey;
   .slip dt { font-size: 0.9375rem; color: var(--soft); }
   .slip dd { margin: 0; font-size: clamp(1.25rem, 4.5vw, 1.625rem); font-weight: 700; font-variant-numeric: tabular-nums; }
   .slip dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
-  .slip__copy { min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--soft); border-radius: 4px; background: none; color: var(--ink); font: 500 1rem/1 var(--sans); cursor: pointer; }
+  .slip :global(.error) { font-size: 1rem; }
+  .slip :global(.slip__copy) { min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--soft); border-radius: 4px; background: none; color: var(--ink); font: 500 1rem/1 var(--sans); cursor: pointer; }
   .done a.button { display: inline-flex; min-height: 3.5rem; }
   .done .choice + .reply__hint { margin: 0 0 0 2rem; }
   .done .done__note { margin: 0 0 1.5rem; }

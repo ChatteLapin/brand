@@ -61,6 +61,7 @@ brand/
 - お問合せの管理の画面: `contact-admin/` (= 別の Worker)
 - 光: ページの色は朝・昼・夕・夜の 4 つ。端末がダークモードなら夜、それ以外は見る人の時刻で決まり、ボタンで選ぶとその光を覚える (= `site/src/scripts/light.ts`、色は `site/src/styles/global.css`)。全ページの地の紙と、画面いっぱいに当たる光 (朝の窓・昼の木漏れ日・夕の西日・夜のランプと月明かり) は `site/src/scripts/paper.ts` (= WebGL、外部ライブラリなし)
 - 開発: `cd site && npm install && npm run dev` (= localhost:5178 で HMR)
+- 試験: `contact-admin` と `site` の両方で `npm install` をしてから、 `site` で `npm test` (= 管理の画面の試験も一緒に走る)
 - 本番ビルド: `cd site && npm run build` → `site/dist/` 生成
 
 ### 公式サイトの構成
