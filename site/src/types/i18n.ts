@@ -365,6 +365,36 @@ export interface ContactDict {
   title: string;
   lede: string;
   cta: string;
+  /** フォームが開くまでの案内 */
+  closed: { lede: string; cta: string };
+  /** /contact のフォーム */
+  page: {
+    title: string;
+    description: string;
+    lede: string;
+    service: { label: string; hint: string };
+    topic: { label: string; items: Record<string, string>; error: string };
+    message: { label: string; hint: string; error: string };
+    reply: { label: string; site: string; site_hint: string };
+    privacy: { title: string; items: { term: string; text: string; link?: { label: string; url: string } }[] };
+    submit: string;
+    sending: string;
+    failed: string;
+    human_error: string;
+    busy: string;
+    earlier: string;
+    closed: string;
+    status_link: string;
+    /** /contact/status */
+    status: Record<
+      | 'title' | 'loading' | 'load_failed' | 'empty' | 'other' | 'key' | 'save' | 'save_hint' | 'open' | 'not_found' | 'failed' | 'full' | 'number'
+      | 'you' | 'us' | 'add' | 'send' | 'keep' | 'keep_open' | 'keep_closed' | 'close' | 'delete' | 'delete_note' | 'delete_yes'
+      | 'cancel' | 'deleted' | 'new', string
+    > & { steps: Record<'received' | 'checking' | 'replied' | 'closed', string> };
+    done: { title: string; text: string; key: string; key_note: string; copy: string; copied: string; copy_failed: string; remember: string; remember_hint: string; link: string };
+    noscript: string;
+    public: { title: string; text: string; link: string };
+  };
 }
 
 // ============================================================

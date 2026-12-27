@@ -8,3 +8,7 @@ tmp/
 # talent(private) 由来の背景元。公開 repo には全景を載せない(成果物カードは松の一部のみ)。
 # サンクスカード deco 再生成時は talent/public/placeholders/bg/asuka_viewport.png を thankyou-src/ に cp
 assets/thankyou-src/asuka_viewport.png
+
+# Cloudflare の手元の秘密とデータ (お問合せの中身を含みうる)
+.dev.vars*
+.wrangler/

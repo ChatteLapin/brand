@@ -1,0 +1,23 @@
+// お問合せの管理の画面。 公式サイトとは別の Worker で、 Cloudflare Access の内側に置く
+// ACCESS_TEAM・ACCESS_AUD は Worker の設定に入れる (keep_vars で残る)
+{
+  "name": "contact-admin",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "routes": [
+    // /contact* と書くと、 /contact-なんとか まで拾う
+    { "pattern": "admin.orz.cc/contact", "zone_name": "orz.cc" },
+    { "pattern": "admin.orz.cc/contact/*", "zone_name": "orz.cc" }
+  ],
+  // Access を通らない道を残さない
+  "workers_dev": false,
+  "preview_urls": false,
+  "keep_vars": true,
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "contact", "database_id": "c5eec96b-b230-4dd8-8089-cd1c06414a72", "migrations_dir": "../site/contact/migrations" }
+  ],
+  // 1 日 1 回、 古いものを消す (日本の 4:20)
+  "triggers": { "crons": ["20 19 * * *"] }
+}

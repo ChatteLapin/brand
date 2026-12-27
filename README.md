@@ -33,6 +33,8 @@ brand/
 │   ├── public/                     静的アセット (= favicon / og image)
 │   ├── astro.config.mjs            Astro 設定
 │   └── package.json
+├── functions/                      公式サイトの受け口 (= Cloudflare Pages Functions)
+├── contact-admin/                  お問合せの管理の画面 (= 別の Worker)
 ├── print/  (= 将来追加)             名刺・チラシ・パンフレット
 └── pr/     (= 将来追加)             プレスリリース・取材対応資料
 ```
@@ -54,7 +56,9 @@ brand/
 
 - フレームワーク: Astro v7 (= 静的サイトジェネレータ)
 - スタイル: Tailwind CSS
-- デプロイ: Cloudflare Pages (= 本 repo を接続、 Build root = `site/`)
+- デプロイ: Cloudflare Pages (= 本 repo を接続、 root = リポジトリの直下、 ビルド = `cd site && npm install && npm run build`、 出力 = `site/dist/`)
+- 受け口: お問合せの `/api/contact` は、 直下の `functions/` (= Pages Functions)。 ここに置いたファイルは全部、 公開の受け口になる。 試験や共通の部品は `site/contact/` に置く
+- お問合せの管理の画面: `contact-admin/` (= 別の Worker)
 - 光: ページの色は朝・昼・夕・夜の 4 つ。端末がダークモードなら夜、それ以外は見る人の時刻で決まり、ボタンで選ぶとその光を覚える (= `site/src/scripts/light.ts`、色は `site/src/styles/global.css`)。全ページの地の紙と、画面いっぱいに当たる光 (朝の窓・昼の木漏れ日・夕の西日・夜のランプと月明かり) は `site/src/scripts/paper.ts` (= WebGL、外部ライブラリなし)
 - 開発: `cd site && npm install && npm run dev` (= localhost:5178 で HMR)
 - 本番ビルド: `cd site && npm run build` → `site/dist/` 生成

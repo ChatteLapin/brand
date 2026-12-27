@@ -1,0 +1,13 @@
+# お問合せの画面を、 ほかのサイトに埋め込ませない
+/contact
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+/contact/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+/en/contact
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+/en/contact/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY

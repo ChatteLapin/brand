@@ -16,10 +16,11 @@ const altLocalePath = pathname.endsWith('/404') ? (isJa ? '/en' : '/') : isJa
   ? (pathname === '/' ? '/en' : `/en${pathname}`)
   : (pathname.replace(/^\/en/, '') || '/');
 
+// お問合せは、 フォームが開くまでトップの案内へ
 const navItems = [
   { label: t.nav.products, href: `${homeHref}#products` },
   { label: t.nav.about, href: `${homeHref}#about` },
-  { label: t.nav.contact, href: `${homeHref}#contact` },
+  { label: t.nav.contact, href: import.meta.env.PUBLIC_TURNSTILE_KEY ? (isJa ? '/contact' : '/en/contact') : `${homeHref}#contact` },
 ];
 ---
 
