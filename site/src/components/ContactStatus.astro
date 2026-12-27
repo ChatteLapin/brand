@@ -1,0 +1,249 @@
+---
+// 本人の画面 (日英共通)。 中身はブラウザで /api/contact から読む。 文言は data/i18n/{ja,en}.yaml の contact.page.status
+import Layout from './Layout.astro';
+import jaDict from '../../../data/i18n/ja.yaml';
+import enDict from '../../../data/i18n/en.yaml';
+
+interface Props {
+  locale: 'ja' | 'en';
+}
+const { locale } = Astro.props;
+const page = (locale === 'ja' ? jaDict : enDict).contact.page;
+const t = page.status;
+const topics = page.topic.items;
+const steps = ['received', 'checking', 'replied', 'closed'] as const;
+---
+
+<Layout title={t.title} locale={locale} noindex>
+  <div class="status" data-status data-topics={JSON.stringify(topics)} data-load-failed={t.load_failed} data-failed={t.failed} data-not-found={t.not_found} data-full={t.full} data-you={t.you} data-us={t.us} data-keep-open={t.keep_open} data-keep-closed={t.keep_closed}>
+    <h1>{t.title}</h1>
+    <noscript><p>{page.noscript}</p></noscript>
+    <p role="status" data-say>{t.loading}</p>
+    <div data-list></div>
+
+    <section class="open" data-open hidden aria-labelledby="open-title">
+      <h2 id="open-title">{t.other}</h2>
+      <p data-empty hidden>{t.empty}</p>
+      <form data-key-form>
+        <label for="key">{t.key}</label>
+        <input id="key" name="key" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="key-error" />
+        <p id="key-error" class="error" role="alert" hidden></p>
+        <label class="choice"><input type="checkbox" name="save" aria-describedby="save-hint" /><span>{t.save}</span></label>
+        <p id="save-hint" class="note">{t.save_hint}</p>
+        <button class="button">{t.open}</button>
+      </form>
+      <p><a href={locale === 'ja' ? '/contact' : '/en/contact'}>{t.new}</a></p>
+    </section>
+
+    <template data-case>
+      <article class="case">
+        <header>
+          <h2 data-topic tabindex="-1"></h2>
+          <p class="note">{t.number} <span data-id></span></p>
+        </header>
+        <div class="flow">
+          <ol class="steps">{steps.map((s) => <li data-step={s}>{t.steps[s]}</li>)}</ol>
+          <ol class="talk" data-talk></ol>
+          <form data-write>
+            <label data-add>{t.add}<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+            <button class="button">{t.send}</button>
+          </form>
+          <p class="error" role="alert" data-error hidden></p>
+        </div>
+        <section class="keep">
+          <h3>{t.keep}</h3>
+          <p data-keep></p>
+          <p><button type="button" class="plain" data-close>{t.close}</button></p>
+          <p><button type="button" class="plain" data-delete>{t.delete}</button></p>
+          <div data-sure hidden>
+            <p>{t.delete_note}</p>
+            <p class="row"><button type="button" class="plain" data-yes>{t.delete_yes}</button><button type="button" class="plain" data-no>{t.cancel}</button></p>
+          </div>
+        </section>
+      </article>
+    </template>
+    <p hidden data-deleted>{t.deleted}</p>
+  </div>
+</Layout>
+
+<script>
+  import { call, mine, type Answer, type Case } from '../scripts/contact';
+  import { SERVICES } from '../../contact/operations';
+
+  const root = document.querySelector<HTMLElement>('[data-status]')!;
+  const find = <T extends HTMLElement>(name: string, from: ParentNode = root) => from.querySelector<T>(`[data-${name}]`)!;
+  const list = find('list');
+  const say = find('say');
+  const text = root.dataset;
+  const topics: Record<string, string> = JSON.parse(text.topics!);
+  const order = ['received', 'checking', 'replied', 'closed'];
+  const ja = document.documentElement.lang === 'ja';
+
+  // TODO: 次の PR で agate を上げ、 /date に差し替える
+  // 見せる日時は 1/18(月) 14:05、 今年でなければ年を付ける
+  const year = (at: number) => new Intl.DateTimeFormat('en', { timeZone: 'Asia/Tokyo', year: 'numeric' }).format(at);
+  const format = (at: number, time: boolean) => {
+    const other = year(at) !== year(Date.now());
+    if (!ja) return new Intl.DateTimeFormat('en', { timeZone: 'Asia/Tokyo', dateStyle: 'medium', ...(time && { timeStyle: 'short' }) }).format(at);
+    const p = Object.fromEntries(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(at).map((x) => [x.type, x.value]));
+    return `${other ? `${year(at)}/` : ''}${p.month}/${p.day}(${p.weekday})${time ? ` ${p.hour}:${p.minute}` : ''}`;
+  };
+
+  /** key は、 保存せずに開いたときだけ持つ */
+  function card(c: Case, key?: string): HTMLElement {
+    const el = find<HTMLTemplateElement>('case').content.firstElementChild!.cloneNode(true) as HTMLElement;
+    el.dataset.caseId = c.id;
+    find('topic', el).textContent = [topics[c.topic], SERVICES[c.service]].filter(Boolean).join(ja ? '・' : ' · ');
+    find('id', el).textContent = `${c.id.slice(0, 4)}-${c.id.slice(4)}`;
+    find('keep', el).textContent = c.deletes_at === null ? text.keepOpen! : text.keepClosed!.replace('{date}', format(c.deletes_at, false));
+    find('close', el).parentElement!.hidden = c.status === 'closed';
+    el.querySelectorAll<HTMLElement>('[data-step]').forEach((step, i) => {
+      const at = order.indexOf(c.status);
+      step.classList.toggle('on', i <= at);
+      if (i === at) step.setAttribute('aria-current', 'step');
+    });
+    for (const m of c.messages) {
+      const li = document.createElement('li');
+      li.className = m.author;
+      const who = document.createElement('b');
+      who.textContent = m.author === 'owner' ? text.us! : text.you!;
+      const time = document.createElement('time');
+      time.dateTime = new Date(m.at).toISOString();
+      time.textContent = format(m.at, true);
+      const body = document.createElement('p');
+      body.textContent = m.body;
+      li.append(who, time, body);
+      find('talk', el).append(li);
+    }
+
+    const error = find('error', el);
+    let busy = false;
+    const act = async (path: string, input: object, after: (a: Answer & { ok: true }) => void) => {
+      if (busy) return;
+      busy = true;
+      error.hidden = true;
+      const a = await call(path, { ...input, id: c.id, key });
+      busy = false;
+      if (a.ok) return after(a);
+      error.textContent = a.error === 'full' ? text.full! : text.failed!;
+      error.hidden = false;
+    };
+    const redraw = (a: Answer & { ok: true }) => {
+      const next = a.cases.find((x) => x.id === c.id);
+      if (!next) return el.remove();
+      const fresh = card(next, key);
+      // 書きかけは持ち越す
+      const draft = el.querySelector('textarea')!.value;
+      fresh.querySelector('textarea')!.value = draft;
+      el.replaceWith(fresh);
+      find('topic', fresh).focus();
+    };
+    const form = find<HTMLFormElement>('write', el);
+    const area = form.querySelector('textarea')!;
+    let sent = { of: '', rid: '' };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = area.value;
+      if (!message.trim()) return area.focus();
+      if (sent.of !== message) sent = { of: message, rid: crypto.randomUUID() };
+      void act('write', { message, rid: sent.rid }, (a) => {
+        if (area.value === message) area.value = '';
+        redraw(a);
+      });
+    });
+    find('close', el).addEventListener('click', () => void act('close', {}, redraw));
+    const sure = find('sure', el);
+    const ask = find('delete', el);
+    const toggle = (open: boolean) => {
+      sure.hidden = !open;
+      ask.parentElement!.hidden = open;
+      (open ? find('no', el) : ask).focus();
+    };
+    ask.addEventListener('click', () => toggle(true));
+    find('no', el).addEventListener('click', () => toggle(false));
+    find('yes', el).addEventListener('click', () => void act('delete', {}, () => {
+      el.remove();
+      say.textContent = find('deleted').textContent;
+      say.hidden = false;
+      say.tabIndex = -1;
+      say.focus();
+      find('empty').hidden = true;
+    }));
+    return el;
+  }
+
+  const keyForm = find<HTMLFormElement>('key-form');
+  const field = keyForm.querySelector<HTMLInputElement>('#key')!;
+  const keyError = document.getElementById('key-error')!;
+  keyForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = keyForm.querySelector('button')!;
+    if (button.disabled) return;
+    button.disabled = true;
+    keyError.hidden = true;
+    const save = keyForm.querySelector<HTMLInputElement>('[name=save]')!.checked;
+    const key = field.value;
+    const a = await call('open', { key, save });
+    button.disabled = false;
+    if (!a.ok) {
+      keyError.textContent = a.error === 'not_found' ? text.notFound! : text.failed!;
+      keyError.hidden = false;
+      return field.focus();
+    }
+    keyForm.reset();
+    const [c] = a.cases;
+    if (!c) return;
+    list.querySelector(`[data-case-id="${c.id}"]`)?.remove();
+    const el = card(c, save ? undefined : key);
+    list.prepend(el);
+    say.hidden = true;
+    find('empty').hidden = true;
+    find('topic', el).focus();
+  });
+
+  const first = await mine();
+  if (first.ok) list.append(...first.cases.map((c) => card(c)));
+  say.hidden = first.ok;
+  if (!first.ok) say.textContent = text.loadFailed!;
+  find('open').hidden = false;
+  find('empty').hidden = !first.ok || first.cases.length > 0;
+</script>
+
+<style is:global>
+  .status { max-width: var(--page); min-height: calc(100svh - 11rem); margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) 5rem; }
+  .status [hidden] { display: none; }
+  .status h1 { margin: 0 0 2.5rem; font-size: clamp(2rem, 3.6vw, 3rem); }
+  .status h2, .status h3 { margin: 0; font-family: var(--sans); font-size: 1.25rem; font-weight: 700; }
+  .status h3 { font-size: 1.0625rem; }
+  .status h2:focus, .status [data-say]:focus { outline: none; }
+  .status .note { color: var(--soft); font-size: 0.9375rem; }
+  .status .case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem clamp(3rem, 7vw, 7rem); margin-bottom: 4rem; padding-bottom: 4rem; border-bottom: 1px solid var(--line); }
+  .status .case header p, .status .keep p { margin: 0.5rem 0 0; }
+  .status .keep { font-size: 0.9375rem; }
+  @media (min-width: 960px) { .status .case { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; } .status .flow { grid-column: 2; grid-row: 1 / span 2; } }
+  .status ol { list-style: none; margin: 0; padding: 0; }
+  .status .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 2rem; font-size: 0.9375rem; }
+  .status .steps li { padding-top: 0.75rem; border-top: 3px solid var(--line); color: var(--soft); }
+  .status .steps .on { border-color: var(--mark); }
+  .status .steps [aria-current] { color: var(--ink); font-weight: 700; }
+  .status .talk { display: grid; gap: 1rem; }
+  .status .talk li { padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 4px; }
+  .status .talk .owner { background: var(--panel); }
+  .status .talk b, .status .talk time { display: block; }
+  .status .talk time { font-size: 0.9375rem; color: var(--soft); }
+  .status .talk p { max-width: none; margin: 0.5rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .status .case form { margin-top: 2rem; }
+  .status label { display: block; font-weight: 700; }
+  .status textarea, .status input#key { display: block; width: 100%; margin: 0.75rem 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--soft); border-radius: 4px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 400; }
+  .status input#key { margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; }
+  .status .choice { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; font-weight: 400; cursor: pointer; }
+  .status .choice input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--mark); }
+  .status .open { max-width: 32rem; }
+  .status .open form { margin: 1.5rem 0; }
+  .status .open .note { margin: 0 0 1.5rem 2rem; }
+  .status .open a { display: inline-flex; align-items: center; min-height: 44px; }
+  .status .button { min-width: 10rem; justify-content: center; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .status .plain { min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--soft); border-radius: 4px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  .status .row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .status .error { margin: 0.75rem 0; padding-left: 0.875rem; border-left: 3px solid var(--mark); font-weight: 500; }
+</style>

@@ -124,7 +124,7 @@ const jsonLd = {
     <div>
       <h2 class="pair__title">{t.contact.title}</h2>
       <p class="pair__text" set:html={t.contact.lede}></p>
-      <p><a href={businessInfo.site.contact_url} target="_blank" rel="noopener" class="button">{t.contact.cta}</a></p>
+      <p><a href={`${prefix}/contact`} class="button">{t.contact.cta}</a></p>
     </div>
     <dl class="info">
       {info.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}

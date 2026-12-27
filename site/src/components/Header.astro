@@ -19,7 +19,7 @@ const altLocalePath = pathname.endsWith('/404') ? (isJa ? '/en' : '/') : isJa
 const navItems = [
   { label: t.nav.products, href: `${homeHref}#products` },
   { label: t.nav.about, href: `${homeHref}#about` },
-  { label: t.nav.contact, href: `${homeHref}#contact` },
+  { label: t.nav.contact, href: isJa ? '/contact' : '/en/contact' },
 ];
 ---
 

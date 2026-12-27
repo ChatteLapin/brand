@@ -1,0 +1,297 @@
+---
+// お問合せのページ (日英共通)。 文言は data/i18n/{ja,en}.yaml の contact.page
+// 送り先は /api/contact。 中身は公開の場所にもログにも残さない
+import Layout from './Layout.astro';
+import businessInfo from '../../../data/business-info.yaml';
+import jaDict from '../../../data/i18n/ja.yaml';
+import enDict from '../../../data/i18n/en.yaml';
+
+interface Props {
+  locale: 'ja' | 'en';
+}
+const { locale } = Astro.props;
+const t = (locale === 'ja' ? jaDict : enDict).contact.page;
+const statusUrl = `${locale === 'ja' ? '' : '/en'}/contact/status`;
+// 公開してよい鍵。 用意ができるまではフォームを出さず、 GitHub Issues を案内する
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_KEY;
+const closed = !turnstileKey;
+---
+
+<Layout title={t.title} description={t.description} locale={locale}>
+  <article class="contact">
+    <header class="contact__head">
+      <h1>{t.title}</h1>
+      <p>{t.lede}</p>
+      {!closed && <p><a href={statusUrl}>{t.status_link}</a></p>}
+    </header>
+
+    <div class="contact__main">
+      <noscript><p class="contact__error">{t.noscript}</p></noscript>
+      {closed && <p>{t.closed}</p>}
+      <form action="/api/contact" method="post" novalidate data-contact data-sending={t.sending} data-failed-text={t.failed} data-human-text={t.human_error} data-busy-text={t.busy} data-earlier-text={t.earlier} hidden={closed}>
+        <input type="hidden" name="locale" value={locale} />
+        <fieldset aria-describedby="service-hint" data-service hidden>
+          <legend>{t.service.label}</legend>
+          <label class="choice"><input type="checkbox" name="service" /><span></span></label>
+          <p id="service-hint" class="reply__hint">{t.service.hint}</p>
+        </fieldset>
+
+        <fieldset aria-describedby="topic-error">
+          <legend>{t.topic.label}</legend>
+          {Object.entries(t.topic.items).map(([value, label]) => (
+            <label class="choice"><input type="radio" name="topic" value={value} required /><span>{label}</span></label>
+          ))}
+          <p id="topic-error" class="contact__error" hidden>{t.topic.error}</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">{t.message.label}</label>
+          <p id="message-hint" class="field__hint">{t.message.hint}</p>
+          <textarea id="message" name="message" rows="8" maxlength="4000" required aria-describedby="message-hint message-error"></textarea>
+          <p id="message-error" class="contact__error" hidden>{t.message.error}</p>
+        </div>
+
+        <fieldset class="reply">
+          <legend>{t.reply.label}</legend>
+          <p class="reply__only">{t.reply.site}</p>
+          <p class="reply__hint">{t.reply.site_hint}</p>
+        </fieldset>
+
+        <section class="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">{t.privacy.title}</h2>
+          <dl>
+            {t.privacy.items.map((item: { term: string; text: string; link?: { label: string; url: string } }) => (
+              <div><dt>{item.term}</dt><dd>{item.text}{item.link && <a href={item.link.url} target="_blank" rel="noopener">{item.link.label}</a>}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        {turnstileKey && <div data-human data-sitekey={turnstileKey}></div>}
+        <p class="contact__error" role="alert" data-failed hidden></p>
+        <button type="submit" class="button">{t.submit}</button>
+      </form>
+
+      <section class="done" data-done hidden aria-labelledby="done-title">
+        <h2 id="done-title" tabindex="-1">{t.done.title}</h2>
+        <p>{t.done.text}</p>
+        <dl class="slip">
+          <div><dt>{t.done.key}</dt><dd><span data-key></span><button type="button" class="slip__copy" data-copy data-copied={t.done.copied} data-copy-failed={t.done.copy_failed}>{t.done.copy}</button></dd></div>
+        </dl>
+        <p class="contact__error" role="status" data-copy-note></p>
+        <p class="reply__hint done__note">{t.done.key_note}</p>
+        <label class="choice"><input type="checkbox" checked data-remember aria-describedby="remember-hint" /><span>{t.done.remember}</span></label>
+        <p id="remember-hint" class="reply__hint">{t.done.remember_hint}</p>
+        <p class="done__actions">
+          <a href={statusUrl} class="button">{t.done.link}</a>
+        </p>
+      </section>
+    </div>
+
+    <aside class="contact__public">
+      <h2>{t.public.title}</h2>
+      <p>{t.public.text}</p>
+      <p><a href={businessInfo.site.contact_url} target="_blank" rel="noopener">{t.public.link}</a></p>
+    </aside>
+  </article>
+</Layout>
+
+<script>
+  import { call, newKey, showKey } from '../scripts/contact';
+  import { knownService, SERVICES } from '../../contact/operations';
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  const done = document.querySelector<HTMLElement>('[data-done]');
+  if (form && done) {
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    const failed = form.querySelector<HTMLElement>('[data-failed]')!;
+    const label = button.textContent;
+    // サービスの側から来たときは、 どのサービスの話かを見せる。 外して送れる
+    const service = knownService(new URLSearchParams(location.search).get('service'));
+    if (service) {
+      const field = form.querySelector<HTMLElement>('[data-service]')!;
+      const input = field.querySelector('input')!;
+      input.value = service;
+      input.checked = true;
+      field.querySelector('span')!.textContent = SERVICES[service]!;
+      field.hidden = false;
+    }
+    // 欄ごとに、 足りないものをその場に出す。 直したら消す
+    const check = (name: string) => {
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)];
+      const ok = fields.some((f) => (f.type === 'radio' ? (f as HTMLInputElement).checked : f.checkValidity() && f.value.trim() !== ''));
+      fields.forEach((f) => (ok ? f.removeAttribute('aria-invalid') : f.setAttribute('aria-invalid', 'true')));
+      document.getElementById(`${name}-error`)!.hidden = ok;
+      return ok ? null : fields[0];
+    };
+    form.addEventListener('input', (e) => {
+      const { name } = e.target as HTMLInputElement;
+      if (document.getElementById(`${name}-error`)?.hidden === false) check(name);
+    });
+
+    // 人の操作かの確かめ (Cloudflare Turnstile)。 欄に触れてから読み込む
+    type Turnstile = { render(el: HTMLElement, o: object): string; reset(id: string): void };
+    const box = form.querySelector<HTMLElement>('[data-human]');
+    let token = '';
+    let widget: string | undefined;
+    const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
+    let asked = false;
+    const askHuman = () => {
+      if (!box || asked) return;
+      asked = true;
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.onload = () => {
+        widget = turnstile()?.render(box, {
+          sitekey: box.dataset.sitekey,
+          language: document.documentElement.lang,
+          size: 'flexible',
+          callback: (v: string) => (token = v),
+          'expired-callback': () => (token = ''),
+          'error-callback': () => (token = ''),
+        });
+      };
+      s.onerror = () => { asked = false; s.remove(); };
+      document.head.append(s);
+    };
+    form.addEventListener('focusin', askHuman);
+
+    // 届いたと分かるまで、 同じ合言葉で送る (返事が途切れたあとの送り直しで、 2 件にならないように)
+    const PENDING = 'contact-pending';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      const missing = ['topic', 'message'].map(check).find(Boolean);
+      if (missing) return missing.focus();
+      failed.hidden = true;
+      if (!token) {
+        askHuman();
+        failed.textContent = form.dataset.humanText!;
+        failed.hidden = false;
+        return;
+      }
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? label;
+      try {
+        const data = new FormData(form);
+        const input = { topic: data.get('topic'), service: data.get('service'), message: data.get('message'), locale: data.get('locale') };
+        const key = sessionStorage.getItem(PENDING) ?? newKey();
+        sessionStorage.setItem(PENDING, key);
+        const res = await call('', { ...input, key, token });
+        if (!res.ok && res.error === 'conflict') {
+          // 前の送信は届いていた。 このブラウザで開けるようにし、 次は新しいお問合せとして送る
+          await call('open', { key, save: true });
+          sessionStorage.removeItem(PENDING);
+        }
+        if (!res.ok) throw new Error(res.error);
+        sessionStorage.removeItem(PENDING);
+        done.querySelector('[data-key]')!.textContent = showKey(key);
+        // 保存は受け付けたときに済んでいる。 外したら消し、 戻したら入れ直す
+        const remember = done.querySelector<HTMLInputElement>('[data-remember]')!;
+        remember.onchange = async () => {
+          const want = remember.checked;
+          remember.disabled = true;
+          const saved = await call(want ? 'open' : 'forget', { key, save: true });
+          if (!saved.ok) remember.checked = !want;
+          remember.disabled = false;
+        };
+        const copy = done.querySelector<HTMLButtonElement>('[data-copy]')!;
+        copy.onclick = async () => {
+          const note = done.querySelector<HTMLElement>('[data-copy-note]')!;
+          note.textContent = '';
+          try {
+            await navigator.clipboard.writeText(showKey(key));
+            copy.textContent = copy.dataset.copied ?? '';
+          } catch {
+            // 断られたら、 手でコピーできるように選んでおく
+            getSelection()?.selectAllChildren(done.querySelector('[data-key]')!);
+            note.textContent = copy.dataset.copyFailed!;
+          }
+        };
+        form.reset();
+        form.hidden = true;
+        done.hidden = false;
+        document.getElementById('done-title')!.focus();
+      } catch (e) {
+        const reason = (e as Error).message;
+        failed.textContent = reason === 'human' ? form.dataset.humanText! : reason === 'busy' ? form.dataset.busyText! : reason === 'conflict' ? form.dataset.earlierText! : form.dataset.failedText!;
+        failed.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+        // 確かめの印は 1 回きり
+        token = '';
+        if (widget) turnstile()?.reset(widget);
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    max-width: var(--page);
+    min-height: calc(100svh - 11rem);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vw, 6rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem clamp(3rem, 7vw, 7rem);
+  }
+  .contact__head h1 { margin: 0; font-size: clamp(2.25rem, 4.5vw, 3.75rem); }
+  .contact__head p { margin: 1.5rem 0 0; max-width: 30rem; }
+  @media (min-width: 960px) {
+    .contact { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; }
+    .contact__main { grid-column: 2; grid-row: 1 / span 2; }
+  }
+
+  form { display: grid; gap: 2.5rem; max-width: 40rem; }
+  form[hidden], [data-copy-note]:empty { display: none; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend, .field label { display: block; margin: 0 0 0.75rem; padding: 0; font-weight: 700; }
+  .choice { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; cursor: pointer; }
+  .choice input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--mark); }
+  .field input, .field textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--soft);
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.8;
+  }
+  .field textarea { min-height: 13rem; resize: vertical; }
+  .field [aria-invalid] { border-width: 2px; }
+  .field__hint { margin: -0.5rem 0 0.75rem; font-size: 0.9375rem; color: var(--soft); }
+  .contact__error { margin: 0.75rem 0 0; padding-left: 0.875rem; border-left: 3px solid var(--mark); font-weight: 500; }
+  form > .contact__error { margin: 0; }
+  .button { justify-self: start; min-width: 10rem; justify-content: center; border: 0; font-family: inherit; font-size: inherit; cursor: pointer; }
+  .button:disabled { opacity: 0.7; cursor: progress; }
+
+  .reply__only { margin: 0; }
+  .reply__hint { margin: 0.25rem 0 0; font-size: 0.9375rem; color: var(--soft); }
+  .slip { margin: 2rem 0 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); display: grid; gap: 1rem; max-width: 40rem; }
+  .slip dt { font-size: 0.9375rem; color: var(--soft); }
+  .slip dd { margin: 0; font-size: clamp(1.25rem, 4.5vw, 1.625rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .slip dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+  .slip__copy { min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--soft); border-radius: 4px; background: none; color: var(--ink); font: 500 1rem/1 var(--sans); cursor: pointer; }
+  .done a.button { display: inline-flex; min-height: 3.5rem; }
+  .done .choice + .reply__hint { margin: 0 0 0 2rem; }
+  .done .done__note { margin: 0 0 1.5rem; }
+  .done__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+  .privacy { padding: 1.5rem 0; border-block: 1px solid var(--line); }
+  .privacy h2 { margin: 0 0 1rem; font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; }
+  .privacy dl { display: grid; gap: 0.75rem; margin: 0; font-size: 0.9375rem; }
+  .privacy dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
+  .privacy dt { color: var(--soft); }
+  .privacy dd { margin: 0; }
+  .privacy dd a { display: block; width: fit-content; padding: 0.5rem 0; }
+  @media (max-width: 520px) { .privacy dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+  .done h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); outline: none; }
+  .done p { margin: 1.5rem 0 0; }
+  .done a, .contact__head a, .contact__public a { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact__public { align-self: start; max-width: 30rem; }
+  .contact__public h2 { margin: 0; font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; }
+  .contact__public p { margin: 0.5rem 0 0; font-size: 0.9375rem; }
+</style>
