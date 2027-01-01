@@ -5,7 +5,7 @@
 
 /* 見出しの明朝。 scripts/font-chars.mjs が作る */
 @import "../assets/fonts/shippori-kumi.css";
-/* 本文の仮名。 scripts/kana.py が作る */
+/* 本文の仮名。 作り方は assets/fonts/README.md */
 @import "../assets/fonts/zen-kana.css";
 
 /* ============================================================
