@@ -22,7 +22,9 @@ python3 scripts/subset.py ShipporiMinchoB1-SemiBold.ttf src/assets/fonts/chars-t
 この書体には詰め情報が無く、仮名の間が空いて見える。仮名と句読点・括弧だけを抜き出し、仮名の左右の空きを少し縮めたもの (`zen-kana-*.woff2`) を先に当て、漢字と英数字は Google Fonts の元の書体で出す。仮名は全部入っているので、文言を直しても作り直さなくてよい。
 
 ```bash
-python3 scripts/kana.py ZenKakuGothicNew-Regular.ttf src/assets/fonts/zen-kana-400.woff2   # 500 (Medium)・700 (Bold) も同じ
+python3 node_modules/@chattelapin/agate/fonts/close-kana.py ZenKakuGothicNew-Regular.ttf src/assets/fonts/zen-kana-400.woff2   # 500 (Medium)・700 (Bold) も同じ
 ```
 
-詰める強さは `scripts/kana.py` の `SHARE`。
+作る道具は agate のもの。詰める強さは `--share` (既定の 0.35 を使っている)。横書き専用なので、縦書きの所には元の書体を当てる。
+
+「」、」のような括弧と句読点の並びが詰まるのは、`text-spacing-trim` に対応したブラウザだけ (2027-01 時点で Chromium。Safari は未対応の見込み)。
