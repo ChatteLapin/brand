@@ -1,0 +1,4 @@
+/* 本文の仮名と句読点。 scripts/kana.py で、 元の書体より左右の空きを少し縮めてある。 漢字と英数字は、 うしろに続く元の書体で出る */
+@font-face { font-family: 'Zen Kana'; font-weight: 400; font-display: swap; src: url('./zen-kana-400.woff2') format('woff2'); unicode-range: U+3001-3002, U+3008-3009, U+300C-3011, U+3014-3015, U+3041-3096, U+30A1-30FC, U+FF08-FF09; }
+@font-face { font-family: 'Zen Kana'; font-weight: 500; font-display: swap; src: url('./zen-kana-500.woff2') format('woff2'); unicode-range: U+3001-3002, U+3008-3009, U+300C-3011, U+3014-3015, U+3041-3096, U+30A1-30FC, U+FF08-FF09; }
+@font-face { font-family: 'Zen Kana'; font-weight: 700; font-display: swap; src: url('./zen-kana-700.woff2') format('woff2'); unicode-range: U+3001-3002, U+3008-3009, U+300C-3011, U+3014-3015, U+3041-3096, U+30A1-30FC, U+FF08-FF09; }

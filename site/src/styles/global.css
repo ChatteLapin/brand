@@ -5,6 +5,8 @@
 
 /* 見出しの明朝。 scripts/font-chars.mjs が作る */
 @import "../assets/fonts/shippori-kumi.css";
+/* 本文の仮名。 scripts/kana.py が作る */
+@import "../assets/fonts/zen-kana.css";
 
 /* ============================================================
  * 光と色
@@ -27,7 +29,7 @@
   --shade: 60 50 35 / 0.28;
   color-scheme: light;
 
-  --sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  --sans: 'Zen Kana', 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
   --latin: 'EB Garamond', Georgia, serif;
   --serif: 'Shippori Kumi', 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --page: 82rem;
@@ -73,6 +75,9 @@ body {
   transition: background-color 0.9s, color 0.9s;
 }
 :lang(en) body { line-height: 1.7; }
+/* 日本語の本文は、 agate が字の間を足す分を 17px でちょうど 0 にする (それより小さい字は少し広いまま)。 明朝で組む所と英語には掛けない */
+:lang(ja) body { --agate-track: -0.021em; }
+body :is(h3, h4, h5, h6, [lang='en'], .pair__quote blockquote, .section__epigraph) { --agate-track: 0em; }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 :lang(en) :is(h1, h2, h3) { font-weight: 500; }

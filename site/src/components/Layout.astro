@@ -6,6 +6,7 @@
 // 未指定の場合は URL path から推定 (= /en/* なら 'en'、 それ以外は 'ja')。
 
 import headingFont from '../assets/fonts/shippori-kumi-600-top.woff2?url';
+import kanaFont from '../assets/fonts/zen-kana-400.woff2?url';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import '../styles/global.css';
@@ -96,6 +97,7 @@ const skipLinkText = locale === 'en' ? 'Skip to main content' : 'メインコン
     </script>
 
     {locale === 'ja' && <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />}
+    {locale === 'ja' && <link rel="preload" as="font" type="font/woff2" href={kanaFont} crossorigin />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
